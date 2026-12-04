@@ -1,0 +1,24 @@
+name: test
+on:
+  push:
+  pull_request:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest pytest-asyncio usd-core==24.5
+      - name: Offline tests (no assets, no network needed)
+        run: python -m pytest -q -m "not assets and not live"
+      - uses: actions/cache@v4
+        with:
+          path: assets
+          key: assets-${{ hashFiles('assets.lock.json') }}
+      - name: Fetch AgiBot's files at the pinned commits (sha256 checked)
+        run: python scripts/fetch_assets.py
+      - name: Checks against the fetched USD
+        run: python -m pytest -q -m "not live" -rs
