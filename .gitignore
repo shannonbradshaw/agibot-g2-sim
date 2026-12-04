@@ -1,0 +1,32 @@
+# secrets: never commit
+.secrets/
+*.env
+.env*
+viam.json
+*credentials*.json
+*.pem
+*.key
+
+# fetched or built assets (AgiBot files are fetched by scripts/fetch_assets.py, not committed)
+assets/
+build/
+dist/
+*.tar.gz
+*.usd
+*.usda
+*.usdc
+*.obj
+*.stl
+*.STL
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+uv.lock
+
+# evidence from live runs is committed on purpose under evidence/; scratch is not
+scratch/
+.DS_Store
