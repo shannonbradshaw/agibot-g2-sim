@@ -1,0 +1,29 @@
+[project]
+name = "agibot-g2-sim"
+version = "0.1.0"
+description = "AgiBot G2 for Viam's Isaac Sim module: asset fetch, fragment and tests"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+# reading the fetched USD (offline checks, model listing)
+usd = ["usd-core>=24.5"]
+# tests against a running machine
+live = ["viam-sdk>=0.85.2", "pillow"]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+markers = [
+    "assets: needs the fetched AgiBot files under assets/ (run scripts/fetch_assets.py)",
+    "live: needs a running machine and VIAM_* environment variables",
+]
+
+[tool.setuptools.packages.find]
+include = ["g2sim*"]
+
+[tool.setuptools.package-data]
+g2sim = ["data/*.json"]
