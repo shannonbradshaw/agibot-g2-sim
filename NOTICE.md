@@ -13,7 +13,7 @@ This repository holds three kinds of material under three licenses.
 - Author: AgiBot (the `agibot-world` organization on Hugging Face).
 - Source: the `GenieSimAssets` dataset, <https://huggingface.co/datasets/agibot-world/GenieSimAssets>, folder `robot/G2_crsB_omnipicker`, at commit `34e5a838eaf4a1fa69d947c395bc8f44bc0cda56`.
 - License: <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
-- Changes: this repository uses the files unchanged. `g2sim/data/g2_crsb_omnipicker.model.json` is a listing of joint, link and camera names and poses that a script reads out of those files.
+- Changes: this repository uses the files unchanged. `g2sim/data/g2_base_root.usda` is a separate layer written for this repository (MIT). It references AgiBot's `robot.usda` and contains none of it. `g2sim/data/g2_crsb_omnipicker.model.json` is a listing of joint, link and camera names and poses that a script reads out of those files.
 
 What the license requires of anyone who uses these files or anything made from them:
 

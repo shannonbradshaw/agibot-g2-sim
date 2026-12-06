@@ -1,0 +1,10 @@
+before driving: chassis x=0.000 y=0.000 yaw=0.0
+  torso     end=(101, 0, 1033) mm | kinematics format 2, 2408 bytes
+  head      end=(-10, 0, 566) mm | kinematics format 2, 1605 bytes
+  left-arm  end=(-0, 0, 944) mm | kinematics format 2, 3676 bytes
+  right-arm end=(0, 0, -944) mm | kinematics format 2, 3678 bytes
+after 0.5 m and a 90 degree turn: chassis x=0.513 y=-0.003 yaw=91.9
+  torso     end=(101, 0, 1033) mm | kinematics format 2, 2408 bytes
+  head      end=(-10, 0, 566) mm | kinematics format 2, 1605 bytes
+  left-arm  end=(-0, 0, 944) mm | kinematics format 2, 3676 bytes
+  right-arm end=(0, 0, -944) mm | kinematics format 2, 3678 bytes

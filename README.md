@@ -11,13 +11,16 @@ The robot files are AgiBot's and are licensed for non-commercial use only. Read 
 | [fragment/agibot-g2-isaac.json](fragment/agibot-g2-isaac.json) | The fragment: one Isaac world and 12 components on one simulated robot |
 | [g2sim/fragment.py](g2sim/fragment.py) | Builds the fragment from a listing of AgiBot's USD file |
 | [g2sim/data/g2_crsb_omnipicker.model.json](g2sim/data/g2_crsb_omnipicker.model.json) | The listing: every joint, link and camera in the USD |
+| [g2sim/data/g2_base_root.usda](g2sim/data/g2_base_root.usda) | A layer over AgiBot's `robot.usda` that makes `base_link` the articulation root. It holds no AgiBot content |
 | [assets.lock.json](assets.lock.json), [scripts/fetch_assets.py](scripts/fetch_assets.py) | Fetch AgiBot's files at pinned commits and check each sha256 |
 | [module/](module/), [meta.json](meta.json) | The registry module `shannon:agibot-g2-sim`. It carries the robot files to the machine and serves no models |
 | [tests/offline/](tests/offline/) | Checks that need no GPU and no network |
 | [tests/live/](tests/live/) | Checks against a running machine |
-| [docs/](docs/) | How the files reach a machine, and how the live run was done |
+| [docs/asset-delivery.md](docs/asset-delivery.md) | How the robot files reach a machine |
+| [docs/live-run.md](docs/live-run.md) | The live run on Isaac Sim 5.0.0: results, boot times, what it changed |
+| [evidence/live/](evidence/live/) | Test output and camera images from that run |
 
-The robot is the `G2_crsB_omnipicker` variant from AgiBot's `GenieSimAssets` dataset, used unchanged. This repository does not contain AgiBot's files. `scripts/fetch_assets.py` downloads them.
+The robot is the `G2_crsB_omnipicker` variant from AgiBot's `GenieSimAssets` dataset. AgiBot's files are used unchanged. This repository does not contain AgiBot's files. `scripts/fetch_assets.py` downloads them.
 
 ## Components
 
@@ -36,8 +39,8 @@ All of them are models of `viam-labs:isaac-sim`, pinned to version `0.0.7-rc4`. 
 | `head-cam` | camera | Color and depth, 640x400, at the pose and lens of AgiBot's `Head_Front_Camera` |
 | `left-wrist-cam` | camera | Color, 640x480, at the pose and lens of AgiBot's `Left_Camera` |
 | `right-wrist-cam` | camera | Color, 640x480, at the pose and lens of AgiBot's `Right_Camera` |
-| `lidar` | camera (point clouds) | A stand-in: the module's `ouster_os1_32` preset on the chassis |
-| `imu` | movement sensor | A stand-in: readings from the chassis link |
+| `lidar` | camera (point clouds) | A stand-in: the module's `ouster_os1_32` preset, 450 mm ahead of the chassis centre |
+| `imu` | movement sensor | A stand-in: readings from `chassis_link` |
 
 AgiBot counts 26 degrees of freedom on the G2: 14 in the arms, 3 in the neck, 5 in the waist and legs, and 4 in the chassis. The fragment maps all of them, plus the two gripper joints.
 
@@ -52,10 +55,15 @@ What the fragment does not model:
 
 You need a machine that can run `viam-labs:isaac-sim`: Linux x86_64 with an NVIDIA GPU, or a hosted simulation sandbox in the Viam app.
 
-1. The module `shannon:agibot-g2-sim` is private to its organization for now. The machine must be in that organization.
-2. Create the fragment in the Viam app from [fragment/agibot-g2-isaac.json](fragment/agibot-g2-isaac.json), or paste its `modules` and `components` into the machine's JSON config.
+1. The module `shannon:agibot-g2-sim` and the fragment `agibot-g2-isaac` are private to one organization for now. The machine must be in that organization.
+2. Add the fragment `agibot-g2-isaac` to the machine, or paste the `modules` and `components` of [fragment/agibot-g2-isaac.json](fragment/agibot-g2-isaac.json) into the machine's JSON config.
 3. Save the config. `viam-server` downloads both modules. The first start of `viam-labs:isaac-sim` installs Isaac Sim, which is more than 10 GB.
-4. When `world` reports ready, drive the robot through the Viam SDKs or the app.
+4. Wait for the `world` component. On the first start it can fail once with "Timeout while adding resource" after 5 minutes while Isaac is still starting; `viam-server` builds it again by itself.
+5. Drive the robot through the Viam SDKs or the app.
+
+Measured boot times and what the first live run found are in [docs/live-run.md](docs/live-run.md). How the robot files get onto the machine is in [docs/asset-delivery.md](docs/asset-delivery.md).
+
+One limit of `viam-labs:isaac-sim` 0.0.7-rc4: the `torso` arm reports its end position against the place the robot started, not against the moving base, and serves no kinematics. The other arms are not affected. A fix exists on a fork branch and is not released; see [docs/live-run.md](docs/live-run.md).
 
 To run against robot files that are already on the machine, build a variant of the fragment that points at them:
 
@@ -64,7 +72,7 @@ python scripts/fetch_assets.py --dest /opt/g2/assets
 python scripts/build_fragment.py --asset-root /opt/g2/assets --out my-config.json
 ```
 
-Then remove the `shannon:agibot-g2-sim` entry from `modules` in `my-config.json`.
+Then remove the `shannon:agibot-g2-sim` entry from `modules` in `my-config.json`. The fetch script also writes `g2_base_root.usda` into that folder; the config points at it.
 
 ## Run the tests
 
