@@ -2,7 +2,6 @@
 
 import asyncio
 import math
-import pathlib
 import time
 
 import pytest
@@ -10,7 +9,6 @@ import pytest
 pytestmark = pytest.mark.asyncio(loop_scope="session")
 
 ARM_TOLERANCE_DEG = 1.5
-EVIDENCE = pathlib.Path(__file__).parent.parent.parent / "evidence" / "live"
 COMPONENTS = [
     "world", "torso", "head", "left-arm", "right-arm", "left-gripper", "right-gripper",
     "base", "head-cam", "left-wrist-cam", "right-wrist-cam", "lidar", "imu",
@@ -39,6 +37,24 @@ async def _sim_position(robot):
     readings = await MovementSensor.from_robot(robot, "imu").get_readings()
     position = readings["sim_position_m"]
     return (position["x"], position["y"], position["z"]), float(readings["yaw_deg"])
+
+
+async def test_robot_stands_on_its_wheels_where_it_was_placed_after_a_reset(robot):
+    # Found live on 2026-12-06: the robot spawned on its side 1.3 m away and tumbled,
+    # and 13 of the 16 other tests still passed. A reset puts it back at the spawn pose.
+    from viam.components.generic import Generic
+    from viam.components.movement_sensor import MovementSensor
+
+    assert (await Generic.from_robot(robot, "world").do_command({"command": "reset"}))["ok"] is True
+    imu = MovementSensor.from_robot(robot, "imu")
+    for _ in range(6):
+        readings = await imu.get_readings()
+        position = readings["sim_position_m"]
+        assert (position["x"], position["y"]) == pytest.approx((0.0, 0.0), abs=0.03)
+        assert position["z"] == pytest.approx(0.04, abs=0.01)  # base_link, wheels on the ground
+        assert readings["roll_deg"] == pytest.approx(0.0, abs=2.0)
+        assert readings["pitch_deg"] == pytest.approx(0.0, abs=2.0)
+        await asyncio.sleep(0.5)
 
 
 async def test_boot_to_ready_with_every_component(robot):
@@ -109,7 +125,7 @@ async def test_base_drives_forward_then_turns(robot):
 @pytest.mark.parametrize(
     "name,sources", [("head-cam", {"color", "depth"}), ("left-wrist-cam", None), ("right-wrist-cam", None)]
 )
-async def test_camera_returns_a_real_image(robot, name, sources):
+async def test_camera_returns_a_real_image(robot, evidence_dir, name, sources):
     import io
 
     from PIL import Image
@@ -125,11 +141,11 @@ async def test_camera_returns_a_real_image(robot, name, sources):
     assert picture.size[0] >= 320
     low, high = picture.convert("L").getextrema()
     assert high - low > 10, "a flat image: the camera is not seeing the scene"
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
-    picture.save(EVIDENCE / f"{name}.png")
+    picture.save(evidence_dir / f"{name}.png")
     if sources:
         depth = next(i for i in images if i.name == "depth")
         assert len(depth.data) > 1000
+        (evidence_dir / f"{name}.depth.dep").write_bytes(depth.data)
 
 
 async def test_lidar_returns_points(robot):
