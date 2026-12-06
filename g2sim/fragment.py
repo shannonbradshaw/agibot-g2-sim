@@ -21,7 +21,8 @@ ASSET_MODULE_NAME = "agibot-g2"
 ASSET_MODULE_VERSION = "0.1.0"
 # viam-server unpacks a registry module into a package named m_<module name>
 DEFAULT_ASSET_ROOT = "${packages.module.m_%s}/assets" % ASSET_MODULE_NAME
-USD_FILE = "G2_crsB_omnipicker/robot.usda"
+# this repository's layer over AgiBot's robot.usda: base_link as the articulation root
+USD_FILE = "g2_base_root.usda"
 
 # component: (link its first joint hangs off, end link, frame parent)
 LIMBS = {
@@ -94,7 +95,9 @@ def build(model: dict[str, Any], asset_root: str = DEFAULT_ASSET_ROOT) -> dict[s
         if parent == "world":
             # the arm that loads the robot file; the others attach to its articulation
             attrs = {"usd_path": f"{asset_root}/{USD_FILE}", **attrs}
-            frame, depends = _frame("world", ((0.0, 0.0, 0.0), (1.0, 0.0, 0.0, 0.0))), ()
+            # lift the root so the wheels rest on the ground instead of in it
+            spawn = (0.0, 0.0, -model["lowest_point_in_root_z_m"])
+            frame, depends = _frame("world", (spawn, (1.0, 0.0, 0.0, 0.0))), ()
         else:
             parent_end = LIMBS[parent][1]
             frame, depends = _frame(parent, g2model.pose_in(model, base_link, parent_end)), ("torso",)

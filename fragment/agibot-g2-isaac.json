@@ -29,7 +29,7 @@
       "model": "viam-labs:isaac-sim:arm",
       "attributes": {
         "world": "world",
-        "usd_path": "${packages.module.m_agibot-g2}/assets/G2_crsB_omnipicker/robot.usda",
+        "usd_path": "${packages.module.m_agibot-g2}/assets/g2_base_root.usda",
         "prim_path": "/World/g2",
         "joint_names": [
           "idx01_body_joint1",
@@ -45,7 +45,7 @@
         "translation": {
           "x": 0.0,
           "y": 0.0,
-          "z": 0.0
+          "z": 40.0
         },
         "orientation": {
           "type": "quaternion",

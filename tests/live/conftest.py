@@ -24,6 +24,13 @@ def pytest_collection_modifyitems(config, items):
 
 @pytest_asyncio.fixture(scope="session", loop_scope="session")
 async def robot():
+    # The SDK builds a client only for component types that are imported before it connects.
+    import viam.components.arm  # noqa: F401
+    import viam.components.base  # noqa: F401
+    import viam.components.camera  # noqa: F401
+    import viam.components.generic  # noqa: F401
+    import viam.components.gripper  # noqa: F401
+    import viam.components.movement_sensor  # noqa: F401
     from viam.robot.client import RobotClient
 
     options = RobotClient.Options.with_api_key(

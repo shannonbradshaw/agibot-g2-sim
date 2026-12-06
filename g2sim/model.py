@@ -129,6 +129,8 @@ def read_usd(usd_path: pathlib.Path | str, assets_root: pathlib.Path | str) -> d
     articulation_root = None
     for prim in Usd.PrimRange(root, everything):
         if prim.HasAPI(UsdPhysics.ArticulationRootAPI):
+            if articulation_root is not None:
+                raise ValueError(f"two articulation roots: {articulation_root} and {prim.GetName()}")
             articulation_root = prim.GetName()
         if prim.HasAPI(UsdPhysics.RigidBodyAPI):
             position, quat = pose(prim, root_inverse)
@@ -179,7 +181,7 @@ def read_usd(usd_path: pathlib.Path | str, assets_root: pathlib.Path | str) -> d
     files = {}
     for layer in stage.GetUsedLayers():
         path = pathlib.Path(layer.realPath) if layer.realPath else None
-        if path and path.is_file() and assets_root.resolve() in path.resolve().parents:
+        if path and path.is_file() and assets_root.resolve() in path.resolve().parents and path != usd_path:
             dest = path.resolve().relative_to(assets_root.resolve()).as_posix()
             files[dest] = hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -190,7 +192,10 @@ def read_usd(usd_path: pathlib.Path | str, assets_root: pathlib.Path | str) -> d
         "up_axis": str(UsdGeom.GetStageUpAxis(stage)),
         "meters_per_unit": float(UsdGeom.GetStageMetersPerUnit(stage)),
         "wheel_radius_m": round((wheel_range.GetMax()[2] - wheel_range.GetMin()[2]) / 2, 5),
-        "lowest_point_z_m": round(whole.GetMin()[2] + 0.0, 5),
+        # how far the robot reaches below its root prim: spawn the root this far up
+        "lowest_point_in_root_z_m": round(
+            whole.GetMin()[2] - xforms.GetLocalToWorldTransform(root).ExtractTranslation()[2] + 0.0, 5
+        ),
         "links": links,
         "joints": joints,
         "cameras": cameras,

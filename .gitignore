@@ -14,6 +14,7 @@ dist/
 *.tar.gz
 *.usd
 *.usda
+!g2sim/data/*.usda
 *.usdc
 *.obj
 *.stl

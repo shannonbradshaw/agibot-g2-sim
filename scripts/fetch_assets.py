@@ -28,6 +28,7 @@ def main() -> int:
     if not args.verify_only:
         for dest, what in assets.fetch(lock, args.dest, sources=args.source):
             print(f"{what:10} {dest}")
+        print(f"{'wrote':10} {assets.install_wrapper(args.dest).name} (this repository's layer)")
     problems = assets.verify(lock, args.dest, sources=args.source)
     for dest, problem in problems:
         print(f"MISMATCH   {dest}: {problem}", file=sys.stderr)

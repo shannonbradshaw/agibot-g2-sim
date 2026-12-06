@@ -214,3 +214,12 @@ def test_committed_lock_is_valid_and_pins_both_routes():
 @pytest.mark.assets
 def test_fetched_assets_match_the_lock(assets_dir):
     assert assets.verify(assets.load_lock(), assets_dir) == []
+
+
+def test_install_wrapper_writes_our_layer_beside_the_robot_folder(tmp_path):
+    path = assets.install_wrapper(tmp_path)
+    assert path == tmp_path / assets.WRAPPER_NAME
+    text = path.read_text()
+    assert "@./G2_crsB_omnipicker/robot.usda@" in text  # a reference, no AgiBot content
+    assert text == assets.WRAPPER_SOURCE.read_text()
+    assert assets.install_wrapper(tmp_path) == path  # running it twice is fine

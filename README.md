@@ -1,5 +1,111 @@
 # agibot-g2-sim
 
-An AgiBot G2 (wheeled, two-arm humanoid) for Viam's Isaac Sim module, `viam-labs:isaac-sim`.
+An AgiBot G2 (a wheeled humanoid with two 7-joint arms) for Viam's Isaac Sim module, `viam-labs:isaac-sim`. You add one fragment to a machine and get the G2 as ordinary Viam components: arms, grippers, a base, cameras, a lidar and an IMU. Code written against them uses the same Viam APIs it would use on a real robot.
 
-Work in progress. See [NOTICE.md](NOTICE.md) for licenses: the AgiBot robot files this project fetches are CC BY-NC-SA 4.0 (non-commercial).
+The robot files are AgiBot's and are licensed for non-commercial use only. Read [NOTICE.md](NOTICE.md) before you use this.
+
+## What is in here
+
+| Path | What it is |
+| --- | --- |
+| [fragment/agibot-g2-isaac.json](fragment/agibot-g2-isaac.json) | The fragment: one Isaac world and 12 components on one simulated robot |
+| [g2sim/fragment.py](g2sim/fragment.py) | Builds the fragment from a listing of AgiBot's USD file |
+| [g2sim/data/g2_crsb_omnipicker.model.json](g2sim/data/g2_crsb_omnipicker.model.json) | The listing: every joint, link and camera in the USD |
+| [assets.lock.json](assets.lock.json), [scripts/fetch_assets.py](scripts/fetch_assets.py) | Fetch AgiBot's files at pinned commits and check each sha256 |
+| [module/](module/), [meta.json](meta.json) | The registry module `shannon:agibot-g2-sim`. It carries the robot files to the machine and serves no models |
+| [tests/offline/](tests/offline/) | Checks that need no GPU and no network |
+| [tests/live/](tests/live/) | Checks against a running machine |
+| [docs/](docs/) | How the files reach a machine, and how the live run was done |
+
+The robot is the `G2_crsB_omnipicker` variant from AgiBot's `GenieSimAssets` dataset, used unchanged. This repository does not contain AgiBot's files. `scripts/fetch_assets.py` downloads them.
+
+## Components
+
+All of them are models of `viam-labs:isaac-sim`, pinned to version `0.0.7-rc4`. Joint names are AgiBot's.
+
+| Component | API | What it drives or reads |
+| --- | --- | --- |
+| `world` | generic | The Isaac Sim world. Reset, pause and play are DoCommands on it |
+| `torso` | arm | 5 joints, `idx01_body_joint1` to `idx05_body_joint5`. This component loads the robot file |
+| `head` | arm | 3 joints, `idx11_head_joint1` to `idx13_head_joint3` |
+| `left-arm` | arm | 7 joints, `idx21_arm_l_joint1` to `idx27_arm_l_joint7` |
+| `right-arm` | arm | 7 joints, `idx61_arm_r_joint1` to `idx67_arm_r_joint7` |
+| `left-gripper` | gripper | OmniPicker, one driven joint, `idx41_gripper_l_outer_joint1` |
+| `right-gripper` | gripper | OmniPicker, one driven joint, `idx81_gripper_r_outer_joint1` |
+| `base` | base | Four swerve modules: steer joints `idx1x1`, wheel joints `idx1x2` |
+| `head-cam` | camera | Color and depth, 640x400, at the pose and lens of AgiBot's `Head_Front_Camera` |
+| `left-wrist-cam` | camera | Color, 640x480, at the pose and lens of AgiBot's `Left_Camera` |
+| `right-wrist-cam` | camera | Color, 640x480, at the pose and lens of AgiBot's `Right_Camera` |
+| `lidar` | camera (point clouds) | A stand-in: the module's `ouster_os1_32` preset on the chassis |
+| `imu` | movement sensor | A stand-in: readings from the chassis link |
+
+AgiBot counts 26 degrees of freedom on the G2: 14 in the arms, 3 in the neck, 5 in the waist and legs, and 4 in the chassis. The fragment maps all of them, plus the two gripper joints.
+
+What the fragment does not model:
+
+- The three fisheye cameras and the head stereo pair. The module's cameras are pinhole only.
+- The real lidars and IMU. AgiBot's USD has no lidar or IMU, so their position here is a placeholder.
+- Ultrasonic sensors and joint torque sensing.
+- A start pose. The robot starts at the USD's zero pose, with both arms straight out to the sides.
+
+## Add the fragment to a machine
+
+You need a machine that can run `viam-labs:isaac-sim`: Linux x86_64 with an NVIDIA GPU, or a hosted simulation sandbox in the Viam app.
+
+1. The module `shannon:agibot-g2-sim` is private to its organization for now. The machine must be in that organization.
+2. Create the fragment in the Viam app from [fragment/agibot-g2-isaac.json](fragment/agibot-g2-isaac.json), or paste its `modules` and `components` into the machine's JSON config.
+3. Save the config. `viam-server` downloads both modules. The first start of `viam-labs:isaac-sim` installs Isaac Sim, which is more than 10 GB.
+4. When `world` reports ready, drive the robot through the Viam SDKs or the app.
+
+To run against robot files that are already on the machine, build a variant of the fragment that points at them:
+
+```sh
+python scripts/fetch_assets.py --dest /opt/g2/assets
+python scripts/build_fragment.py --asset-root /opt/g2/assets --out my-config.json
+```
+
+Then remove the `shannon:agibot-g2-sim` entry from `modules` in `my-config.json`.
+
+## Run the tests
+
+Offline tests need Python 3.11 or later and `pytest`. They need no network, GPU or Viam account.
+
+```sh
+pip install pytest pytest-asyncio
+make test
+```
+
+One more check compares the committed listing with AgiBot's real files. It runs when the files are present and `usd-core` is installed:
+
+```sh
+pip install usd-core
+make fetch
+make test
+```
+
+Live tests run against a machine that has the fragment and is online. Give them the machine's address and an API key for it:
+
+```sh
+pip install viam-sdk pillow
+export G2_MACHINE_ADDRESS=<machine address>
+export G2_API_KEY_ID=<key id>
+export G2_API_KEY=<key>
+python -m pytest tests/live -v
+```
+
+Without those variables the live tests are skipped. They move every limb, open and close both grippers, drive the base about half a metre and turn it, and read every camera and sensor. They save one image from each camera to `evidence/live/`.
+
+## Rebuild the generated files
+
+```sh
+make fetch                       # AgiBot's files into assets/
+python scripts/build_model.py    # the listing, from the USD (needs usd-core)
+make fragment                    # the fragment, from the listing
+make module.tar.gz               # the registry module archive (needs Go)
+```
+
+## Licenses
+
+Code, tests and the fragment in this repository: MIT, see [LICENSE](LICENSE).
+
+AgiBot's robot files and everything made from them, including the module archive that contains them: CC BY-NC-SA 4.0. Credit AgiBot, do not use them commercially, and share anything you make from them under the same license. AgiBot's URDF from Genie Sim, which the fetch script also downloads: MPL-2.0. Details and sources are in [NOTICE.md](NOTICE.md).

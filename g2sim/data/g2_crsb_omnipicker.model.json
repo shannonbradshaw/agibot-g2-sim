@@ -4,8 +4,7 @@
    "G2_crsB_omnipicker/configuration/robot_base.usd": "b1e7309619f7f0e9af14dd0d17079a4211095f032f598f06468c7b0002745078",
    "G2_crsB_omnipicker/configuration/robot_physics.usd": "d09e920bfb39578803d8ab654463098ae4c607e22899f5923906ac08d4fe2a7b",
    "G2_crsB_omnipicker/configuration/robot_robot.usd": "2ccb3856753021c2d099989ce81a5a6bceb2a0730cfa57bf61322e5c78505932",
-   "G2_crsB_omnipicker/configuration/robot_sensor.usd": "d32e25c7daf3f7fdd008086f37e7f95dd2198a1bf94068c72defd7fdf81053f3",
-   "G2_crsB_omnipicker/robot.usda": "da81a7c128a17d6584e9ed5bcd188acd4c1628d3f9a9669e46598b89478223ce"
+   "G2_crsB_omnipicker/configuration/robot_sensor.usd": "d32e25c7daf3f7fdd008086f37e7f95dd2198a1bf94068c72defd7fdf81053f3"
   }
  },
  "default_prim": "genie",
@@ -13,7 +12,7 @@
  "up_axis": "Z",
  "meters_per_unit": 1.0,
  "wheel_radius_m": 0.07,
- "lowest_point_z_m": 0.0,
+ "lowest_point_in_root_z_m": -0.04,
  "links": {
   "base_link": {
    "position_in_root": [

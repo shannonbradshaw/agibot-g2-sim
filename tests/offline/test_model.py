@@ -55,9 +55,10 @@ def test_mimic_joints_follow_the_driven_gripper_joints():
     assert not set(mimics) & set(g2model.driven_joints(MODEL))
 
 
-def test_wheels_are_70_mm_and_sit_on_the_ground_at_the_spawn_pose():
+def test_wheels_are_70_mm_and_reach_below_the_root_prim():
     assert MODEL["wheel_radius_m"] == pytest.approx(0.07, abs=1e-4)
-    assert MODEL["lowest_point_z_m"] == pytest.approx(0.0, abs=1e-3)
+    # the wheels reach 40 mm below the robot's root prim, so the root spawns 40 mm up
+    assert MODEL["lowest_point_in_root_z_m"] == pytest.approx(-0.04, abs=1e-3)
 
 
 def test_cameras_are_listed_with_their_link_and_a_unit_quaternion():
@@ -100,3 +101,18 @@ def test_listing_matches_the_fetched_usd(assets_dir):
     pytest.importorskip("pxr")
     fresh = g2model.read_usd(assets_dir / "G2_crsB_omnipicker" / "robot.usda", assets_dir)
     assert fresh == MODEL
+
+
+@pytest.mark.assets
+def test_wrapper_layer_makes_base_link_the_articulation_root_and_changes_nothing_else(assets_dir):
+    # Live finding (2026-12-06): with the root API on /genie, PhysX picked a link at
+    # the shoulders as the root link, and the module's spawn pose then threw the robot.
+    pytest.importorskip("pxr")
+    from g2sim import assets
+
+    assets.install_wrapper(assets_dir)
+    wrapped = g2model.read_usd(assets_dir / assets.WRAPPER_NAME, assets_dir)
+    assert wrapped["articulation_root"] == "base_link"
+    assert MODEL["articulation_root"] == "genie"
+    for key in ("links", "joints", "cameras", "wheel_radius_m", "lowest_point_in_root_z_m", "default_prim"):
+        assert wrapped[key] == MODEL[key], key

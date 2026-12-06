@@ -22,7 +22,7 @@ module.tar.gz: build/bin/agibot-g2-sim meta.json NOTICE.md LICENSE assets.lock.j
 	$(PYTHON) scripts/fetch_assets.py --source g2_usd
 	mkdir -p $(STAGE)/bin $(STAGE)/assets
 	cp build/bin/agibot-g2-sim $(STAGE)/bin/
-	cp -R assets/G2_crsB_omnipicker $(STAGE)/assets/
+	cp -R assets/G2_crsB_omnipicker assets/g2_base_root.usda $(STAGE)/assets/
 	cp -R meta.json NOTICE.md LICENSE LICENSES assets.lock.json $(STAGE)/
 	tar czf $@ -C $(STAGE) .
 

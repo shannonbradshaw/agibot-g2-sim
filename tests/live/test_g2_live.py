@@ -38,8 +38,7 @@ async def _sim_position(robot):
 
     readings = await MovementSensor.from_robot(robot, "imu").get_readings()
     position = readings["sim_position_m"]
-    xyz = (position.x, position.y, position.z) if hasattr(position, "x") else tuple(position)[:3]
-    return xyz, float(readings["yaw_deg"])
+    return (position["x"], position["y"], position["z"]), float(readings["yaw_deg"])
 
 
 async def test_boot_to_ready_with_every_component(robot):

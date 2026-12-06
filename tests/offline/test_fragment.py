@@ -87,11 +87,19 @@ def test_only_the_torso_loads_the_usd_and_from_the_asset_module():
     placeholder = "${packages.module.m_%s}/" % fragment.ASSET_MODULE_NAME
     assert usd_path.startswith(placeholder)
     # the path inside the module archive is a file the lock fetches
-    relative = usd_path[len(placeholder) :]
-    assert relative.startswith("assets/")
+    # our wrapper layer, which sits beside AgiBot's folder and references its robot.usda
+    assert usd_path[len(placeholder) :] == "assets/" + assets.WRAPPER_NAME
     dests = {f["dest"] for f in assets.load_lock()["sources"]["g2_usd"]["files"]}
-    assert relative[len("assets/") :] in dests
+    assert "G2_crsB_omnipicker/robot.usda" in dests
+    assert "@./G2_crsB_omnipicker/robot.usda@" in assets.WRAPPER_SOURCE.read_text()
     assert any(m["name"] == fragment.ASSET_MODULE_NAME for m in FRAGMENT["modules"])
+
+
+def test_robot_spawns_with_its_wheels_on_the_ground():
+    position, quat = _frame_pose("torso")
+    assert COMPONENTS["torso"]["frame"]["parent"] == "world"
+    assert position == pytest.approx((0, 0, -MODEL["lowest_point_in_root_z_m"]), abs=1e-4)
+    assert quat == pytest.approx((1, 0, 0, 0))
 
 
 def test_everything_on_the_robot_waits_for_the_torso():
@@ -293,4 +301,4 @@ def test_builder_refuses_a_fisheye_camera_as_a_pinhole_source():
 def test_asset_root_can_point_at_an_archive_package_instead():
     built = fragment.build(MODEL, asset_root="${packages.archive.agibot-g2-assets}")
     torso = next(c for c in built["components"] if c["name"] == "torso")
-    assert torso["attributes"]["usd_path"] == "${packages.archive.agibot-g2-assets}/G2_crsB_omnipicker/robot.usda"
+    assert torso["attributes"]["usd_path"] == "${packages.archive.agibot-g2-assets}/" + assets.WRAPPER_NAME
