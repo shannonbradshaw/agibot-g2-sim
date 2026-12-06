@@ -10,9 +10,9 @@ do not use it commercially, and share what you make from it under the same licen
 
 Change made: it references AgiBot's robot.usda, unchanged, and moves the articulation
 root from the /genie prim to base_link, where AgiBot's own robot_physics.usd has it.
-With the root on /genie, PhysX chose a link at the shoulders as the root link, and a
-simulator that poses the robot by its root link then spawned it on its side (seen on
-Isaac Sim 5.0.0 with viam-labs:isaac-sim, 2026-12-06)."""
+With the root on /genie, PhysX chose a root link other than base_link, and a simulator
+that poses the robot by its root link then put the robot in the wrong place (seen on
+Isaac Sim 5.0.0 with viam-labs:isaac-sim, 2026-12-06; see docs/live-run.md)."""
     defaultPrim = "genie"
     metersPerUnit = 1
     upAxis = "Z"

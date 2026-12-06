@@ -2,7 +2,7 @@
 
 An AgiBot G2 (a wheeled humanoid with two 7-joint arms) for Viam's Isaac Sim module, `viam-labs:isaac-sim`. You add one fragment to a machine and get the G2 as ordinary Viam components: arms, grippers, a base, cameras, a lidar and an IMU. Code written against them uses the same Viam APIs it would use on a real robot.
 
-The robot files are AgiBot's and are licensed for non-commercial use only. Read [NOTICE.md](NOTICE.md) before you use this.
+Two licenses apply here, whatever one-word label a site shows for this repository. The code is MIT. AgiBot's robot files, and everything in this repository made from them (the fragment, the robot listing, the USD layer, the camera images), are CC BY-NC-SA 4.0: non-commercial use only. Read [NOTICE.md](NOTICE.md) before you use this.
 
 ## What is in here
 
@@ -51,6 +51,7 @@ What the fragment does not model:
 - The real lidars and IMU. AgiBot's USD has no lidar or IMU, so their position here is a placeholder.
 - Ultrasonic sensors and joint torque sensing.
 - A start pose. The robot starts at the USD's zero pose, with both arms straight out to the sides.
+- A lidar that returns points on every read. In the fragment's empty world, 3 of 6 scans came back empty right after a reset, and 1 of 6 with two boxes in view. The cause is not known. Code that reads `lidar` should read again when a scan is empty; see [docs/live-run.md](docs/live-run.md).
 - A base frame that follows the robot. Viam's frame system keeps `base` where the robot spawned; read the IMU for where the robot is.
 
 ## Add the fragment to a machine
@@ -120,7 +121,7 @@ make module.tar.gz               # the registry module archive (needs Go)
 
 Two licenses apply to what is committed here. [NOTICE.md](NOTICE.md) has the full table and the credit to AgiBot.
 
-- MIT ([LICENSE](LICENSE)): the code, tests and build files written for this repository that hold no AgiBot data.
+- MIT ([LICENSE](LICENSE)): the code, tests and build files written for this repository. They use AgiBot's joint and link names, which come from AgiBot's files; MIT gives no rights to those files.
 - CC BY-NC-SA 4.0 ([LICENSES/CC-BY-NC-SA-4.0.txt](LICENSES/CC-BY-NC-SA-4.0.txt)): everything made from AgiBot's robot files or showing them. That is the listing and the wrapper layer in `g2sim/data/`, the fragment in `fragment/`, the camera images and run output in `evidence/live/`, and the module archive. Credit AgiBot, do not use them commercially, and share anything you make from them under the same license.
 
 AgiBot's own files are fetched, not committed: the USD under CC BY-NC-SA 4.0 and the Genie Sim URDF under MPL-2.0.

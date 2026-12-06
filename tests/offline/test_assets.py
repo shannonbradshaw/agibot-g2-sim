@@ -242,5 +242,10 @@ def test_notice_puts_every_agibot_derived_path_under_cc_by_nc_sa():
         assert path in cc_rows[0], path
     mit_rows = [line for line in notice.splitlines() if line.startswith("|") and "(LICENSE)" in line]
     assert len(mit_rows) == 1 and "everything not listed" not in mit_rows[0]
+    # the code is MIT, but it is not free of AgiBot data: it names AgiBot's joints and links
+    assert "hold no AgiBot data" not in mit_rows[0] and "joint" in mit_rows[0]
     readme = (root / "README.md").read_text()
     assert "no AgiBot content" not in readme and "no AgiBot content" not in notice
+    # GitHub and packaging tools show one license; both places must say there are two
+    assert "CC BY-NC-SA 4.0" in readme.split("## What is in here")[0]
+    assert "CC-BY-NC-SA-4.0" in (root / "pyproject.toml").read_text()

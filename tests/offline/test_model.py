@@ -139,8 +139,8 @@ def wrapped_assets(assets_dir, tmp_path):
 
 @pytest.mark.assets
 def test_wrapper_layer_only_moves_the_articulation_root_to_base_link(assets_dir, wrapped_assets):
-    # Live finding (2026-12-06): with the root API on /genie, PhysX picked a link at
-    # the shoulders as the root link, and the module's spawn pose then threw the robot.
+    # Live finding (2026-12-06): with the root API on /genie, PhysX picked a root link
+    # other than base_link, and the module's spawn pose then misplaced the robot.
     pytest.importorskip("pxr")
     everything = _stage_facts(assets_dir / "G2_crsB_omnipicker" / "robot.usda")
     wrapped = _stage_facts(wrapped_assets)

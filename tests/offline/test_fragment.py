@@ -71,6 +71,14 @@ def test_modules_are_pinned_to_exact_versions():
         assert re.fullmatch(r"\d+\.\d+\.\d+(-[\w.]+)?", module["version"]), module
 
 
+def test_asset_module_is_not_pinned_below_the_first_correctly_licensed_version():
+    # 0.1.0 carries a NOTICE that labels the wrapper layer MIT; 0.1.1 is the first with the right one
+    module = next(m for m in FRAGMENT["modules"] if m["module_id"] == fragment.ASSET_MODULE_ID)
+    version = tuple(int(part) for part in module["version"].split("-")[0].split("."))
+    assert version >= (0, 1, 1)
+    assert module["version"] == fragment.ASSET_MODULE_VERSION
+
+
 def test_exactly_one_world_running_headless():
     worlds = [c for c in COMPONENTS.values() if c["model"].endswith(":world")]
     assert len(worlds) == 1

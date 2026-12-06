@@ -4,11 +4,13 @@ This repository holds three kinds of material under three licenses.
 
 | Material | License | Where |
 | --- | --- | --- |
-| Code and tests written for this repository that hold no AgiBot data | MIT ([LICENSE](LICENSE)) | `g2sim/*.py`, `scripts/`, `tests/`, `module/`, `Makefile`, `meta.json`, `pyproject.toml`, `.github/`, and the prose in `README.md` and `docs/` |
+| Code, tests and build files written for this repository | MIT ([LICENSE](LICENSE)) | `g2sim/*.py`, `scripts/`, `tests/`, `module/`, `Makefile`, `meta.json`, `pyproject.toml`, `.github/`, and the prose in `README.md` and `docs/`. These files name AgiBot's joints and links (for example `idx21_arm_l_joint1`) and quote a few values from AgiBot's files; those names and values come from the CC BY-NC-SA files below. MIT covers what was written here, the code and text, and gives no rights to AgiBot's robot files |
 | AgiBot's G2 robot files, and everything made from them or showing them | Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International ([LICENSES/CC-BY-NC-SA-4.0.txt](LICENSES/CC-BY-NC-SA-4.0.txt)) | `assets/` (fetched by `scripts/fetch_assets.py`, never committed), `g2sim/data/` (the listing and the wrapper layer), `fragment/` (the fragment), `evidence/live/` (camera images and other output of the simulated robot), and the module archive `make module.tar.gz` builds |
 | AgiBot Genie Sim files (the G2 URDF) | Mozilla Public License 2.0 ([LICENSES/MPL-2.0.txt](LICENSES/MPL-2.0.txt)) | fetched into `assets/genie_sim/`, never committed |
 
-If a file is not named in this table, treat it as MIT only if it holds no AgiBot data. Anything that contains, shows or changes AgiBot's geometry, or numbers read out of AgiBot's files, is under CC BY-NC-SA 4.0.
+If a file is not named in this table: a file that contains, shows or changes AgiBot's geometry, or that is a set of numbers read out of AgiBot's files, is under CC BY-NC-SA 4.0. Anything else is MIT.
+
+GitHub's sidebar and `pyproject.toml` can show only a short license label. The table above is what applies.
 
 ## AgiBot G2 robot files (CC BY-NC-SA 4.0)
 

@@ -40,8 +40,9 @@ async def _sim_position(robot):
 
 
 async def test_robot_stands_on_its_wheels_where_it_was_placed_after_a_reset(robot):
-    # Found live on 2026-12-06: the robot spawned on its side 1.3 m away and tumbled,
-    # and 13 of the 16 other tests still passed. A reset puts it back at the spawn pose.
+    # Found live on 2026-12-06: the robot did not start where it was placed (in one run the
+    # chassis was 0.94 m under the floor after a reset), and 13 of the 16 other tests still
+    # passed. A reset puts a correctly loaded robot back at the spawn pose.
     from viam.components.generic import Generic
     from viam.components.movement_sensor import MovementSensor
 

@@ -3,7 +3,8 @@ name = "agibot-g2-sim"
 version = "0.1.0"
 description = "AgiBot G2 for Viam's Isaac Sim module: asset fetch, fragment and tests"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+# code: MIT. g2sim/data/ (packaged with it) is made from AgiBot's files: CC-BY-NC-SA-4.0. See NOTICE.md.
+license = { text = "MIT AND CC-BY-NC-SA-4.0" }
 dependencies = []
 
 [project.optional-dependencies]
