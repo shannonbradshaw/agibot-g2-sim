@@ -1,0 +1,39 @@
+Shutdown scheduled for Sun 2026-12-06 23:37:46 UTC, use 'shutdown -c' to cancel.
+viam-agent restarted at 2026-12-06 22:37:51Z; record taken 22:38:21Z, 30 s later
+host: agibot-g2-sim-2; gpu: NVIDIA L4, 580.173.02
+fork checkout /opt/g2/viam-isaac-sim: 3e6b7eacc745c160f68e0afb168bf9337dbe6c3b (76-usd-loader-link-base)
+repo checkout /opt/g2/agibot-g2-sim: 87d5c674f7e54f454a29f4dd913bc8693204fb4f
+--- module packages on disk
+/root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64
+/root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64.status.json
+/root/.viam/packages/data/module/part
+/root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64/assets/g2_base_root.usda
+/root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64/COMMIT: 02e26dcee804222d5330f3d022b8642f3fccce68
+--- viam-server version and module starts
+2026-12-06T22:37:54.427Z	WARN	rdk.modmanager.isaac-sim.first_run	config/module.go:318	failed to parse meta.json, skipping first run	{"error":"local non-tarball: did not search for meta.json","unpackedModDir":"/opt/g2/viam-isaac-sim","firstRunSuccessPath":"/opt
+2026-12-06T22:37:54.428Z	INFO	rdk.modmanager.isaac-sim	utils/env.go:222	Starting module with following Viam environment variables	
+2026-12-06T22:37:54.428Z	INFO	rdk.modmanager.agibot-g2	utils/env.go:222	Starting module with following Viam environment variables	
+2026-12-06T22:37:54.438Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":4088,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.0.1:8080"}
+--- world boot
+2026-12-06T22:38:09.986Z	INFO	viam-isaac-sim	sim_manager.py:2186	simulation dt: physics 0.01667s, rendering 0.06667s (4 physics substeps per rendered frame), capture 0.06667s
+2026-12-06T22:38:10.634Z	INFO	viam-isaac-sim	sim_manager.py:2273	physics: device=cpu gpu_dynamics=False fabricEnabled=None updateToUsd=True
+2026-12-06T22:38:10.635Z	INFO	viam-isaac-sim	sim_manager.py:2222	isaac sim world ready
+\_ Warp CUDA error: Failed to get driver entry point 'cuDeviceGetUuid' (CUDA error 1)
+\_ Warp CUDA error: Function cuDeviceGetUuid_f: a suitable driver entry point was not found
+--- resource build events
+2026-12-06T22:37:54.426Z complete rdk:service:motion/builtin 148.857µs
+2026-12-06T22:38:10.627Z complete rdk:component:generic/world 15.658682237s
+2026-12-06T22:38:11.355Z complete rdk:component:arm/torso 726.945805ms
+2026-12-06T22:38:11.539Z complete rdk:component:arm/right-arm 76.412036ms
+2026-12-06T22:38:11.609Z complete rdk:component:arm/left-arm 147.193564ms
+2026-12-06T22:38:12.218Z complete rdk:component:camera/head-cam 455.726479ms
+2026-12-06T22:38:14.028Z complete rdk:component:camera/left-wrist-cam 2.265159878s
+2026-12-06T22:38:14.205Z complete rdk:component:gripper/left-gripper 2.442043752s
+2026-12-06T22:38:14.804Z complete rdk:component:base/base 3.040605571s
+2026-12-06T22:38:15.228Z complete rdk:component:camera/lidar 3.464613567s
+2026-12-06T22:38:15.840Z complete rdk:component:camera/right-wrist-cam 4.076574252s
+2026-12-06T22:38:16.274Z complete rdk:component:arm/head 4.510594651s
+2026-12-06T22:38:16.388Z complete rdk:component:gripper/right-gripper 4.623897767s
+2026-12-06T22:38:16.516Z complete rdk:component:movement_sensor/imu 4.752010873s
+--- errors (first 12, deduplicated by message)
+WARN	rdk.modmanager.isaac-sim.first_run	config/module.go:318	failed to parse meta.json, skipping first run	{"error":"local non-tarball: did not search for meta.json","unpackedModDir":"/opt/g2/viam-isaac-sim","firstRunSuccessPath":"/opt/g2/viam-isaac-sim.first_run_succeeded","localPackagesDir":"/root/.viam/packages-local","cwd":"/opt/viam","envViamModuleRoot":"","module":"isaac-sim"}

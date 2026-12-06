@@ -24,8 +24,8 @@ The simulated robot does not run in this module. Isaac Sim's world lives inside 
 ## Evidence
 
 - `viam-server` replaces `${packages.<type>.<name>}` in component attributes with the package's local folder: rdk `config/placeholder_replacement.go`, `ReplacePlaceholders` and `replacePackagePlaceholder`, read at rdk commit `94205a14`.
-- Run on 2026-12-06, on a machine with the fragment exactly as committed (`viam-labs:isaac-sim` 0.0.7-rc4 and `shannon:agibot-g2-sim` 0.1.0, both from the registry): the torso loaded the USD from `/root/.viam/packages/data/module/...`, all 13 components were built, and the 16 live tests passed. Output: [../evidence/live/pytest-registry-fragment.txt](../evidence/live/pytest-registry-fragment.txt).
-- The archive is 42 MB. The upload took one `viam module upload` call.
+- Run on 2026-12-06 on a machine whose config is only a reference to the fragment (`viam-labs:isaac-sim` 0.0.7-rc4 and `shannon:agibot-g2-sim` 0.1.1, both from the registry): the asset module's package folder on the VM holds `assets/g2_base_root.usda`, all 13 components were built, and the 17 live tests passed. Files: [boot.log](../evidence/live/r4-registry-fragment/boot.log), [pytest.txt](../evidence/live/r4-registry-fragment/pytest.txt).
+- The archive is 42 MB. The upload took one `viam module upload` call: [upload.txt](../evidence/live/r4-registry-upload/upload.txt). Version 0.1.1 was built from commit `02e26dc`; the archive's `COMMIT` file says so.
 
 ## The other route
 

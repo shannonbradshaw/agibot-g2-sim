@@ -1,0 +1,90 @@
+{
+ "run_id": "r4-registry-fragment",
+ "measured_at": "2026-12-06T22:36:43Z",
+ "before_reset": {
+  "sim_time_s": 1.7,
+  "x_m": 0.0003,
+  "y_m": 0.0,
+  "z_m": 0.04,
+  "roll_deg": -0.0,
+  "pitch_deg": 0.0,
+  "yaw_deg": 0.0
+ },
+ "reset_reply": {
+  "ok": true
+ },
+ "after_reset": [
+  {
+   "sim_time_s": 0.167,
+   "x_m": 0.0007,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  {
+   "sim_time_s": 0.5,
+   "x_m": 0.0001,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  {
+   "sim_time_s": 0.833,
+   "x_m": 0.0002,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  {
+   "sim_time_s": 1.167,
+   "x_m": 0.0002,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  {
+   "sim_time_s": 1.533,
+   "x_m": 0.0002,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  {
+   "sim_time_s": 1.9,
+   "x_m": 0.0002,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  {
+   "sim_time_s": 2.233,
+   "x_m": 0.0002,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  {
+   "sim_time_s": 2.567,
+   "x_m": 0.0002,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  }
+ ]
+}

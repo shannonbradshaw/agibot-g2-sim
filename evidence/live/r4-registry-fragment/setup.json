@@ -1,0 +1,42 @@
+{
+ "run_id": "r4-registry-fragment",
+ "measured_at": "2026-12-06T22:36:42Z",
+ "lines": [
+  "g2 part: <part-id>",
+  "g2 config sha256: ae2839da39551c21cd06643f35541ddcd1846c3ecb8abcc382fc78204b68ec9a",
+  "g2 fragment: <fragment-id> name agibot-g2-isaac",
+  "g2 module (fragment agibot-g2-isaac): viam-labs:isaac-sim version 0.0.7-rc4",
+  "g2 module (fragment agibot-g2-isaac): shannon:agibot-g2-sim version 0.1.1",
+  "g2 usd_path (fragment agibot-g2-isaac): ${packages.module.m_agibot-g2}/assets/g2_base_root.usda"
+ ],
+ "resources": [
+  "arm/head",
+  "arm/left-arm",
+  "arm/right-arm",
+  "arm/torso",
+  "base/base",
+  "camera/head-cam",
+  "camera/left-wrist-cam",
+  "camera/lidar",
+  "camera/right-wrist-cam",
+  "generic/world",
+  "gripper/left-gripper",
+  "gripper/right-gripper",
+  "motion/builtin",
+  "movement_sensor/imu"
+ ],
+ "world_status": {
+  "booted": true,
+  "playing": true,
+  "error": "",
+  "mock": false,
+  "settings": {
+   "livestream": false,
+   "headless": true,
+   "real_time": false,
+   "kit_settings": {},
+   "render_quality": "default",
+   "camera_idle_sec": 0.0
+  }
+ }
+}

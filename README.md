@@ -18,7 +18,8 @@ The robot files are AgiBot's and are licensed for non-commercial use only. Read 
 | [tests/live/](tests/live/) | Checks against a running machine |
 | [docs/asset-delivery.md](docs/asset-delivery.md) | How the robot files reach a machine |
 | [docs/live-run.md](docs/live-run.md) | The live run on Isaac Sim 5.0.0: results, boot times, what it changed |
-| [evidence/live/](evidence/live/) | Test output and camera images from that run |
+| [evidence/live/](evidence/live/) | Test output, logs, measurements and camera images from the live runs, one folder per run |
+| [scripts/live_evidence.py](scripts/live_evidence.py), [g2sim/live.py](g2sim/live.py) | Record measurements from a live machine; describe what a machine is running |
 
 The robot is the `G2_crsB_omnipicker` variant from AgiBot's `GenieSimAssets` dataset. AgiBot's files are used unchanged. This repository does not contain AgiBot's files. `scripts/fetch_assets.py` downloads them.
 
@@ -39,7 +40,7 @@ All of them are models of `viam-labs:isaac-sim`, pinned to version `0.0.7-rc4`. 
 | `head-cam` | camera | Color and depth, 640x400, at the pose and lens of AgiBot's `Head_Front_Camera` |
 | `left-wrist-cam` | camera | Color, 640x480, at the pose and lens of AgiBot's `Left_Camera` |
 | `right-wrist-cam` | camera | Color, 640x480, at the pose and lens of AgiBot's `Right_Camera` |
-| `lidar` | camera (point clouds) | A stand-in: the module's `ouster_os1_32` preset, 450 mm ahead of the chassis centre |
+| `lidar` | camera (point clouds) | A stand-in: the module's `ouster_os1_32` preset, 450 mm ahead of the chassis centre, outside the chassis shell |
 | `imu` | movement sensor | A stand-in: readings from `chassis_link` |
 
 AgiBot counts 26 degrees of freedom on the G2: 14 in the arms, 3 in the neck, 5 in the waist and legs, and 4 in the chassis (one per wheel module). The USD drives 32 joints: the 22 limb joints, a steer joint and a roll joint in each of the 4 wheel modules, and one joint in each gripper. The fragment gives each of the 32 to exactly one component.
@@ -50,6 +51,7 @@ What the fragment does not model:
 - The real lidars and IMU. AgiBot's USD has no lidar or IMU, so their position here is a placeholder.
 - Ultrasonic sensors and joint torque sensing.
 - A start pose. The robot starts at the USD's zero pose, with both arms straight out to the sides.
+- A base frame that follows the robot. Viam's frame system keeps `base` where the robot spawned; read the IMU for where the robot is.
 
 ## Add the fragment to a machine
 
@@ -101,7 +103,9 @@ export G2_API_KEY=<key>
 python -m pytest tests/live -v
 ```
 
-Without those variables the live tests are skipped. They move every limb, open and close both grippers, drive the base about half a metre and turn it, and read every camera and sensor. They save one image from each camera to `evidence/live/`.
+Without those variables the live tests are skipped. They reset the world and check the robot stands where it was placed, move every limb, open and close both grippers, drive the base about half a metre and turn it, and read every camera and sensor. The report header names the machine and, with `G2_PART_ID` set, its module versions and fragment id. Images go to `evidence/live/<run id>/`; set `G2_RUN_ID` to name the run.
+
+`python scripts/live_evidence.py setup pose lidar imu link-base` records the measurements that [docs/live-run.md](docs/live-run.md) reports, one file each, in the same folder.
 
 ## Rebuild the generated files
 
