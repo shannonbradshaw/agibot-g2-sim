@@ -135,10 +135,16 @@ async def test_camera_returns_a_real_image(robot, name, sources):
 async def test_lidar_returns_points(robot):
     from viam.components.camera import Camera
 
-    cloud, mime = await Camera.from_robot(robot, "lidar").get_point_cloud()
-    assert "pcd" in mime
-    header = cloud[:400].decode("ascii", errors="replace")
-    points = int(header.split("POINTS")[1].split()[0])
+    lidar = Camera.from_robot(robot, "lidar")
+    points = 0
+    for _ in range(10):  # the first scan after a start or reset is empty until one rotation completes
+        cloud, mime = await lidar.get_point_cloud()
+        assert "pcd" in mime
+        header = cloud[:400].decode("ascii", errors="replace")
+        points = int(header.split("POINTS")[1].split()[0])
+        if points:
+            break
+        await asyncio.sleep(1.0)
     assert points > 100
 
 

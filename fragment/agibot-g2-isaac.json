@@ -382,9 +382,9 @@
       "frame": {
         "parent": "base",
         "translation": {
-          "x": 300.0,
+          "x": 450.0,
           "y": 0.0,
-          "z": 150.0
+          "z": 100.0
         },
         "orientation": {
           "type": "quaternion",
@@ -406,7 +406,7 @@
       "model": "viam-labs:isaac-sim:movement_sensor",
       "attributes": {
         "world": "world",
-        "prim_path": "/World/g2/base_link"
+        "prim_path": "/World/g2/chassis_link"
       },
       "frame": {
         "parent": "base"

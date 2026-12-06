@@ -264,7 +264,15 @@ def test_lidar_and_imu_ride_on_the_chassis():
     lidar, imu = _attrs("lidar"), _attrs("imu")
     assert _link(lidar["parent_prim"]) == "base_link"
     assert lidar["sensor"] in {"rplidar_s2e", "ouster_os1_32", "robosense_vega"}
-    assert _link(imu["prim_path"]) == "base_link"
+    # Not base_link itself: it is the articulation root link, and Isaac cannot read a
+    # root link's velocities through a rigid-body view (live run, 2026-12-06). The IMU
+    # reads chassis_link, which a fixed joint holds on base_link with no offset.
+    imu_link = _link(imu["prim_path"])
+    assert imu_link != "base_link"
+    (mount,) = [j for j in MODEL["joints"].values() if j["body1"] == imu_link]
+    assert mount["type"] == "fixed" and mount["body0"] == "base_link"
+    position, quat = g2model.pose_in(MODEL, imu_link, "base_link")
+    assert position == pytest.approx((0, 0, 0), abs=1e-6) and abs(quat[0]) == pytest.approx(1, abs=1e-6)
     assert COMPONENTS["lidar"]["frame"]["parent"] == "base"
 
 

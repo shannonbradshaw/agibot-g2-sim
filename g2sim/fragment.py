@@ -49,8 +49,13 @@ CAMERAS = {
 # The USD has no lidar or IMU prims. These are stand-ins: an OS1-32 preset on the
 # front of the chassis and an IMU on the chassis link.
 LIDAR_SENSOR = "ouster_os1_32"
-LIDAR_IN_BASE_LINK_MM = (300.0, 0.0, 150.0)
+# Ahead of the chassis shell, which ends 384 mm in front of base_link: a lidar inside
+# the shell returned no points (live run, 2026-12-06).
+LIDAR_IN_BASE_LINK_MM = (450.0, 0.0, 100.0)
 CHASSIS_LINK = "base_link"
+# base_link is the articulation root link, whose velocities Isaac cannot read through a
+# rigid-body view; chassis_link is fixed to it with no offset
+IMU_LINK = "chassis_link"
 # USD cameras look along -Z with +Y up; Viam camera frames look along +Z with +Y down
 _USD_TO_OPTICAL = (0.0, 1.0, 0.0, 0.0)
 
@@ -191,7 +196,7 @@ def build(model: dict[str, Any], asset_root: str = DEFAULT_ASSET_ROOT) -> dict[s
             "imu",
             "movement_sensor",
             "rdk:component:movement_sensor",
-            {"prim_path": f"{PRIM}/{CHASSIS_LINK}"},
+            {"prim_path": f"{PRIM}/{IMU_LINK}"},
             _frame("base"),
             ("torso",),
         )
