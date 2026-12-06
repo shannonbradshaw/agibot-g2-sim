@@ -373,7 +373,8 @@ def test_lidar_and_imu_ride_on_the_chassis():
 
 
 def test_lidar_is_outside_the_chassis_shell():
-    # Live, 2026-12-06: at (300, 0, 150) mm, inside the shell, the lidar returned 0 points.
+    # Live, 2026-12-06: at (300, 0, 150) mm, inside the shell, a scan held about 100 points
+    # against about 12,800 outside it (evidence/live/r4-lidar-*).
     shell = MODEL["chassis_shell_in_base_link_m"]
     position, _ = _frame_pose("lidar")
     inside = all(low <= value <= high for value, low, high in zip(position, shell["min"], shell["max"]))

@@ -19,7 +19,7 @@ ISAAC_MODULE_ID = "viam-labs:isaac-sim"
 ISAAC_MODULE_VERSION = "0.0.7-rc4"
 ASSET_MODULE_ID = "shannon:agibot-g2-sim"
 ASSET_MODULE_NAME = "agibot-g2"
-ASSET_MODULE_VERSION = "0.1.0"
+ASSET_MODULE_VERSION = "0.1.1"
 # viam-server unpacks a registry module into a package named m_<module name>
 DEFAULT_ASSET_ROOT = "${packages.module.m_%s}/assets" % ASSET_MODULE_NAME
 # this repository's layer over AgiBot's robot.usda: base_link as the articulation root
@@ -52,8 +52,9 @@ CAMERAS = {
 # The USD has no lidar or IMU prims. These are stand-ins: an OS1-32 preset on the
 # front of the chassis and an IMU on the chassis link.
 LIDAR_SENSOR = "ouster_os1_32"
-# Ahead of the chassis shell, which ends 384 mm in front of base_link: a lidar inside
-# the shell returned no points (live run, 2026-12-06).
+# Ahead of the chassis shell, which ends 384 mm in front of base_link. Inside the shell,
+# at (300, 0, 150), a scan held about 100 points; here, about 12,800 with two boxes in
+# view (evidence/live/r4-lidar-*, 2026-12-06).
 LIDAR_IN_BASE_LINK_MM = (450.0, 0.0, 100.0)
 CHASSIS_LINK = "base_link"
 # base_link is the articulation root link, whose velocities Isaac cannot read through a

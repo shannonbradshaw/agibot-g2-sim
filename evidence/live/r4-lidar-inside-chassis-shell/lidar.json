@@ -1,0 +1,36 @@
+{
+ "run_id": "r4-lidar-inside-chassis-shell",
+ "measured_at": "2026-12-06T22:32:11Z",
+ "scans": [
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 1384,
+   "points": 105
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 1360,
+   "points": 103
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 1360,
+   "points": 103
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 120,
+   "points": 0
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 1384,
+   "points": 105
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 1336,
+   "points": 101
+  }
+ ]
+}

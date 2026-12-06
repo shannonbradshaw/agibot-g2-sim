@@ -1,0 +1,270 @@
+=== journal excerpt, session of 2026-12-06 21:25Z to 21:57Z
+--- viam-server starts
+2026-12-06T21:25:38.244Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":3612,"version":"1.6.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.0
+2026-12-06T21:30:51.502Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
+2026-12-06T21:31:00.076Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":4261,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:40:29.170Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
+2026-12-06T21:40:32.715Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":5198,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:41:23.157Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
+2026-12-06T21:41:26.613Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":5609,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:42:37.612Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
+2026-12-06T21:42:41.126Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":6024,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:43:42.436Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
+2026-12-06T21:43:45.865Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":6448,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:45:53.820Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
+2026-12-06T21:45:57.299Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":6865,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:55:21.038Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
+2026-12-06T21:55:24.528Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":7803,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:56:50.366Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
+--- world boot lines, timeouts
+2026-12-06T21:30:39.787Z	ERROR	rdk.resource_manager.rdk:component:generic/world	resource/graph_node.go:337	resource build error: rpc error: code = DeadlineExceeded desc = Timeout while adding resource	{"resource":"rdk:component:generic/world","model":"viam-labs:isaac-sim:world"}
+2026-12-06T21:30:39.788Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:generic/world","model":"viam-labs:isaac-sim:world","revision":"1796416564271","duration":"5m0.009984754s","duration_us":300009984,"error":"rpc error: cod
+2026-12-06T21:30:39.804Z	ERROR	rdk.resource_manager.rdk:component:arm/torso	resource/graph_node.go:337	resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc = Timeout wh
+2026-12-06T21:30:39.805Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:arm/torso","model":"viam-labs:isaac-sim:arm","revision":"1796416564271","duration":"9.334961ms","duration_us":9334,"error":"dependency world is not ready
+2026-12-06T21:30:39.805Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/wor
+2026-12-06T21:30:39.823Z	ERROR	rdk.resource_manager.rdk:component:arm/right-arm	resource/graph_node.go:337	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource r
+2026-12-06T21:30:39.824Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:arm/right-arm","model":"viam-labs:isaac-sim:arm","revision":"1796416564271","duration":"8.467029ms","duration_us":8467,"error":"dependency torso is not r
+2026-12-06T21:30:39.825Z	ERROR	rdk.resource_manager.rdk:component:arm/left-arm	resource/graph_node.go:337	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rd
+2026-12-06T21:30:39.825Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:arm/left-arm","model":"viam-labs:isaac-sim:arm","revision":"1796416564271","duration":"11.490044ms","duration_us":11490,"error":"dependency torso is not 
+2026-12-06T21:30:39.826Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/left-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tors
+2026-12-06T21:30:39.826Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/right-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tor
+2026-12-06T21:30:39.826Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/wor
+2026-12-06T21:30:39.865Z	ERROR	rdk.resource_manager.rdk:component:camera/lidar	resource/graph_node.go:337	resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc = Timeout
+2026-12-06T21:30:39.865Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:camera/lidar","model":"viam-labs:isaac-sim:lidar","revision":"1796416564271","duration":"17.177547ms","duration_us":17177,"error":"dependency world is no
+2026-12-06T21:30:39.877Z	ERROR	rdk.resource_manager.rdk:component:movement_sensor/imu	resource/graph_node.go:337	resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc = 
+2026-12-06T21:30:39.878Z	ERROR	rdk.resource_manager.rdk:component:arm/head	resource/graph_node.go:337	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:co
+2026-12-06T21:30:39.878Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:movement_sensor/imu","model":"viam-labs:isaac-sim:movement_sensor","revision":"1796416564271","duration":"24.366079ms","duration_us":24366,"error":"depen
+2026-12-06T21:30:39.879Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:arm/head","model":"viam-labs:isaac-sim:arm","revision":"1796416564271","duration":"22.841666ms","duration_us":22841,"error":"dependency torso is not read
+2026-12-06T21:30:39.885Z	ERROR	rdk.resource_manager.rdk:component:camera/left-wrist-cam	resource/graph_node.go:337	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=re
+2026-12-06T21:30:39.885Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:camera/left-wrist-cam","model":"viam-labs:isaac-sim:camera","revision":"1796416564271","duration":"15.694764ms","duration_us":15694,"error":"dependency t
+2026-12-06T21:30:39.888Z	ERROR	rdk.resource_manager.rdk:component:camera/right-wrist-cam	resource/graph_node.go:337	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=r
+2026-12-06T21:30:39.888Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:camera/right-wrist-cam","model":"viam-labs:isaac-sim:camera","revision":"1796416564271","duration":"26.896669ms","duration_us":26896,"error":"dependency 
+2026-12-06T21:30:39.894Z	ERROR	rdk.resource_manager.rdk:component:gripper/right-gripper	resource/graph_node.go:337	resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc 
+2026-12-06T21:30:39.894Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:gripper/right-gripper","model":"viam-labs:isaac-sim:gripper","revision":"1796416564271","duration":"25.037374ms","duration_us":25037,"error":"dependency 
+2026-12-06T21:30:39.898Z	ERROR	rdk.resource_manager.rdk:component:gripper/left-gripper	resource/graph_node.go:337	resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc =
+2026-12-06T21:30:39.898Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:gripper/left-gripper","model":"viam-labs:isaac-sim:gripper","revision":"1796416564271","duration":"12.466928ms","duration_us":12466,"error":"dependency w
+2026-12-06T21:30:39.903Z	ERROR	rdk.resource_manager.rdk:component:base/base	resource/graph_node.go:337	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:c
+2026-12-06T21:30:39.903Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:base/base","model":"viam-labs:isaac-sim:base","revision":"1796416564271","duration":"19.367886ms","duration_us":19367,"error":"dependency torso is not re
+2026-12-06T21:30:39.905Z	ERROR	rdk.resource_manager.rdk:component:camera/head-cam	resource/graph_node.go:337	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource
+2026-12-06T21:30:39.905Z	INFO	rdk.activity	impl/resource_manager.go:899		{"activity":"resource_construct","event":"fail","resource":"rdk:component:camera/head-cam","model":"viam-labs:isaac-sim:camera","revision":"1796416564271","duration":"9.432403ms","duration_us":9432,"error":"dependency torso is 
+2026-12-06T21:30:39.907Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/head not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso no
+2026-12-06T21:30:39.907Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/left-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tors
+2026-12-06T21:30:39.907Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/right-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tor
+2026-12-06T21:30:39.907Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/wor
+2026-12-06T21:30:39.907Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/left-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:
+2026-12-06T21:30:39.907Z	WARN	rdk.framesystem	impl/local_robot.go:1391	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/right-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component
+2026-12-06T21:34:01.790Z	INFO	viam-isaac-sim	sim_manager.py:2273	physics: device=cpu gpu_dynamics=False fabricEnabled=None updateToUsd=True
+2026-12-06T21:34:01.793Z	INFO	viam-isaac-sim	sim_manager.py:2222	isaac sim world ready
+2026-12-06T21:40:50.026Z	INFO	viam-isaac-sim	sim_manager.py:2273	physics: device=cpu gpu_dynamics=False fabricEnabled=None updateToUsd=True
+2026-12-06T21:40:50.027Z	INFO	viam-isaac-sim	sim_manager.py:2222	isaac sim world ready
+2026-12-06T21:41:43.505Z	INFO	viam-isaac-sim	sim_manager.py:2273	physics: device=cpu gpu_dynamics=False fabricEnabled=None updateToUsd=True
+2026-12-06T21:41:43.506Z	INFO	viam-isaac-sim	sim_manager.py:2222	isaac sim world ready
+2026-12-06T21:42:58.235Z	INFO	viam-isaac-sim	sim_manager.py:2273	physics: device=cpu gpu_dynamics=False fabricEnabled=None updateToUsd=True
+2026-12-06T21:42:58.237Z	INFO	viam-isaac-sim	sim_manager.py:2222	isaac sim world ready
+2026-12-06T21:44:02.591Z	INFO	viam-isaac-sim	sim_manager.py:2273	physics: device=cpu gpu_dynamics=False fabricEnabled=None updateToUsd=True
+2026-12-06T21:44:02.599Z	INFO	viam-isaac-sim	sim_manager.py:2222	isaac sim world ready
+2026-12-06T21:51:04.926Z	ERROR	rdk.resource_manager.rdk:component:generic/world	resource/graph_node.go:360	resource build error: rpc error: code = DeadlineExceeded desc = Timeout while adding resource	{"resource":"rdk:component:generic/world","model":"viam-labs:isaac-sim:world"}
+2026-12-06T21:51:04.926Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:generic/world","model":"viam-labs:isaac-sim:world","revision":"1796593546460","duration":"5m0.007639119s","duration_us":300007639,"stage":"build","error"
+2026-12-06T21:51:04.939Z	ERROR	rdk.resource_manager.rdk:component:arm/torso	resource/graph_node.go:360	resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc = Timeout wh
+2026-12-06T21:51:04.939Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:arm/torso","model":"viam-labs:isaac-sim:arm","revision":"1796593546460","duration":"7.439304ms","duration_us":7439,"stage":"build","error":"dependency wo
+2026-12-06T21:51:04.939Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/wor
+2026-12-06T21:51:04.949Z	ERROR	rdk.resource_manager.rdk:component:arm/right-arm	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource r
+2026-12-06T21:51:04.949Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:arm/right-arm","model":"viam-labs:isaac-sim:arm","revision":"1796593546460","duration":"8.506726ms","duration_us":8506,"stage":"build","error":"dependenc
+2026-12-06T21:51:04.951Z	ERROR	rdk.resource_manager.rdk:component:arm/left-arm	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rd
+2026-12-06T21:51:04.951Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:arm/left-arm","model":"viam-labs:isaac-sim:arm","revision":"1796593546460","duration":"10.382611ms","duration_us":10382,"stage":"build","error":"dependen
+2026-12-06T21:51:04.951Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/left-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tors
+2026-12-06T21:51:04.952Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/right-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tor
+2026-12-06T21:51:04.952Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/wor
+2026-12-06T21:51:04.972Z	ERROR	rdk.resource_manager.rdk:component:camera/lidar	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rd
+2026-12-06T21:51:04.972Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:camera/lidar","model":"viam-labs:isaac-sim:lidar","revision":"1796593546460","duration":"19.832074ms","duration_us":19832,"stage":"build","error":"depend
+2026-12-06T21:51:04.974Z	ERROR	rdk.resource_manager.rdk:component:arm/head	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:co
+2026-12-06T21:51:04.975Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:arm/head","model":"viam-labs:isaac-sim:arm","revision":"1796593546460","duration":"21.853814ms","duration_us":21853,"stage":"build","error":"dependency t
+2026-12-06T21:51:04.977Z	ERROR	rdk.resource_manager.rdk:component:movement_sensor/imu	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=reso
+2026-12-06T21:51:04.977Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:movement_sensor/imu","model":"viam-labs:isaac-sim:movement_sensor","revision":"1796593546460","duration":"23.684118ms","duration_us":23684,"stage":"build
+2026-12-06T21:51:04.979Z	ERROR	rdk.resource_manager.rdk:component:camera/left-wrist-cam	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=re
+2026-12-06T21:51:04.979Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:camera/left-wrist-cam","model":"viam-labs:isaac-sim:camera","revision":"1796593546460","duration":"26.094088ms","duration_us":26094,"stage":"build","erro
+2026-12-06T21:51:04.983Z	ERROR	rdk.resource_manager.rdk:component:gripper/right-gripper	resource/graph_node.go:360	resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc 
+2026-12-06T21:51:04.983Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:gripper/right-gripper","model":"viam-labs:isaac-sim:gripper","revision":"1796593546460","duration":"29.841539ms","duration_us":29841,"stage":"build","err
+2026-12-06T21:51:04.984Z	ERROR	rdk.resource_manager.rdk:component:gripper/left-gripper	resource/graph_node.go:360	resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc =
+2026-12-06T21:51:04.984Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:gripper/left-gripper","model":"viam-labs:isaac-sim:gripper","revision":"1796593546460","duration":"29.838737ms","duration_us":29838,"stage":"build","erro
+2026-12-06T21:51:04.987Z	ERROR	rdk.resource_manager.rdk:component:camera/right-wrist-cam	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=r
+2026-12-06T21:51:04.987Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:camera/right-wrist-cam","model":"viam-labs:isaac-sim:camera","revision":"1796593546460","duration":"32.80407ms","duration_us":32804,"stage":"build","erro
+2026-12-06T21:51:04.988Z	ERROR	rdk.resource_manager.rdk:component:camera/head-cam	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource
+2026-12-06T21:51:04.988Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:camera/head-cam","model":"viam-labs:isaac-sim:camera","revision":"1796593546460","duration":"33.347077ms","duration_us":33347,"stage":"build","error":"de
+2026-12-06T21:51:04.991Z	ERROR	rdk.resource_manager.rdk:component:base/base	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:c
+2026-12-06T21:51:04.991Z	INFO	rdk.activity	impl/resource_manager.go:977		{"activity":"resource_construct","event":"fail","resource":"rdk:component:base/base","model":"viam-labs:isaac-sim:base","revision":"1796593546460","duration":"32.476453ms","duration_us":32476,"stage":"build","error":"dependency
+2026-12-06T21:51:04.992Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/head not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso no
+2026-12-06T21:51:04.992Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/left-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tors
+2026-12-06T21:51:04.992Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/right-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tor
+2026-12-06T21:51:04.992Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/wor
+2026-12-06T21:51:04.992Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/left-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:
+2026-12-06T21:51:04.992Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/right-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component
+2026-12-06T21:53:42.259Z	INFO	viam-isaac-sim	sim_manager.py:2257	physics: device=cpu gpu_dynamics=False fabricEnabled=None updateToUsd=True
+2026-12-06T21:53:42.260Z	INFO	viam-isaac-sim	sim_manager.py:2211	isaac sim world ready
+2026-12-06T21:53:42.263Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/head not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso no
+2026-12-06T21:53:42.263Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/left-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tors
+2026-12-06T21:53:42.263Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/right-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tor
+2026-12-06T21:53:42.263Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/wor
+2026-12-06T21:53:42.264Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/left-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:
+2026-12-06T21:53:42.264Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/right-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component
+2026-12-06T21:53:52.818Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/head not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso no
+2026-12-06T21:53:52.818Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/left-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tors
+2026-12-06T21:53:52.818Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/right-arm not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/tor
+2026-12-06T21:53:52.818Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/left-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:
+2026-12-06T21:53:52.818Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/right-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component
+2026-12-06T21:53:53.041Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:arm/head not available; reason=resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso no
+2026-12-06T21:53:53.041Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/left-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:
+2026-12-06T21:53:53.041Z	WARN	rdk.framesystem	impl/local_robot.go:1497	InputEnabled component is not available. Omitting from FrameSystem.	{"err":"resource rdk:component:gripper/right-gripper not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component
+2026-12-06T21:55:43.570Z	INFO	viam-isaac-sim	sim_manager.py:2273	physics: device=cpu gpu_dynamics=False fabricEnabled=None updateToUsd=True
+2026-12-06T21:55:43.571Z	INFO	viam-isaac-sim	sim_manager.py:2222	isaac sim world ready
+\_ Warp CUDA error: Failed to get driver entry point 'cuDeviceGetUuid' (CUDA error 1)
+\_ Warp CUDA error: Function cuDeviceGetUuid_f: a suitable driver entry point was not found
+--- resource build events
+2026-12-06T21:25:38.236Z complete rdk:service:motion/builtin 164.402µs
+2026-12-06T21:30:39.788Z fail rdk:component:generic/world 5m0.009984754s
+2026-12-06T21:30:39.805Z fail rdk:component:arm/torso 9.334961ms
+2026-12-06T21:30:39.824Z fail rdk:component:arm/right-arm 8.467029ms
+2026-12-06T21:30:39.825Z fail rdk:component:arm/left-arm 11.490044ms
+2026-12-06T21:30:39.865Z fail rdk:component:camera/lidar 17.177547ms
+2026-12-06T21:30:39.878Z fail rdk:component:movement_sensor/imu 24.366079ms
+2026-12-06T21:30:39.879Z fail rdk:component:arm/head 22.841666ms
+2026-12-06T21:30:39.885Z fail rdk:component:camera/left-wrist-cam 15.694764ms
+2026-12-06T21:30:39.888Z fail rdk:component:camera/right-wrist-cam 26.896669ms
+2026-12-06T21:30:39.894Z fail rdk:component:gripper/right-gripper 25.037374ms
+2026-12-06T21:30:39.898Z fail rdk:component:gripper/left-gripper 12.466928ms
+2026-12-06T21:30:39.903Z fail rdk:component:base/base 19.367886ms
+2026-12-06T21:30:39.905Z fail rdk:component:camera/head-cam 9.432403ms
+2026-12-06T21:30:40.673Z fail rdk:component:generic/world 726.429931ms
+2026-12-06T21:31:00.067Z complete rdk:service:motion/builtin 237.3µs
+2026-12-06T21:34:01.795Z complete rdk:component:generic/world 3m0.679341677s
+2026-12-06T21:34:12.565Z complete rdk:component:arm/torso 10.768334384s
+2026-12-06T21:34:12.780Z complete rdk:component:arm/right-arm 128.404307ms
+2026-12-06T21:34:13.129Z complete rdk:component:arm/left-arm 477.41354ms
+2026-12-06T21:34:14.117Z complete rdk:component:base/base 720.918064ms
+2026-12-06T21:34:14.208Z complete rdk:component:movement_sensor/imu 811.643997ms
+2026-12-06T21:34:14.246Z complete rdk:component:gripper/right-gripper 849.602228ms
+2026-12-06T21:34:14.580Z complete rdk:component:camera/right-wrist-cam 1.183584569s
+2026-12-06T21:34:24.540Z complete rdk:component:camera/left-wrist-cam 11.143048004s
+2026-12-06T21:34:25.067Z complete rdk:component:camera/head-cam 11.670549539s
+2026-12-06T21:34:26.098Z complete rdk:component:camera/lidar 12.701122587s
+2026-12-06T21:34:38.765Z complete rdk:component:arm/head 25.367820028s
+2026-12-06T21:34:39.405Z complete rdk:component:gripper/left-gripper 26.008386845s
+2026-12-06T21:40:32.705Z complete rdk:service:motion/builtin 169.812µs
+2026-12-06T21:40:50.030Z complete rdk:component:generic/world 16.779259174s
+2026-12-06T21:40:50.766Z complete rdk:component:arm/torso 730.702675ms
+2026-12-06T21:40:50.956Z complete rdk:component:arm/left-arm 113.026083ms
+2026-12-06T21:40:51.025Z complete rdk:component:arm/right-arm 181.056124ms
+2026-12-06T21:40:51.312Z complete rdk:component:gripper/right-gripper 143.596985ms
+2026-12-06T21:40:51.594Z complete rdk:component:camera/right-wrist-cam 423.960543ms
+2026-12-06T21:40:53.865Z complete rdk:component:base/base 2.693867308s
+2026-12-06T21:40:54.197Z complete rdk:component:camera/left-wrist-cam 3.025886925s
+2026-12-06T21:40:54.752Z complete rdk:component:camera/lidar 3.580395857s
+2026-12-06T21:40:55.484Z complete rdk:component:camera/head-cam 4.312421079s
+2026-12-06T21:40:56.005Z complete rdk:component:gripper/left-gripper 4.833220633s
+2026-12-06T21:40:56.095Z complete rdk:component:arm/head 4.922844931s
+2026-12-06T21:40:56.280Z fail rdk:component:movement_sensor/imu 5.107566535s
+2026-12-06T21:40:58.738Z fail rdk:component:movement_sensor/imu 50.079495ms
+2026-12-06T21:41:03.782Z fail rdk:component:movement_sensor/imu 38.616735ms
+2026-12-06T21:41:08.844Z fail rdk:component:movement_sensor/imu 56.402594ms
+2026-12-06T21:41:13.899Z fail rdk:component:movement_sensor/imu 51.213457ms
+2026-12-06T21:41:18.956Z fail rdk:component:movement_sensor/imu 78.288251ms
+2026-12-06T21:41:19.037Z fail rdk:component:movement_sensor/imu 67.795367ms
+2026-12-06T21:41:26.604Z complete rdk:service:motion/builtin 203.773µs
+2026-12-06T21:41:43.510Z complete rdk:component:generic/world 16.260102987s
+2026-12-06T21:41:44.240Z complete rdk:component:arm/torso 728.756247ms
+2026-12-06T21:41:44.399Z complete rdk:component:arm/right-arm 96.028201ms
+2026-12-06T21:41:44.464Z complete rdk:component:arm/left-arm 160.052262ms
+2026-12-06T21:41:44.976Z complete rdk:component:camera/left-wrist-cam 410.508968ms
+2026-12-06T21:41:47.203Z complete rdk:component:base/base 2.636954757s
+2026-12-06T21:41:47.536Z complete rdk:component:camera/right-wrist-cam 2.970040092s
+2026-12-06T21:41:47.762Z complete rdk:component:arm/head 3.196294523s
+2026-12-06T21:41:47.832Z complete rdk:component:gripper/right-gripper 3.265748091s
+2026-12-06T21:41:48.230Z complete rdk:component:camera/head-cam 3.663733865s
+2026-12-06T21:41:48.510Z complete rdk:component:movement_sensor/imu 3.943905378s
+2026-12-06T21:41:49.049Z complete rdk:component:camera/lidar 4.482523293s
+2026-12-06T21:41:49.459Z complete rdk:component:gripper/left-gripper 4.894385132s
+2026-12-06T21:42:41.115Z complete rdk:service:motion/builtin 139.574µs
+2026-12-06T21:42:58.241Z complete rdk:component:generic/world 16.581051539s
+2026-12-06T21:42:58.986Z complete rdk:component:arm/torso 743.279664ms
+2026-12-06T21:42:59.134Z complete rdk:component:arm/right-arm 76.445511ms
+2026-12-06T21:42:59.209Z complete rdk:component:arm/left-arm 151.784449ms
+2026-12-06T21:42:59.720Z complete rdk:component:camera/right-wrist-cam 379.06648ms
+2026-12-06T21:43:01.768Z complete rdk:component:camera/lidar 2.427850932s
+2026-12-06T21:43:02.156Z complete rdk:component:arm/head 2.813867051s
+2026-12-06T21:43:02.194Z complete rdk:component:gripper/right-gripper 2.852041111s
+2026-12-06T21:43:02.540Z complete rdk:component:camera/head-cam 3.197219229s
+2026-12-06T21:43:02.965Z complete rdk:component:movement_sensor/imu 3.622313769s
+2026-12-06T21:43:03.012Z complete rdk:component:gripper/left-gripper 3.669476237s
+2026-12-06T21:43:03.638Z complete rdk:component:base/base 4.295292469s
+2026-12-06T21:43:03.957Z complete rdk:component:camera/left-wrist-cam 4.613989892s
+2026-12-06T21:43:45.855Z complete rdk:service:motion/builtin 164.947µs
+2026-12-06T21:44:02.591Z complete rdk:component:generic/world 16.193427743s
+2026-12-06T21:44:03.339Z complete rdk:component:arm/torso 746.048001ms
+2026-12-06T21:44:03.484Z complete rdk:component:arm/right-arm 63.02699ms
+2026-12-06T21:44:03.530Z complete rdk:component:arm/left-arm 108.401987ms
+2026-12-06T21:44:04.504Z complete rdk:component:base/base 837.503435ms
+2026-12-06T21:44:04.560Z complete rdk:component:arm/head 893.614278ms
+2026-12-06T21:44:04.971Z complete rdk:component:camera/lidar 1.304510359s
+2026-12-06T21:44:06.903Z complete rdk:component:movement_sensor/imu 3.235857829s
+2026-12-06T21:44:06.989Z complete rdk:component:gripper/left-gripper 3.321666012s
+2026-12-06T21:44:07.264Z complete rdk:component:camera/right-wrist-cam 3.597237881s
+2026-12-06T21:44:07.678Z complete rdk:component:gripper/right-gripper 4.010738631s
+2026-12-06T21:44:07.977Z complete rdk:component:camera/left-wrist-cam 4.309922548s
+2026-12-06T21:44:08.723Z complete rdk:component:camera/head-cam 5.055128852s
+2026-12-06T21:45:57.291Z complete rdk:service:motion/builtin 157.865µs
+2026-12-06T21:51:04.926Z fail rdk:component:generic/world 5m0.007639119s
+2026-12-06T21:51:04.939Z fail rdk:component:arm/torso 7.439304ms
+2026-12-06T21:51:04.949Z fail rdk:component:arm/right-arm 8.506726ms
+2026-12-06T21:51:04.951Z fail rdk:component:arm/left-arm 10.382611ms
+2026-12-06T21:51:04.972Z fail rdk:component:camera/lidar 19.832074ms
+2026-12-06T21:51:04.975Z fail rdk:component:arm/head 21.853814ms
+2026-12-06T21:51:04.977Z fail rdk:component:movement_sensor/imu 23.684118ms
+2026-12-06T21:51:04.979Z fail rdk:component:camera/left-wrist-cam 26.094088ms
+2026-12-06T21:51:04.983Z fail rdk:component:gripper/right-gripper 29.841539ms
+2026-12-06T21:51:04.984Z fail rdk:component:gripper/left-gripper 29.838737ms
+2026-12-06T21:51:04.987Z fail rdk:component:camera/right-wrist-cam 32.80407ms
+2026-12-06T21:51:04.988Z fail rdk:component:camera/head-cam 33.347077ms
+2026-12-06T21:51:04.991Z fail rdk:component:base/base 32.476453ms
+2026-12-06T21:53:42.263Z complete rdk:component:generic/world 2m37.256107865s
+2026-12-06T21:53:52.808Z complete rdk:component:arm/torso 10.543415737s
+2026-12-06T21:53:52.897Z complete rdk:component:arm/right-arm 77.287264ms
+2026-12-06T21:53:52.961Z complete rdk:component:arm/left-arm 141.717359ms
+2026-12-06T21:53:53.652Z complete rdk:component:camera/lidar 556.427337ms
+2026-12-06T21:54:02.330Z complete rdk:component:gripper/right-gripper 9.23402414s
+2026-12-06T21:54:02.401Z complete rdk:component:arm/head 9.305504086s
+2026-12-06T21:54:02.715Z complete rdk:component:camera/left-wrist-cam 9.619653498s
+2026-12-06T21:54:03.084Z complete rdk:component:gripper/left-gripper 9.987682233s
+2026-12-06T21:54:03.427Z complete rdk:component:camera/head-cam 10.331477117s
+2026-12-06T21:54:04.514Z complete rdk:component:base/base 11.418827616s
+2026-12-06T21:54:04.888Z complete rdk:component:camera/right-wrist-cam 11.792042843s
+2026-12-06T21:54:05.356Z complete rdk:component:movement_sensor/imu 12.259913316s
+2026-12-06T21:55:24.518Z complete rdk:service:motion/builtin 153.581µs
+2026-12-06T21:55:43.574Z complete rdk:component:generic/world 18.111646875s
+2026-12-06T21:55:44.338Z complete rdk:component:arm/torso 762.082227ms
+2026-12-06T21:55:44.508Z complete rdk:component:arm/right-arm 66.835615ms
+2026-12-06T21:55:44.584Z complete rdk:component:arm/left-arm 142.423923ms
+2026-12-06T21:55:45.382Z complete rdk:component:base/base 647.03492ms
+2026-12-06T21:55:45.434Z complete rdk:component:gripper/left-gripper 697.987113ms
+2026-12-06T21:55:45.488Z complete rdk:component:gripper/right-gripper 751.799949ms
+2026-12-06T21:55:45.537Z complete rdk:component:movement_sensor/imu 800.292279ms
+2026-12-06T21:55:45.983Z complete rdk:component:camera/lidar 1.24643266s
+2026-12-06T21:55:48.211Z complete rdk:component:camera/left-wrist-cam 3.473741695s
+2026-12-06T21:55:48.642Z complete rdk:component:arm/head 3.902324699s
+2026-12-06T21:55:49.036Z complete rdk:component:camera/head-cam 4.300834023s
+2026-12-06T21:55:49.734Z complete rdk:component:camera/right-wrist-cam 4.995620122s
+--- movement sensor failure on base_link (21:40Z)
+ERROR	rdk.resource_manager.rdk:component:movement_sensor/imu	resource/graph_node.go:337	resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc = Timeout while adding resource	{"resource":"rdk:component:movement_sensor/imu","model":"viam-labs:isaac-sim:movement_sensor"}
+ERROR	rdk.resource_manager.rdk:component:movement_sensor/imu	resource/graph_node.go:360	Message logged 3 times; suppressing for rest of window (1m0s): resource build error: rpc error: code = Unknown desc = Exception - Failed to get rigid body velocities from backend - file_name='/opt/g2/module-data/isaac-venv-run2/lib/python3.11/site-packages/isaacsim/extscache/omni.physics.tensors-107.3.18+107.3.1.lx64.r.cp311.u353/omni/physics/tensors/impl/api.py' func_name='get_velocities' line_num=3392	{"resource":"rdk:component:movement_sensor/imu","model":"viam-labs:isaac-sim:movement_sensor"}
+ERROR	rdk.resource_manager.rdk:component:movement_sensor/imu	resource/graph_node.go:360	resource build error: dependency torso is not ready yet; reason=resource rdk:component:arm/torso not available; reason=resource build error: dependency world is not ready yet; reason=resource rdk:component:generic/world not available; reason=resource build error: rpc error: code = DeadlineExceeded desc = Timeout while adding resource	{"resource":"rdk:component:movement_sensor/imu","model":"viam-labs:isaac-sim:movement_sensor"}
+--- torso kinematics on 0.0.7-rc4 (21:53Z)
+2026-12-06T21:53:52.817Z	WARN	rdk.framesystem	impl/local_robot.go:1517	Error getting kinematics for resource.	{"err":"rpc error: code = Unknown desc = NotImplementedError - no kinematics file known for arm torso; set the \"kinematics_url\" attribute (SVA .json or .urdf) - file_name='/root/.viam/packages/data/module/<isaac-sim-module-org-id>-isaac-sim-0_0_7-rc4-linux-amd64/src/isaac_module/sim_manager.py' f
+2026-12-06T21:53:52.966Z	WARN	rdk.framesystem	impl/local_robot.go:1517	Error getting kinematics for resource.	{"err":"rpc error: code = Unknown desc = NotImplementedError - no kinematics file known for arm torso; set the \"kinematics_url\" attribute (SVA .json or .urdf) - file_name='/root/.viam/packages/data/module/<isaac-sim-module-org-id>-isaac-sim-0_0_7-rc4-linux-amd64/src/isaac_module/sim_manager.py' f
+--- swerve module lines
+2026-12-06T21:34:14.121Z	INFO	viam-isaac-sim	sim_manager.py:4061	base base: swerve module idx111_chassis_lwheel_front_joint1/idx112_chassis_lwheel_front_joint2 at (-0.218, 0.230) m, rolls 90 deg at steer 0
+2026-12-06T21:34:14.122Z	INFO	viam-isaac-sim	sim_manager.py:4061	base base: swerve module idx121_chassis_lwheel_rear_joint1/idx122_chassis_lwheel_rear_joint2 at (-0.218, -0.230) m, rolls 90 deg at steer 0
+2026-12-06T21:34:14.123Z	INFO	viam-isaac-sim	sim_manager.py:4061	base base: swerve module idx131_chassis_rwheel_front_joint1/idx132_chassis_rwheel_front_joint2 at (0.218, 0.230) m, rolls 90 deg at steer 0
+2026-12-06T21:34:14.124Z	INFO	viam-isaac-sim	sim_manager.py:4061	base base: swerve module idx141_chassis_rwheel_rear_joint1/idx142_chassis_rwheel_rear_joint2 at (0.218, -0.230) m, rolls 90 deg at steer 0
+2026-12-06T21:40:53.857Z	INFO	viam-isaac-sim	sim_manager.py:4061	base base: swerve module idx111_chassis_lwheel_front_joint1/idx112_chassis_lwheel_front_joint2 at (-0.218, 0.230) m, rolls 90 deg at steer 0
+2026-12-06T21:40:53.859Z	INFO	viam-isaac-sim	sim_manager.py:4061	base base: swerve module idx121_chassis_lwheel_rear_joint1/idx122_chassis_lwheel_rear_joint2 at (-0.218, -0.230) m, rolls 90 deg at steer 0
+2026-12-06T21:40:53.861Z	INFO	viam-isaac-sim	sim_manager.py:4061	base base: swerve module idx131_chassis_rwheel_front_joint1/idx132_chassis_rwheel_front_joint2 at (0.218, 0.230) m, rolls 90 deg at steer 0
+2026-12-06T21:40:53.862Z	INFO	viam-isaac-sim	sim_manager.py:4061	base base: swerve module idx141_chassis_rwheel_rear_joint1/idx142_chassis_rwheel_rear_joint2 at (0.218, -0.230) m, rolls 90 deg at steer 0

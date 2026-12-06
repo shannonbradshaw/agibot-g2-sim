@@ -1,0 +1,41 @@
+{
+ "run_id": "r4-lidar-with-two-boxes",
+ "measured_at": "2026-12-06T22:32:56Z",
+ "lines": [
+  "g2 part: <part-id>",
+  "g2 config sha256: 226a239a1fd5e8e9e091bfeb2ebc4e3d6f52a92736048de4c00939bb3240a2e8",
+  "g2 module (machine config): local /opt/g2/viam-isaac-sim/run.sh",
+  "g2 usd_path (machine config): /opt/g2/agibot-g2-sim/assets/g2_base_root.usda",
+  "g2 fragment: none (components are in the machine config)"
+ ],
+ "resources": [
+  "arm/head",
+  "arm/left-arm",
+  "arm/right-arm",
+  "arm/torso",
+  "base/base",
+  "camera/head-cam",
+  "camera/left-wrist-cam",
+  "camera/lidar",
+  "camera/right-wrist-cam",
+  "generic/world",
+  "gripper/left-gripper",
+  "gripper/right-gripper",
+  "motion/builtin",
+  "movement_sensor/imu"
+ ],
+ "world_status": {
+  "booted": true,
+  "playing": true,
+  "error": "",
+  "mock": false,
+  "settings": {
+   "real_time": false,
+   "headless": true,
+   "livestream": false,
+   "kit_settings": {},
+   "camera_idle_sec": 0.0,
+   "render_quality": "default"
+  }
+ }
+}

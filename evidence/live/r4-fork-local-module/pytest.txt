@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- <home>
+g2 run id: r4-fork-local-module
+g2 machine: g2-sim-1-main.<location-id>.viam.cloud
+g2 part: <part-id>
+g2 config sha256: 2084be1b5e07e81ef3e8bae003f1af389b41c33888e5ad112d7a2ed798934ee0
+g2 module (machine config): local /opt/g2/viam-isaac-sim/run.sh
+g2 usd_path (machine config): /opt/g2/agibot-g2-sim/assets/g2_base_root.usda
+g2 fragment: none (components are in the machine config)
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.5.0
+timeout: 180.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=function
+collecting ... collected 17 items
+
+tests/live/test_g2_live.py::test_robot_stands_on_its_wheels_where_it_was_placed_after_a_reset PASSED [  5%]
+tests/live/test_g2_live.py::test_boot_to_ready_with_every_component PASSED [ 11%]
+tests/live/test_g2_live.py::test_limb_moves_to_a_joint_target_and_reports_it[left-arm] PASSED [ 17%]
+tests/live/test_g2_live.py::test_limb_moves_to_a_joint_target_and_reports_it[right-arm] PASSED [ 23%]
+tests/live/test_g2_live.py::test_limb_moves_to_a_joint_target_and_reports_it[torso] PASSED [ 29%]
+tests/live/test_g2_live.py::test_limb_moves_to_a_joint_target_and_reports_it[head] PASSED [ 35%]
+tests/live/test_g2_live.py::test_arm_reports_an_end_pose[left-arm] PASSED [ 41%]
+tests/live/test_g2_live.py::test_arm_reports_an_end_pose[right-arm] PASSED [ 47%]
+tests/live/test_g2_live.py::test_gripper_opens_and_closes[left-gripper] PASSED [ 52%]
+tests/live/test_g2_live.py::test_gripper_opens_and_closes[right-gripper] PASSED [ 58%]
+tests/live/test_g2_live.py::test_base_drives_forward_then_turns PASSED   [ 64%]
+tests/live/test_g2_live.py::test_camera_returns_a_real_image[head-cam-sources0] PASSED [ 70%]
+tests/live/test_g2_live.py::test_camera_returns_a_real_image[left-wrist-cam-None] PASSED [ 76%]
+tests/live/test_g2_live.py::test_camera_returns_a_real_image[right-wrist-cam-None] PASSED [ 82%]
+tests/live/test_g2_live.py::test_lidar_returns_points PASSED             [ 88%]
+tests/live/test_g2_live.py::test_imu_returns_readings PASSED             [ 94%]
+tests/live/test_g2_live.py::test_both_arms_move_while_the_base_drives PASSED [100%]
+
+============================= 17 passed in 31.20s ==============================

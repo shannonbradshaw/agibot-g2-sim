@@ -1,0 +1,36 @@
+{
+ "run_id": "r4-lidar-with-two-boxes",
+ "measured_at": "2026-12-06T22:32:57Z",
+ "scans": [
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 153872,
+   "points": 12812
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 153920,
+   "points": 12816
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 153824,
+   "points": 12808
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 153800,
+   "points": 12806
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 153824,
+   "points": 12808
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 120,
+   "points": 0
+  }
+ ]
+}

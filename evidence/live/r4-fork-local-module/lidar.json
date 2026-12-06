@@ -1,0 +1,36 @@
+{
+ "run_id": "r4-fork-local-module",
+ "measured_at": "2026-12-06T22:33:58Z",
+ "scans": [
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 120,
+   "points": 0
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 120,
+   "points": 0
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 120,
+   "points": 0
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 104154,
+   "points": 8669
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 61362,
+   "points": 5103
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 120,
+   "points": 0
+  }
+ ]
+}

@@ -102,8 +102,8 @@ async def link_base(robot) -> dict:
             arm = Arm.from_robot(robot, name)
             end = await arm.get_end_position()
             try:
-                kind, data = await arm.get_kinematics()
-                kinematics = f"served: format {kind}, {len(data)} bytes"
+                reply = await arm.get_kinematics()  # (format, data, and in newer SDKs meshes)
+                kinematics = f"served: format {reply[0]}, {len(reply[1])} bytes"
             except Exception as exc:
                 kinematics = f"error: {str(exc)[:160]}"
             out[name] = {"end_mm": [round(end.x), round(end.y), round(end.z)], "kinematics": kinematics}

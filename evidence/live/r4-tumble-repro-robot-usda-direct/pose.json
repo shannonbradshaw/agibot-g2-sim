@@ -1,0 +1,90 @@
+{
+ "run_id": "r4-tumble-repro-robot-usda-direct",
+ "measured_at": "2026-12-06T22:31:18Z",
+ "before_reset": {
+  "sim_time_s": 4.9,
+  "x_m": -0.0949,
+  "y_m": 0.0059,
+  "z_m": 0.04,
+  "roll_deg": -0.0,
+  "pitch_deg": 0.0,
+  "yaw_deg": 14.13
+ },
+ "reset_reply": {
+  "ok": true
+ },
+ "after_reset": [
+  {
+   "sim_time_s": 0.167,
+   "x_m": -0.1056,
+   "y_m": 0.0115,
+   "z_m": -0.9401,
+   "roll_deg": 0.57,
+   "pitch_deg": 0.09,
+   "yaw_deg": 0.04
+  },
+  {
+   "sim_time_s": 0.433,
+   "x_m": -0.1071,
+   "y_m": 0.0114,
+   "z_m": -0.1419,
+   "roll_deg": 0.65,
+   "pitch_deg": 0.31,
+   "yaw_deg": 0.01
+  },
+  {
+   "sim_time_s": 0.767,
+   "x_m": -0.1142,
+   "y_m": 0.0135,
+   "z_m": 0.2041,
+   "roll_deg": 0.08,
+   "pitch_deg": -0.4,
+   "yaw_deg": 8.74
+  },
+  {
+   "sim_time_s": 1.1,
+   "x_m": -0.0941,
+   "y_m": 0.019,
+   "z_m": 0.047,
+   "roll_deg": -0.6,
+   "pitch_deg": -1.01,
+   "yaw_deg": 17.24
+  },
+  {
+   "sim_time_s": 1.433,
+   "x_m": -0.0866,
+   "y_m": 0.0494,
+   "z_m": 0.0565,
+   "roll_deg": -0.07,
+   "pitch_deg": -3.95,
+   "yaw_deg": 24.18
+  },
+  {
+   "sim_time_s": 1.767,
+   "x_m": -0.0935,
+   "y_m": 0.0526,
+   "z_m": 0.04,
+   "roll_deg": 0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 25.63
+  },
+  {
+   "sim_time_s": 2.1,
+   "x_m": -0.0912,
+   "y_m": 0.0537,
+   "z_m": 0.0401,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.01,
+   "yaw_deg": 25.63
+  },
+  {
+   "sim_time_s": 2.433,
+   "x_m": -0.0935,
+   "y_m": 0.0526,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": -0.0,
+   "yaw_deg": 25.63
+  }
+ ]
+}

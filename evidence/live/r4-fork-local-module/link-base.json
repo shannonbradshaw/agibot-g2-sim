@@ -1,0 +1,94 @@
+{
+ "run_id": "r4-fork-local-module",
+ "measured_at": "2026-12-06T22:34:05Z",
+ "before": {
+  "chassis": {
+   "sim_time_s": 10.167,
+   "x_m": 0.0002,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  "arms": {
+   "torso": {
+    "end_mm": [
+     101,
+     0,
+     1033
+    ],
+    "kinematics": "error: too many values to unpack (expected 2)"
+   },
+   "head": {
+    "end_mm": [
+     -10,
+     0,
+     566
+    ],
+    "kinematics": "error: too many values to unpack (expected 2)"
+   },
+   "left-arm": {
+    "end_mm": [
+     0,
+     0,
+     944
+    ],
+    "kinematics": "error: too many values to unpack (expected 2)"
+   },
+   "right-arm": {
+    "end_mm": [
+     0,
+     0,
+     -944
+    ],
+    "kinematics": "error: too many values to unpack (expected 2)"
+   }
+  }
+ },
+ "after_500_mm_and_90_deg": {
+  "chassis": {
+   "sim_time_s": 16.417,
+   "x_m": 0.5125,
+   "y_m": -0.0023,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": -0.0,
+   "yaw_deg": 91.67
+  },
+  "arms": {
+   "torso": {
+    "end_mm": [
+     101,
+     0,
+     1033
+    ],
+    "kinematics": "error: too many values to unpack (expected 2)"
+   },
+   "head": {
+    "end_mm": [
+     -10,
+     0,
+     566
+    ],
+    "kinematics": "error: too many values to unpack (expected 2)"
+   },
+   "left-arm": {
+    "end_mm": [
+     0,
+     0,
+     944
+    ],
+    "kinematics": "error: too many values to unpack (expected 2)"
+   },
+   "right-arm": {
+    "end_mm": [
+     0,
+     0,
+     -944
+    ],
+    "kinematics": "error: too many values to unpack (expected 2)"
+   }
+  }
+ }
+}
