@@ -173,10 +173,15 @@ def read_usd(usd_path: pathlib.Path | str, assets_root: pathlib.Path | str) -> d
                 "fisheye": str(prim.GetAttribute("cameraProjectionType").Get() or "").startswith("fisheye"),
             }
 
-    bounds = UsdGeom.BBoxCache(Usd.TimeCode.Default(), [UsdGeom.Tokens.default_, UsdGeom.Tokens.render])
+    bounds = UsdGeom.BBoxCache(
+        Usd.TimeCode.Default(), [UsdGeom.Tokens.default_, UsdGeom.Tokens.render, UsdGeom.Tokens.guide]
+    )
     wheel = root.GetChild("chassis_lwheel_front_link2")
     wheel_range = bounds.ComputeWorldBound(wheel).ComputeAlignedRange()
     whole = bounds.ComputeWorldBound(root).ComputeAlignedRange()
+
+    base = root.GetChild("base_link")
+    shell = bounds.ComputeRelativeBound(base, base).ComputeAlignedRange()
 
     files = {}
     for layer in stage.GetUsedLayers():
@@ -196,6 +201,8 @@ def read_usd(usd_path: pathlib.Path | str, assets_root: pathlib.Path | str) -> d
         "lowest_point_in_root_z_m": round(
             whole.GetMin()[2] - xforms.GetLocalToWorldTransform(root).ExtractTranslation()[2] + 0.0, 5
         ),
+        # the box around base_link's own geometry, in base_link's frame
+        "chassis_shell_in_base_link_m": {"min": _r(shell.GetMin(), 4), "max": _r(shell.GetMax(), 4)},
         "links": links,
         "joints": joints,
         "cameras": cameras,

@@ -220,6 +220,27 @@ def test_install_wrapper_writes_our_layer_beside_the_robot_folder(tmp_path):
     path = assets.install_wrapper(tmp_path)
     assert path == tmp_path / assets.WRAPPER_NAME
     text = path.read_text()
-    assert "@./G2_crsB_omnipicker/robot.usda@" in text  # a reference, no AgiBot content
+    assert "@./G2_crsB_omnipicker/robot.usda@" in text  # it references AgiBot's file
     assert text == assets.WRAPPER_SOURCE.read_text()
     assert assets.install_wrapper(tmp_path) == path  # running it twice is fine
+
+
+def test_wrapper_layer_states_its_license_and_credits_agibot():
+    text = assets.WRAPPER_SOURCE.read_text()
+    assert "CC BY-NC-SA 4.0" in text and "AgiBot" in text
+    assert "34e5a838eaf4a1fa69d947c395bc8f44bc0cda56" in text
+
+
+def test_notice_puts_every_agibot_derived_path_under_cc_by_nc_sa():
+    import pathlib
+
+    root = pathlib.Path(assets.__file__).parent.parent
+    notice = (root / "NOTICE.md").read_text()
+    cc_rows = [line for line in notice.splitlines() if line.startswith("|") and "CC-BY-NC-SA-4.0.txt" in line]
+    assert len(cc_rows) == 1
+    for path in ("assets/", "g2sim/data/", "fragment/", "evidence/live/"):
+        assert path in cc_rows[0], path
+    mit_rows = [line for line in notice.splitlines() if line.startswith("|") and "(LICENSE)" in line]
+    assert len(mit_rows) == 1 and "everything not listed" not in mit_rows[0]
+    readme = (root / "README.md").read_text()
+    assert "no AgiBot content" not in readme and "no AgiBot content" not in notice

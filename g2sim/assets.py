@@ -20,8 +20,9 @@ URLS = {
     "huggingface-dataset": "https://huggingface.co/datasets/{repo}/resolve/{commit}/{src}",
     "github": "https://raw.githubusercontent.com/{repo}/{commit}/{src}",
 }
-# Our own layer (no AgiBot content): references robot.usda and makes base_link the
-# articulation root. It must sit beside the G2_crsB_omnipicker folder.
+# This repository's layer over AgiBot's robot.usda (an adaptation of it, so CC BY-NC-SA
+# 4.0): it makes base_link the articulation root. It must sit beside the
+# G2_crsB_omnipicker folder.
 WRAPPER_NAME = "g2_base_root.usda"
 WRAPPER_SOURCE = pathlib.Path(__file__).parent / "data" / WRAPPER_NAME
 _COMMIT = re.compile(r"[0-9a-f]{40}")
@@ -155,7 +156,7 @@ def fetch(
 
 
 def install_wrapper(root: os.PathLike | str) -> pathlib.Path:
-    """Copy our wrapper layer into the asset folder, beside AgiBot's robot folder."""
+    """Copy the wrapper layer into the asset folder, beside AgiBot's robot folder."""
     target = pathlib.Path(root) / WRAPPER_NAME
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(WRAPPER_SOURCE.read_text())

@@ -2,10 +2,16 @@
 (
     doc = """AgiBot G2 with base_link as the articulation root link.
 
-This layer holds no AgiBot content. It references AgiBot's robot.usda, unchanged,
-and moves the articulation root from the /genie prim to base_link. With the root
-on /genie, PhysX chose a link at the shoulders as the root link, and a simulator
-that poses the robot by its root link then spawned it on its side (seen on
+License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). This
+layer is an adaptation of AgiBot's G2 robot files: GenieSimAssets,
+https://huggingface.co/datasets/agibot-world/GenieSimAssets, folder
+robot/G2_crsB_omnipicker, commit 34e5a838eaf4a1fa69d947c395bc8f44bc0cda56. Credit AgiBot,
+do not use it commercially, and share what you make from it under the same license.
+
+Change made: it references AgiBot's robot.usda, unchanged, and moves the articulation
+root from the /genie prim to base_link, where AgiBot's own robot_physics.usd has it.
+With the root on /genie, PhysX chose a link at the shoulders as the root link, and a
+simulator that poses the robot by its root link then spawned it on its side (seen on
 Isaac Sim 5.0.0 with viam-labs:isaac-sim, 2026-12-06)."""
     defaultPrim = "genie"
     metersPerUnit = 1

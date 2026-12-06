@@ -8,8 +8,8 @@ The registry module `shannon:agibot-g2-sim` carries the files. Its archive holds
 
 - `bin/agibot-g2-sim`: a module process that serves no models.
 - `assets/G2_crsB_omnipicker/`: AgiBot's files, unchanged, with AgiBot's license file.
-- `assets/g2_base_root.usda`: this repository's layer over `robot.usda` (see [live-run.md](live-run.md) for why it exists).
-- `NOTICE.md`, `LICENSE`, `LICENSES/`, `assets.lock.json`.
+- `assets/g2_base_root.usda`: this repository's layer over `robot.usda`, also CC BY-NC-SA 4.0 (see [live-run.md](live-run.md) for why it exists).
+- `NOTICE.md`, `LICENSE`, `LICENSES/`, `assets.lock.json`, and `COMMIT`, the commit of this repository the archive was built from.
 
 The fragment names the files like this:
 

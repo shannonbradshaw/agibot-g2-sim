@@ -20,7 +20,10 @@ build/bin/agibot-g2-sim: module/cmd/main.go module/go.mod module/go.sum
 # Only the USD route's files go in the archive (source g2_usd in assets.lock.json).
 module.tar.gz: build/bin/agibot-g2-sim meta.json NOTICE.md LICENSE assets.lock.json
 	$(PYTHON) scripts/fetch_assets.py --source g2_usd
+	rm -rf $(STAGE)
 	mkdir -p $(STAGE)/bin $(STAGE)/assets
+	git rev-parse HEAD > $(STAGE)/COMMIT
+	git status --porcelain | grep -q . && echo "built from a tree with uncommitted changes" >> $(STAGE)/COMMIT || true
 	cp build/bin/agibot-g2-sim $(STAGE)/bin/
 	cp -R assets/G2_crsB_omnipicker assets/g2_base_root.usda $(STAGE)/assets/
 	cp -R meta.json NOTICE.md LICENSE LICENSES assets.lock.json $(STAGE)/

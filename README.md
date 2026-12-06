@@ -11,7 +11,7 @@ The robot files are AgiBot's and are licensed for non-commercial use only. Read 
 | [fragment/agibot-g2-isaac.json](fragment/agibot-g2-isaac.json) | The fragment: one Isaac world and 12 components on one simulated robot |
 | [g2sim/fragment.py](g2sim/fragment.py) | Builds the fragment from a listing of AgiBot's USD file |
 | [g2sim/data/g2_crsb_omnipicker.model.json](g2sim/data/g2_crsb_omnipicker.model.json) | The listing: every joint, link and camera in the USD |
-| [g2sim/data/g2_base_root.usda](g2sim/data/g2_base_root.usda) | A layer over AgiBot's `robot.usda` that makes `base_link` the articulation root. It holds no AgiBot content |
+| [g2sim/data/g2_base_root.usda](g2sim/data/g2_base_root.usda) | A layer over AgiBot's `robot.usda` that makes `base_link` the articulation root |
 | [assets.lock.json](assets.lock.json), [scripts/fetch_assets.py](scripts/fetch_assets.py) | Fetch AgiBot's files at pinned commits and check each sha256 |
 | [module/](module/), [meta.json](meta.json) | The registry module `shannon:agibot-g2-sim`. It carries the robot files to the machine and serves no models |
 | [tests/offline/](tests/offline/) | Checks that need no GPU and no network |
@@ -42,7 +42,7 @@ All of them are models of `viam-labs:isaac-sim`, pinned to version `0.0.7-rc4`. 
 | `lidar` | camera (point clouds) | A stand-in: the module's `ouster_os1_32` preset, 450 mm ahead of the chassis centre |
 | `imu` | movement sensor | A stand-in: readings from `chassis_link` |
 
-AgiBot counts 26 degrees of freedom on the G2: 14 in the arms, 3 in the neck, 5 in the waist and legs, and 4 in the chassis. The fragment maps all of them, plus the two gripper joints.
+AgiBot counts 26 degrees of freedom on the G2: 14 in the arms, 3 in the neck, 5 in the waist and legs, and 4 in the chassis (one per wheel module). The USD drives 32 joints: the 22 limb joints, a steer joint and a roll joint in each of the 4 wheel modules, and one joint in each gripper. The fragment gives each of the 32 to exactly one component.
 
 What the fragment does not model:
 
@@ -114,6 +114,9 @@ make module.tar.gz               # the registry module archive (needs Go)
 
 ## Licenses
 
-Code, tests and the fragment in this repository: MIT, see [LICENSE](LICENSE).
+Two licenses apply to what is committed here. [NOTICE.md](NOTICE.md) has the full table and the credit to AgiBot.
 
-AgiBot's robot files and everything made from them, including the module archive that contains them: CC BY-NC-SA 4.0. Credit AgiBot, do not use them commercially, and share anything you make from them under the same license. AgiBot's URDF from Genie Sim, which the fetch script also downloads: MPL-2.0. Details and sources are in [NOTICE.md](NOTICE.md).
+- MIT ([LICENSE](LICENSE)): the code, tests and build files written for this repository that hold no AgiBot data.
+- CC BY-NC-SA 4.0 ([LICENSES/CC-BY-NC-SA-4.0.txt](LICENSES/CC-BY-NC-SA-4.0.txt)): everything made from AgiBot's robot files or showing them. That is the listing and the wrapper layer in `g2sim/data/`, the fragment in `fragment/`, the camera images and run output in `evidence/live/`, and the module archive. Credit AgiBot, do not use them commercially, and share anything you make from them under the same license.
+
+AgiBot's own files are fetched, not committed: the USD under CC BY-NC-SA 4.0 and the Genie Sim URDF under MPL-2.0.

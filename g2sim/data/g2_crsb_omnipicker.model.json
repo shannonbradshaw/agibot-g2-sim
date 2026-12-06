@@ -13,6 +13,18 @@
  "meters_per_unit": 1.0,
  "wheel_radius_m": 0.07,
  "lowest_point_in_root_z_m": -0.04,
+ "chassis_shell_in_base_link_m": {
+  "min": [
+   -0.3745,
+   -0.3178,
+   -0.0017
+  ],
+  "max": [
+   0.3841,
+   0.3178,
+   0.3492
+  ]
+ },
  "links": {
   "base_link": {
    "position_in_root": [

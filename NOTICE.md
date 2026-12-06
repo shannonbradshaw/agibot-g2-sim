@@ -4,16 +4,28 @@ This repository holds three kinds of material under three licenses.
 
 | Material | License | Where |
 | --- | --- | --- |
-| Code, tests, the fragment and docs written for this repository | MIT ([LICENSE](LICENSE)) | everything not listed below |
-| AgiBot G2 robot files (USD geometry, physics and sensors), anything fetched from them, and anything derived from them (extracted meshes, converted files, the joint and link listing in `g2sim/data/`) | Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International ([LICENSES/CC-BY-NC-SA-4.0.txt](LICENSES/CC-BY-NC-SA-4.0.txt)) | fetched into `assets/` by `scripts/fetch_assets.py`, never committed; `g2sim/data/` |
+| Code and tests written for this repository that hold no AgiBot data | MIT ([LICENSE](LICENSE)) | `g2sim/*.py`, `scripts/`, `tests/`, `module/`, `Makefile`, `meta.json`, `pyproject.toml`, `.github/`, and the prose in `README.md` and `docs/` |
+| AgiBot's G2 robot files, and everything made from them or showing them | Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International ([LICENSES/CC-BY-NC-SA-4.0.txt](LICENSES/CC-BY-NC-SA-4.0.txt)) | `assets/` (fetched by `scripts/fetch_assets.py`, never committed), `g2sim/data/` (the listing and the wrapper layer), `fragment/` (the fragment), `evidence/live/` (camera images and other output of the simulated robot), and the module archive `make module.tar.gz` builds |
 | AgiBot Genie Sim files (the G2 URDF) | Mozilla Public License 2.0 ([LICENSES/MPL-2.0.txt](LICENSES/MPL-2.0.txt)) | fetched into `assets/genie_sim/`, never committed |
+
+If a file is not named in this table, treat it as MIT only if it holds no AgiBot data. Anything that contains, shows or changes AgiBot's geometry, or numbers read out of AgiBot's files, is under CC BY-NC-SA 4.0.
 
 ## AgiBot G2 robot files (CC BY-NC-SA 4.0)
 
 - Author: AgiBot (the `agibot-world` organization on Hugging Face).
 - Source: the `GenieSimAssets` dataset, <https://huggingface.co/datasets/agibot-world/GenieSimAssets>, folder `robot/G2_crsB_omnipicker`, at commit `34e5a838eaf4a1fa69d947c395bc8f44bc0cda56`.
 - License: <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
-- Changes: this repository uses the files unchanged. `g2sim/data/g2_base_root.usda` is a separate layer written for this repository (MIT). It references AgiBot's `robot.usda` and contains none of it. `g2sim/data/g2_crsb_omnipicker.model.json` is a listing of joint, link and camera names and poses that a script reads out of those files.
+- AgiBot's files are used unchanged and are not committed here.
+
+Files in this repository that are adaptations of AgiBot's files, each under CC BY-NC-SA 4.0 with the credit above:
+
+| File | What was done |
+| --- | --- |
+| `g2sim/data/g2_crsb_omnipicker.model.json` | A script (`scripts/build_model.py`) read joint, link and camera names, limits and poses out of AgiBot's USD |
+| `g2sim/data/g2_base_root.usda` | A USD layer that references AgiBot's `robot.usda` and moves the articulation root from `/genie` to `base_link`. It only works on top of AgiBot's file |
+| `fragment/agibot-g2-isaac.json` | A Viam config whose joint names, link names and frame poses were computed from the listing above (`scripts/build_fragment.py`). Names and numbers may not be protected by copyright at all; this repository treats the file as an adaptation so that there is one answer |
+| `evidence/live/*.png` | Images rendered by Isaac Sim from the simulated robot's cameras. The wrist images show AgiBot's gripper meshes |
+| `evidence/live/` text files | Test and log output from the simulated robot |
 
 What the license requires of anyone who uses these files or anything made from them:
 

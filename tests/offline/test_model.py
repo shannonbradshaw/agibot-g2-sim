@@ -103,16 +103,82 @@ def test_listing_matches_the_fetched_usd(assets_dir):
     assert fresh == MODEL
 
 
+def test_listing_has_the_chassis_shell_box():
+    shell = MODEL["chassis_shell_in_base_link_m"]
+    # base_link's geometry, in base_link's frame: about 0.76 m long
+    assert shell["min"][0] == pytest.approx(-0.374, abs=0.01) and shell["max"][0] == pytest.approx(0.384, abs=0.01)
+    assert 0.4 < shell["max"][1] - shell["min"][1] < 0.7
+    assert shell["min"][2] <= 0.01 and shell["max"][2] > 0.2
+
+
+def _stage_facts(path):
+    """Every prim's applied schemas, attribute values and relationship targets, composed."""
+    from pxr import Usd
+
+    stage = Usd.Stage.Open(str(path))
+    facts = {}
+    for prim in Usd.PrimRange(stage.GetPseudoRoot(), Usd.TraverseInstanceProxies(Usd.PrimAllPrimsPredicate)):
+        facts[str(prim.GetPath())] = {
+            "type": prim.GetTypeName(),
+            "active": prim.IsActive(),
+            "schemas": sorted(prim.GetPrimTypeInfo().GetAppliedAPISchemas()),
+            "attributes": {a.GetName(): repr(a.Get()) for a in prim.GetAttributes()},
+            "relationships": {r.GetName(): [str(t) for t in r.GetTargets()] for r in prim.GetRelationships()},
+        }
+    return facts
+
+
+@pytest.fixture
+def wrapped_assets(assets_dir, tmp_path):
+    """AgiBot's folder (linked, not copied) with our wrapper beside it, away from the shared assets folder."""
+    from g2sim import assets
+
+    (tmp_path / "G2_crsB_omnipicker").symlink_to(assets_dir / "G2_crsB_omnipicker", target_is_directory=True)
+    return assets.install_wrapper(tmp_path)
+
+
 @pytest.mark.assets
-def test_wrapper_layer_makes_base_link_the_articulation_root_and_changes_nothing_else(assets_dir):
+def test_wrapper_layer_only_moves_the_articulation_root_to_base_link(assets_dir, wrapped_assets):
     # Live finding (2026-12-06): with the root API on /genie, PhysX picked a link at
     # the shoulders as the root link, and the module's spawn pose then threw the robot.
     pytest.importorskip("pxr")
-    from g2sim import assets
+    everything = _stage_facts(assets_dir / "G2_crsB_omnipicker" / "robot.usda")
+    wrapped = _stage_facts(wrapped_assets)
+    # the wrapper references the robot (the default prim); AgiBot's viewport render
+    # settings under /Render are not part of the robot and do not come along
+    original = {path: facts for path, facts in everything.items() if path == "/" or path.startswith("/genie")}
+    assert {path.split("/")[1] for path in everything if path != "/"} == {"genie", "Render"}
+    assert set(original) == set(wrapped) and len(original) > 500
+    original.pop("/"), wrapped.pop("/")
+    root_apis = ["PhysicsArticulationRootAPI", "PhysxArticulationAPI"]
+    differing = sorted(path for path in original if original[path] != wrapped[path])
+    assert differing == ["/genie", "/genie/base_link"]
+    # /genie loses the two root schemas and nothing else
+    assert sorted(set(original["/genie"]["schemas"]) - set(wrapped["/genie"]["schemas"])) == root_apis
+    assert set(wrapped["/genie"]["schemas"]) <= set(original["/genie"]["schemas"])
+    assert {k: v for k, v in wrapped["/genie"].items() if k != "schemas"} == {
+        k: v for k, v in original["/genie"].items() if k != "schemas"
+    }
+    # base_link gains them and nothing else
+    assert sorted(set(wrapped["/genie/base_link"]["schemas"]) - set(original["/genie/base_link"]["schemas"])) == root_apis
+    assert set(original["/genie/base_link"]["schemas"]) <= set(wrapped["/genie/base_link"]["schemas"])
+    assert wrapped["/genie/base_link"]["relationships"] == original["/genie/base_link"]["relationships"]
+    # every articulation setting AgiBot authored on /genie reads the same on base_link
+    settings = {k: v for k, v in original["/genie"]["attributes"].items() if k.startswith("physxArticulation:")}
+    assert "physxArticulation:enabledSelfCollisions" in settings
+    for key, value in settings.items():
+        assert wrapped["/genie/base_link"]["attributes"].get(key) == value, key
+    added = set(wrapped["/genie/base_link"]["attributes"]) - set(original["/genie/base_link"]["attributes"])
+    assert {a for a in added if not a.startswith("physxArticulation:")} == set()
+    for key in set(original["/genie/base_link"]["attributes"]):
+        assert wrapped["/genie/base_link"]["attributes"][key] == original["/genie/base_link"]["attributes"][key], key
 
-    assets.install_wrapper(assets_dir)
-    wrapped = g2model.read_usd(assets_dir / assets.WRAPPER_NAME, assets_dir)
-    assert wrapped["articulation_root"] == "base_link"
-    assert MODEL["articulation_root"] == "genie"
-    for key in ("links", "joints", "cameras", "wheel_radius_m", "lowest_point_in_root_z_m", "default_prim"):
-        assert wrapped[key] == MODEL[key], key
+
+@pytest.mark.assets
+def test_listing_of_the_wrapped_stage_differs_only_in_its_root(assets_dir, wrapped_assets):
+    pytest.importorskip("pxr")
+    wrapped = g2model.read_usd(wrapped_assets, wrapped_assets.parent)
+    assert wrapped["articulation_root"] == "base_link" and MODEL["articulation_root"] == "genie"
+    for key in MODEL:
+        if key not in ("articulation_root", "source"):
+            assert wrapped[key] == MODEL[key], key

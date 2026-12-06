@@ -13,6 +13,7 @@ from typing import Any
 from . import model as g2model
 
 PRIM = "/World/g2"
+LOADER = "torso"
 WORLD = "world"
 ISAAC_MODULE_ID = "viam-labs:isaac-sim"
 ISAAC_MODULE_VERSION = "0.0.7-rc4"
@@ -25,8 +26,10 @@ DEFAULT_ASSET_ROOT = "${packages.module.m_%s}/assets" % ASSET_MODULE_NAME
 USD_FILE = "g2_base_root.usda"
 
 # component: (link its first joint hangs off, end link, frame parent)
+# Every frame hangs off `base`, whose frame is base_link. The torso's first joint also
+# hangs off base_link, so its frame under `base` is the identity.
 LIMBS = {
-    "torso": ("base_link", "body_link5", "world"),
+    "torso": ("base_link", "body_link5", "base"),
     "head": ("body_link5", "head_link3", "torso"),
     "left-arm": ("arm_base_link", "arm_l_end_link", "torso"),
     "right-arm": ("arm_base_link", "arm_r_end_link", "torso"),
@@ -63,11 +66,14 @@ _USD_TO_OPTICAL = (0.0, 1.0, 0.0, 0.0)
 def _frame(parent: str, pose: g2model.Pose | None = None) -> dict[str, Any]:
     frame: dict[str, Any] = {"parent": parent}
     if pose is not None:
-        (x, y, z), (qw, qx, qy, qz) = pose
+        (x, y, z), quat = pose
+        norm = math.sqrt(sum(v * v for v in quat))
+        # round, then keep every part inside [-1, 1]
+        qw, qx, qy, qz = (max(-1.0, min(1.0, round(v / norm, 6))) for v in quat)
         frame["translation"] = {"x": round(x * 1000, 3), "y": round(y * 1000, 3), "z": round(z * 1000, 3)}
         frame["orientation"] = {
             "type": "quaternion",
-            "value": {"W": round(qw, 6), "X": round(qx, 6), "Y": round(qy, 6), "Z": round(qz, 6)},
+            "value": {"W": qw, "X": qx, "Y": qy, "Z": qz},
         }
     return frame
 
@@ -91,21 +97,25 @@ def build(model: dict[str, Any], asset_root: str = DEFAULT_ASSET_ROOT) -> dict[s
         _component("world", "world", "rdk:component:generic", {"headless": True, "livestream": False}),
     ]
 
+    # Where base_link starts: the root prim lifted so the wheels rest on the ground.
+    spawn = (0.0, 0.0, round(-model["lowest_point_in_root_z_m"], 5))
+
     for name, (base_link, end_link, parent) in LIMBS.items():
         attrs: dict[str, Any] = {
             "prim_path": PRIM,
             "joint_names": g2model.chain(model, base_link, end_link),
             "end_effector_prim": f"{PRIM}/{end_link}",
         }
-        if parent == "world":
-            # the arm that loads the robot file; the others attach to its articulation
-            attrs = {"usd_path": f"{asset_root}/{USD_FILE}", **attrs}
-            # lift the root so the wheels rest on the ground instead of in it
-            spawn = (0.0, 0.0, -model["lowest_point_in_root_z_m"])
-            frame, depends = _frame("world", (spawn, (1.0, 0.0, 0.0, 0.0))), ()
+        if name == LOADER:
+            # The arm that loads the robot file; the others attach to its articulation.
+            # The module places what it loads from `position` (metres, world). It uses a
+            # frame for that only when the frame's parent is the world, and this one's is not.
+            attrs = {"usd_path": f"{asset_root}/{USD_FILE}", "position": list(spawn), **attrs}
+            depends = ()
         else:
-            parent_end = LIMBS[parent][1]
-            frame, depends = _frame(parent, g2model.pose_in(model, base_link, parent_end)), ("torso",)
+            depends = (LOADER,)
+        parent_end = CHASSIS_LINK if parent == "base" else LIMBS[parent][1]
+        frame = _frame(parent, g2model.pose_in(model, base_link, parent_end))
         components.append(_component(name, "arm", "rdk:component:arm", attrs, frame, depends))
 
     for name, (arm, joint, centre_link) in GRIPPERS.items():
@@ -148,8 +158,9 @@ def build(model: dict[str, Any], asset_root: str = DEFAULT_ASSET_ROOT) -> dict[s
                 "forward_axis": "+x",
                 "chassis_link": CHASSIS_LINK,
             },
-            _frame("world"),
-            ("torso",),
+            # the one frame given in the world: base_link where the robot spawns
+            _frame("world", (spawn, (1.0, 0.0, 0.0, 0.0))),
+            (LOADER,),
         )
     )
 
@@ -197,7 +208,7 @@ def build(model: dict[str, Any], asset_root: str = DEFAULT_ASSET_ROOT) -> dict[s
             "movement_sensor",
             "rdk:component:movement_sensor",
             {"prim_path": f"{PRIM}/{IMU_LINK}"},
-            _frame("base"),
+            _frame("base", g2model.pose_in(model, IMU_LINK, CHASSIS_LINK)),
             ("torso",),
         )
     )

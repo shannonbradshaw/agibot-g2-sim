@@ -87,7 +87,7 @@ def test_only_the_torso_loads_the_usd_and_from_the_asset_module():
     placeholder = "${packages.module.m_%s}/" % fragment.ASSET_MODULE_NAME
     assert usd_path.startswith(placeholder)
     # the path inside the module archive is a file the lock fetches
-    # our wrapper layer, which sits beside AgiBot's folder and references its robot.usda
+    # the wrapper layer, which sits beside AgiBot's folder and references its robot.usda
     assert usd_path[len(placeholder) :] == "assets/" + assets.WRAPPER_NAME
     dests = {f["dest"] for f in assets.load_lock()["sources"]["g2_usd"]["files"]}
     assert "G2_crsB_omnipicker/robot.usda" in dests
@@ -96,10 +96,81 @@ def test_only_the_torso_loads_the_usd_and_from_the_asset_module():
 
 
 def test_robot_spawns_with_its_wheels_on_the_ground():
-    position, quat = _frame_pose("torso")
-    assert COMPONENTS["torso"]["frame"]["parent"] == "world"
-    assert position == pytest.approx((0, 0, -MODEL["lowest_point_in_root_z_m"]), abs=1e-4)
+    # the module places what an arm loads from its `position` attribute (metres, world)
+    lift = -MODEL["lowest_point_in_root_z_m"]
+    assert _attrs("torso")["position"] == pytest.approx([0, 0, lift], abs=1e-6)
+    # and the frame system is told the same thing once, on the base
+    position, quat = _frame_pose("base")
+    assert COMPONENTS["base"]["frame"]["parent"] == "world"
+    assert position == pytest.approx((0, 0, lift), abs=1e-6)
     assert quat == pytest.approx((1, 0, 0, 0))
+
+
+def _world_pose(name):
+    """A component's frame in the world at the zero pose, by walking its frame parents.
+    A frame under an arm is relative to that arm's end, so the arm's own length is added."""
+    pose = _frame_pose(name)
+    parent = COMPONENTS[name]["frame"]["parent"]
+    seen = {name}
+    while parent != "world":
+        assert parent not in seen, "frame cycle"
+        seen.add(parent)
+        if parent in ARMS:
+            base_link = MODEL["joints"][_attrs(parent)["joint_names"][0]]["body0"]
+            end_link = _link(_attrs(parent)["end_effector_prim"])
+            pose = g2model.compose(g2model.pose_in(MODEL, end_link, base_link), pose)
+        pose = g2model.compose(_frame_pose(parent), pose)
+        parent = COMPONENTS[parent]["frame"]["parent"]
+    return pose
+
+
+def _usd_world(link, in_link=((0, 0, 0), (1, 0, 0, 0))):
+    """Where the USD has a pose given in `link`, with the robot spawned as the fragment spawns it."""
+    spawn = (tuple(_attrs("torso")["position"]), (1.0, 0.0, 0.0, 0.0))
+    root = (tuple(MODEL["links"][link]["position_in_root"]), tuple(MODEL["links"][link]["orientation_wxyz_in_root"]))
+    return g2model.compose(spawn, g2model.compose(root, in_link))
+
+
+def test_every_frame_hangs_off_the_base_so_it_stays_related_when_the_base_drives():
+    for name in COMPONENTS:
+        if name in ("world", "base"):
+            continue
+        parent, hops = COMPONENTS[name]["frame"]["parent"], 0
+        while parent not in ("base", "world"):
+            parent, hops = COMPONENTS[parent]["frame"]["parent"], hops + 1
+            assert hops < 6
+        assert parent == "base", name
+
+
+@pytest.mark.parametrize(
+    "name,link",
+    [("base", "base_link"), ("torso", "base_link"), ("head", "body_link5"), ("left-arm", "arm_base_link"),
+     ("right-arm", "arm_base_link"), ("left-gripper", "gripper_l_center_link"),
+     ("right-gripper", "gripper_r_center_link"), ("imu", "chassis_link")],
+)
+def test_frame_system_and_simulator_agree_on_where_each_link_is(name, link):
+    # one test for the whole chain: a 40 mm disagreement between two frames fails here
+    position, quat = _world_pose(name)
+    expected_position, expected_quat = _usd_world(link)
+    assert position == pytest.approx(expected_position, abs=2e-4)
+    assert _same_rotation(quat, expected_quat)
+
+
+@pytest.mark.parametrize(
+    "name,usd_camera", [("head-cam", "Head_Front_Camera"), ("left-wrist-cam", "Left_Camera"), ("right-wrist-cam", "Right_Camera")]
+)
+def test_camera_frames_reach_agibots_camera_positions_in_the_world(name, usd_camera):
+    listed = MODEL["cameras"][usd_camera]
+    expected, _ = _usd_world(listed["link"], (tuple(listed["position_in_link"]), tuple(listed["orientation_wxyz_in_link"])))
+    assert _world_pose(name)[0] == pytest.approx(expected, abs=3e-4)
+
+
+def test_lidar_frame_is_its_pose_on_base_link_in_the_world_too():
+    offset = tuple(v / 1000 for v in fragment.LIDAR_IN_BASE_LINK_MM)
+    position, quat = _world_pose("lidar")
+    expected_position, expected_quat = _usd_world("base_link", (offset, (1, 0, 0, 0)))
+    assert position == pytest.approx(expected_position, abs=2e-4)
+    assert _same_rotation(quat, expected_quat)
 
 
 def test_everything_on_the_robot_waits_for_the_torso():
@@ -140,12 +211,15 @@ def test_every_driven_joint_has_exactly_one_component():
     assert set(mapped) == set(g2model.driven_joints(MODEL))
 
 
-def test_the_26_degrees_of_freedom_agibot_counts_are_all_there():
-    # AgiBot's spec: 2 x 7 arm, 3 neck, 5 waist and leg, 4 chassis (one per wheel module)
+def test_joint_counts_per_component():
+    # AgiBot's spec counts 26 degrees of freedom: 14 arm, 3 neck, 5 waist and leg, and one
+    # per wheel module. The USD drives 32 joints: those 22 limb joints, a steer and a roll
+    # joint in each of the 4 wheel modules, and one joint per gripper.
     counts = {name: len(_attrs(name)["joint_names"]) for name in ARMS}
     assert counts == {"torso": 5, "head": 3, "left-arm": 7, "right-arm": 7}
     assert len(_attrs("base")["swerve_modules"]) == 4
-    assert sum(counts.values()) + 4 == 26
+    assert [len(_attrs(g)["joint_names"]) for g in ("left-gripper", "right-gripper")] == [1, 1]
+    assert len(_mapped_joints()) == 32 == len(g2model.driven_joints(MODEL))
 
 
 @pytest.mark.parametrize("name", ARMS)
@@ -205,6 +279,28 @@ def test_grippers_are_framed_under_their_arm_as_the_module_requires():
         assert COMPONENTS[name]["frame"]["parent"] == _attrs(name)["arm"]
 
 
+@pytest.mark.parametrize(
+    "name,centre_link", [("left-gripper", "gripper_l_center_link"), ("right-gripper", "gripper_r_center_link")]
+)
+def test_gripper_frame_is_agibots_tool_centre_and_tcp_offset_is_its_distance(name, centre_link):
+    arm_end = _link(_attrs(_attrs(name)["arm"])["end_effector_prim"])
+    expected_position, expected_quat = g2model.pose_in(MODEL, centre_link, arm_end)
+    assert math.dist(expected_position, (0, 0, 0)) > 0.1  # a real offset, so a dropped frame cannot pass
+    assert "translation" in COMPONENTS[name]["frame"]
+    position, quat = _frame_pose(name)
+    assert position == pytest.approx(expected_position, abs=1e-4)
+    assert _same_rotation(quat, expected_quat)
+    assert _attrs(name)["tcp_offset_m"] == pytest.approx(math.dist(expected_position, (0, 0, 0)), abs=1e-4)
+
+
+def test_every_quaternion_in_the_fragment_is_unit_length_with_no_part_above_one():
+    for name, component in COMPONENTS.items():
+        value = component.get("frame", {}).get("orientation", {}).get("value")
+        if value:
+            assert max(abs(v) for v in value.values()) <= 1.0, name
+            assert sum(v * v for v in value.values()) == pytest.approx(1.0, abs=1e-5), name
+
+
 def _frame_pose(name):
     frame = COMPONENTS[name]["frame"]
     t = frame.get("translation", {"x": 0, "y": 0, "z": 0})
@@ -218,10 +314,10 @@ def _same_rotation(a, b, tol=1e-4):
     return abs(abs(sum(x * y for x, y in zip(a, b))) - 1) < tol
 
 
-@pytest.mark.parametrize("name", ["head", "left-arm", "right-arm"])
+@pytest.mark.parametrize("name", ["torso", "head", "left-arm", "right-arm"])
 def test_limb_frames_place_each_base_link_where_the_usd_has_it(name):
     parent = COMPONENTS[name]["frame"]["parent"]
-    parent_end = _link(_attrs(parent)["end_effector_prim"])
+    parent_end = "base_link" if parent == "base" else _link(_attrs(parent)["end_effector_prim"])
     base_link = MODEL["joints"][_attrs(name)["joint_names"][0]]["body0"]
     position, quat = g2model.pose_in(MODEL, base_link, parent_end)
     got_position, got_quat = _frame_pose(name)
@@ -274,6 +370,16 @@ def test_lidar_and_imu_ride_on_the_chassis():
     position, quat = g2model.pose_in(MODEL, imu_link, "base_link")
     assert position == pytest.approx((0, 0, 0), abs=1e-6) and abs(quat[0]) == pytest.approx(1, abs=1e-6)
     assert COMPONENTS["lidar"]["frame"]["parent"] == "base"
+
+
+def test_lidar_is_outside_the_chassis_shell():
+    # Live, 2026-12-06: at (300, 0, 150) mm, inside the shell, the lidar returned 0 points.
+    shell = MODEL["chassis_shell_in_base_link_m"]
+    position, _ = _frame_pose("lidar")
+    inside = all(low <= value <= high for value, low, high in zip(position, shell["min"], shell["max"]))
+    assert not inside
+    assert shell["min"][0] < 0.3 < shell["max"][0]  # the position that failed is inside this box
+    assert position[0] > shell["max"][0] + 0.02 and 0.0 < position[2] < shell["max"][2]
 
 
 def test_every_prim_path_in_the_fragment_is_a_link_of_the_usd():

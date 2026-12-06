@@ -30,6 +30,11 @@
       "attributes": {
         "world": "world",
         "usd_path": "${packages.module.m_agibot-g2}/assets/g2_base_root.usda",
+        "position": [
+          0.0,
+          0.0,
+          0.04
+        ],
         "prim_path": "/World/g2",
         "joint_names": [
           "idx01_body_joint1",
@@ -41,11 +46,11 @@
         "end_effector_prim": "/World/g2/body_link5"
       },
       "frame": {
-        "parent": "world",
+        "parent": "base",
         "translation": {
           "x": 0.0,
           "y": 0.0,
-          "z": 40.0
+          "z": 0.0
         },
         "orientation": {
           "type": "quaternion",
@@ -229,7 +234,7 @@
         "orientation": {
           "type": "quaternion",
           "value": {
-            "W": 1.000001,
+            "W": 1.0,
             "X": 0.0,
             "Y": 0.0,
             "Z": 0.0
@@ -267,7 +272,21 @@
         "chassis_link": "base_link"
       },
       "frame": {
-        "parent": "world"
+        "parent": "world",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 40.0
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 1.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
       },
       "depends_on": [
         "torso"
@@ -327,8 +346,8 @@
         "orientation": {
           "type": "quaternion",
           "value": {
-            "W": 0.932007,
-            "X": -0.362437,
+            "W": 0.932008,
+            "X": -0.362438,
             "Y": 0.0,
             "Z": -0.0
           }
@@ -409,7 +428,21 @@
         "prim_path": "/World/g2/chassis_link"
       },
       "frame": {
-        "parent": "base"
+        "parent": "base",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 1.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
       },
       "depends_on": [
         "torso"
