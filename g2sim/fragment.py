@@ -12,6 +12,8 @@ from typing import Any
 
 from . import model as g2model
 
+import dataclasses
+
 PRIM = "/World/g2"
 LOADER = "torso"
 WORLD = "world"
@@ -20,6 +22,30 @@ ISAAC_MODULE_VERSION = "0.0.7-rc4"
 ASSET_MODULE_ID = "shannon:agibot-g2-sim"
 ASSET_MODULE_NAME = "agibot-g2"
 ASSET_MODULE_VERSION = "0.1.1"
+
+
+@dataclasses.dataclass(frozen=True)
+class IsaacModule:
+    """Which build of the isaac-sim module a fragment runs, and the namespace:family its
+    models are registered under."""
+
+    module_id: str
+    version: str
+    model_prefix: str
+
+
+UPSTREAM_ISAAC = IsaacModule(ISAAC_MODULE_ID, ISAAC_MODULE_VERSION, ISAAC_MODULE_ID)
+# A private registry build of the fork branch with the link_base fix (upstream main at
+# 1643680 plus fork commit 3e6b7ea; packaging commit 111bac5 on branch
+# 76-linkbase-registry). The registry requires a module's declared models to be in its
+# organization's namespace, so its models are shannon:isaac-sim:*.
+LINKBASE_ISAAC = IsaacModule("shannon:isaac-sim-linkbase", "0.0.7-rc4.linkbase.1", "shannon:isaac-sim")
+# fragment name -> the isaac-sim build it runs. Each is written to fragment/<name>.json.
+VARIANTS = {
+    "agibot-g2-isaac": UPSTREAM_ISAAC,
+    "agibot-g2-isaac-linkbase": LINKBASE_ISAAC,
+}
+
 # viam-server unpacks a registry module into a package named m_<module name>
 DEFAULT_ASSET_ROOT = "${packages.module.m_%s}/assets" % ASSET_MODULE_NAME
 # this repository's layer over AgiBot's robot.usda: base_link as the articulation root
@@ -101,7 +127,20 @@ def _component(name: str, kind: str, api: str, attributes: dict[str, Any], frame
     return component
 
 
-def build(model: dict[str, Any], asset_root: str = DEFAULT_ASSET_ROOT) -> dict[str, Any]:
+def build(
+    model: dict[str, Any], asset_root: str = DEFAULT_ASSET_ROOT, isaac: IsaacModule = UPSTREAM_ISAAC
+) -> dict[str, Any]:
+    if len(isaac.model_prefix.split(":")) != 2 or not all(isaac.model_prefix.split(":")):
+        raise ValueError(f"model_prefix must be namespace:family, not {isaac.model_prefix!r}")
+    built = _build(model, asset_root)
+    built["modules"][0] = {**built["modules"][0], "module_id": isaac.module_id, "version": isaac.version}
+    for component in built["components"]:
+        kind = component["model"].rsplit(":", 1)[1]
+        component["model"] = f"{isaac.model_prefix}:{kind}"
+    return built
+
+
+def _build(model: dict[str, Any], asset_root: str) -> dict[str, Any]:
     components = [
         _component("world", "world", "rdk:component:generic", {"headless": True, "livestream": False}),
     ]
