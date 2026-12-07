@@ -57,6 +57,13 @@ LIDAR_SENSOR = "ouster_os1_32"
 # view (evidence/live/r4-lidar-*, 2026-12-06).
 LIDAR_IN_BASE_LINK_MM = (450.0, 0.0, 100.0)
 CHASSIS_LINK = "base_link"
+# A camera standing in the world for a person to watch the whole robot: in front of it
+# (+x is the robot's forward), off to its right, above head height, aimed at its middle.
+# About 4.4 m away, so the robot stays in frame while the base drives a metre either way.
+OVERVIEW_POSITION_M = (3.4, -2.7, 2.0)
+OVERVIEW_TARGET_M = (0.0, 0.0, 0.9)
+OVERVIEW_SIZE = (1280, 720)
+OVERVIEW_FOV_DEG = 70.0
 # base_link is the articulation root link, whose velocities Isaac cannot read through a
 # rigid-body view; chassis_link is fixed to it with no offset
 IMU_LINK = "chassis_link"
@@ -74,7 +81,8 @@ def _frame(parent: str, pose: g2model.Pose | None = None) -> dict[str, Any]:
         frame["translation"] = {"x": round(x * 1000, 3), "y": round(y * 1000, 3), "z": round(z * 1000, 3)}
         frame["orientation"] = {
             "type": "quaternion",
-            "value": {"W": qw, "X": qx, "Y": qy, "Z": qz},
+            # lowercase keys: viam-server ignores their case, the Viam app's schema does not
+            "value": {"w": qw, "x": qx, "y": qy, "z": qz},
         }
     return frame
 
@@ -213,6 +221,21 @@ def build(model: dict[str, Any], asset_root: str = DEFAULT_ASSET_ROOT) -> dict[s
             ("torso",),
         )
     )
+
+    # The module takes a world camera's position from its frame and its aim from `target`.
+    overview = _component(
+        "overview-cam",
+        "camera",
+        "rdk:component:camera",
+        {
+            "target": list(OVERVIEW_TARGET_M),
+            "width": OVERVIEW_SIZE[0],
+            "height": OVERVIEW_SIZE[1],
+            "fov_deg": OVERVIEW_FOV_DEG,
+        },
+        {"parent": "world", "translation": dict(zip("xyz", (round(v * 1000, 3) for v in OVERVIEW_POSITION_M)))},
+    )
+    components.append(overview)
 
     return {
         "modules": [
