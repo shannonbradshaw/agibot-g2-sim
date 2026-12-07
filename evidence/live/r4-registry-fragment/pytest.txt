@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
 platform darwin -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- <home>
 g2 run id: r4-registry-fragment
-g2 machine: g2-sim-1-main.<location-id>.viam.cloud
+g2 machine: <machine-address>
 g2 part: <part-id>
 g2 config sha256: ae2839da39551c21cd06643f35541ddcd1846c3ecb8abcc382fc78204b68ec9a
 g2 fragment: <fragment-id> name agibot-g2-isaac

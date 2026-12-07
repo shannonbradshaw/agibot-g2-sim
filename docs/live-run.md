@@ -4,6 +4,8 @@ Where: a Google Cloud VM, g2-standard-8 with one NVIDIA L4 (driver 580.173.02), 
 
 There were two sessions that day. The first (21:25Z to 21:57Z) found and fixed the problems below; its saved output is in [evidence/live/round3-2026-12-06/](../evidence/live/round3-2026-12-06/). The second (22:29Z to 22:39Z) repeated every measurement and saved one file per number, in folders named `r4-*`. Each number on this page links to the file it comes from. Where a number from the first session has no file, this page says so.
 
+Identifiers were redacted from these files on 2026-12-07: the organization, location, machine, part and fragment ids, API key ids, and the machine's address are replaced by placeholders such as `<org-id>`, `<part-id>`, `<fragment-id>` and `<machine-address>`. Nothing else in the files was changed, and a test (`tests/offline/test_no_org_identifiers.py`) keeps them out. One consequence: a `g2 config sha256` line in a test header is the hash of the machine's real config, which the redacted `setup.json` no longer reproduces.
+
 Every `r4-*` folder has a `boot.log` (taken on the VM from the `viam-server` journal: restart time, module packages on disk, build time of each component, errors) and a `setup.json` (the machine's saved config as the Viam app returned it, reduced to modules, versions and fragment id).
 
 ## Result

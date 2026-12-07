@@ -13,7 +13,7 @@ repo checkout /opt/g2/agibot-g2-sim: 87d5c674f7e54f454a29f4dd913bc8693204fb4f
 /root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64/assets/g2_base_root.usda
 /root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64/COMMIT: 02e26dcee804222d5330f3d022b8642f3fccce68
 --- viam-server version and module starts
-2026-12-06T22:36:12.633Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":3590,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.0.1:8080"}
+2026-12-06T22:36:12.633Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":3590,"version":"1.18.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.0.1:8080"}
 2026-12-06T22:36:17.059Z	INFO	rdk.modmanager.isaac-sim.first_run	config/module.go:343	executing first run script	{"module":"isaac-sim","path":"/root/.viam/packages/data/module/<isaac-sim-module-org-id>-isaac-sim-0_0_7-rc4-linux-amd64/first_run.sh"}
 2026-12-06T22:36:17.059Z	INFO	rdk.modmanager.isaac-sim.first_run	utils/env.go:222	Running first run script with following Viam environment variables	
 2026-12-06T22:36:17.138Z	INFO	rdk.modmanager.isaac-sim.first_run	config/module.go:409	first run script succeeded	{"module":"isaac-sim","path":"/root/.viam/packages/data/module/<isaac-sim-module-org-id>-isaac-sim-0_0_7-rc4-linux-amd64/first_run.sh"}

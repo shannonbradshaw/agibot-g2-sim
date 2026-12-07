@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
 platform darwin -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- <home>
 g2 run id: r4-fork-local-module
-g2 machine: g2-sim-1-main.<location-id>.viam.cloud
+g2 machine: <machine-address>
 g2 part: <part-id>
 g2 config sha256: 2084be1b5e07e81ef3e8bae003f1af389b41c33888e5ad112d7a2ed798934ee0
 g2 module (machine config): local /opt/g2/viam-isaac-sim/run.sh

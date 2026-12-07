@@ -1,20 +1,20 @@
 === journal excerpt, session of 2026-12-06 21:25Z to 21:57Z
 --- viam-server starts
-2026-12-06T21:25:38.244Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":3612,"version":"1.6.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.0
+2026-12-06T21:25:38.244Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":3612,"version":"1.6.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.0
 2026-12-06T21:30:51.502Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
-2026-12-06T21:31:00.076Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":4261,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:31:00.076Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":4261,"version":"1.18.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.
 2026-12-06T21:40:29.170Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
-2026-12-06T21:40:32.715Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":5198,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:40:32.715Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":5198,"version":"1.18.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.
 2026-12-06T21:41:23.157Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
-2026-12-06T21:41:26.613Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":5609,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:41:26.613Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":5609,"version":"1.18.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.
 2026-12-06T21:42:37.612Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
-2026-12-06T21:42:41.126Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":6024,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:42:41.126Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":6024,"version":"1.18.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.
 2026-12-06T21:43:42.436Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
-2026-12-06T21:43:45.865Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":6448,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:43:45.865Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":6448,"version":"1.18.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.
 2026-12-06T21:45:53.820Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
-2026-12-06T21:45:57.299Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":6865,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:45:57.299Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":6865,"version":"1.18.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.
 2026-12-06T21:55:21.038Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
-2026-12-06T21:55:24.528Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":7803,"version":"1.18.0","url":"https://g2-sim-1-main.<location-id>.local.viam.cloud:8080","alt_url":"https://127.0.
+2026-12-06T21:55:24.528Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":7803,"version":"1.18.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.
 2026-12-06T21:56:50.366Z	INFO	viam-agent	viamserver/viamserver.go:196	viam-server exited
 --- world boot lines, timeouts
 2026-12-06T21:30:39.787Z	ERROR	rdk.resource_manager.rdk:component:generic/world	resource/graph_node.go:337	resource build error: rpc error: code = DeadlineExceeded desc = Timeout while adding resource	{"resource":"rdk:component:generic/world","model":"viam-labs:isaac-sim:world"}
