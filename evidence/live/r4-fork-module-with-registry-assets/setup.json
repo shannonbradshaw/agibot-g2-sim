@@ -1,0 +1,42 @@
+{
+ "run_id": "r4-fork-module-with-registry-assets",
+ "measured_at": "2026-12-06T22:38:23Z",
+ "lines": [
+  "g2 part: <part-id>",
+  "g2 config sha256: 5f708ffda72fc2be4c5058b77b654e6c6589a8fb1ba2e0894f7decf6d30d75f5",
+  "g2 module (machine config): local /opt/g2/viam-isaac-sim/run.sh",
+  "g2 module (machine config): shannon:agibot-g2-sim version 0.1.1",
+  "g2 usd_path (machine config): ${packages.module.m_agibot-g2}/assets/g2_base_root.usda",
+  "g2 fragment: none (components are in the machine config)"
+ ],
+ "resources": [
+  "arm/head",
+  "arm/left-arm",
+  "arm/right-arm",
+  "arm/torso",
+  "base/base",
+  "camera/head-cam",
+  "camera/left-wrist-cam",
+  "camera/lidar",
+  "camera/right-wrist-cam",
+  "generic/world",
+  "gripper/left-gripper",
+  "gripper/right-gripper",
+  "motion/builtin",
+  "movement_sensor/imu"
+ ],
+ "world_status": {
+  "booted": true,
+  "playing": true,
+  "error": "",
+  "mock": false,
+  "settings": {
+   "kit_settings": {},
+   "livestream": false,
+   "render_quality": "default",
+   "real_time": false,
+   "camera_idle_sec": 0.0,
+   "headless": true
+  }
+ }
+}

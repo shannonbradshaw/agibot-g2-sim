@@ -1,0 +1,452 @@
+{
+  "modules": [
+    {
+      "type": "registry",
+      "name": "isaac-sim",
+      "module_id": "viam-labs:isaac-sim",
+      "version": "0.0.7-rc4"
+    },
+    {
+      "type": "registry",
+      "name": "agibot-g2",
+      "module_id": "shannon:agibot-g2-sim",
+      "version": "0.1.1"
+    }
+  ],
+  "components": [
+    {
+      "name": "world",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:world",
+      "attributes": {
+        "headless": true,
+        "livestream": false
+      }
+    },
+    {
+      "name": "torso",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "attributes": {
+        "world": "world",
+        "usd_path": "${packages.module.m_agibot-g2}/assets/g2_base_root.usda",
+        "position": [
+          0.0,
+          0.0,
+          0.04
+        ],
+        "prim_path": "/World/g2",
+        "joint_names": [
+          "idx01_body_joint1",
+          "idx02_body_joint2",
+          "idx03_body_joint3",
+          "idx04_body_joint4",
+          "idx05_body_joint5"
+        ],
+        "end_effector_prim": "/World/g2/body_link5"
+      },
+      "frame": {
+        "parent": "base",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 1.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "head",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "attributes": {
+        "world": "world",
+        "prim_path": "/World/g2",
+        "joint_names": [
+          "idx11_head_joint1",
+          "idx12_head_joint2",
+          "idx13_head_joint3"
+        ],
+        "end_effector_prim": "/World/g2/head_link3"
+      },
+      "frame": {
+        "parent": "torso",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 1.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
+      },
+      "depends_on": [
+        "torso"
+      ]
+    },
+    {
+      "name": "left-arm",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "attributes": {
+        "world": "world",
+        "prim_path": "/World/g2",
+        "joint_names": [
+          "idx21_arm_l_joint1",
+          "idx22_arm_l_joint2",
+          "idx23_arm_l_joint3",
+          "idx24_arm_l_joint4",
+          "idx25_arm_l_joint5",
+          "idx26_arm_l_joint6",
+          "idx27_arm_l_joint7"
+        ],
+        "end_effector_prim": "/World/g2/arm_l_end_link"
+      },
+      "frame": {
+        "parent": "torso",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 308.5
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": -0.707107,
+            "X": 0.707107,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
+      },
+      "depends_on": [
+        "torso"
+      ]
+    },
+    {
+      "name": "right-arm",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "attributes": {
+        "world": "world",
+        "prim_path": "/World/g2",
+        "joint_names": [
+          "idx61_arm_r_joint1",
+          "idx62_arm_r_joint2",
+          "idx63_arm_r_joint3",
+          "idx64_arm_r_joint4",
+          "idx65_arm_r_joint5",
+          "idx66_arm_r_joint6",
+          "idx67_arm_r_joint7"
+        ],
+        "end_effector_prim": "/World/g2/arm_r_end_link"
+      },
+      "frame": {
+        "parent": "torso",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 308.5
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": -0.707107,
+            "X": 0.707107,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
+      },
+      "depends_on": [
+        "torso"
+      ]
+    },
+    {
+      "name": "left-gripper",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:isaac-sim:gripper",
+      "attributes": {
+        "world": "world",
+        "arm": "left-arm",
+        "joint_names": [
+          "idx41_gripper_l_outer_joint1"
+        ],
+        "position_unit": "rad",
+        "open_position": 0.785,
+        "closed_position": 0.0,
+        "tcp_offset_m": 0.13745
+      },
+      "frame": {
+        "parent": "left-arm",
+        "translation": {
+          "x": 0.001,
+          "y": -0.001,
+          "z": 137.45
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 1.0,
+            "X": 4e-06,
+            "Y": 2e-06,
+            "Z": -1e-06
+          }
+        }
+      }
+    },
+    {
+      "name": "right-gripper",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:isaac-sim:gripper",
+      "attributes": {
+        "world": "world",
+        "arm": "right-arm",
+        "joint_names": [
+          "idx81_gripper_r_outer_joint1"
+        ],
+        "position_unit": "rad",
+        "open_position": 0.785,
+        "closed_position": 0.0,
+        "tcp_offset_m": 0.13745
+      },
+      "frame": {
+        "parent": "right-arm",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 137.447
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 1.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "base",
+      "api": "rdk:component:base",
+      "model": "viam-labs:isaac-sim:base",
+      "attributes": {
+        "world": "world",
+        "prim_path": "/World/g2",
+        "swerve_modules": [
+          {
+            "steer_joint": "idx111_chassis_lwheel_front_joint1",
+            "drive_joint": "idx112_chassis_lwheel_front_joint2"
+          },
+          {
+            "steer_joint": "idx121_chassis_lwheel_rear_joint1",
+            "drive_joint": "idx122_chassis_lwheel_rear_joint2"
+          },
+          {
+            "steer_joint": "idx131_chassis_rwheel_front_joint1",
+            "drive_joint": "idx132_chassis_rwheel_front_joint2"
+          },
+          {
+            "steer_joint": "idx141_chassis_rwheel_rear_joint1",
+            "drive_joint": "idx142_chassis_rwheel_rear_joint2"
+          }
+        ],
+        "wheel_radius_m": 0.07,
+        "forward_axis": "+x",
+        "chassis_link": "base_link"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 40.0
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 1.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
+      },
+      "depends_on": [
+        "torso"
+      ]
+    },
+    {
+      "name": "head-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "attributes": {
+        "world": "world",
+        "parent_prim": "/World/g2/head_link3",
+        "width": 640,
+        "height": 400,
+        "fov_deg": 90.53,
+        "depth": true
+      },
+      "frame": {
+        "parent": "head",
+        "translation": {
+          "x": 102.37,
+          "y": 23.75,
+          "z": 102.56
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 0.386832,
+            "X": -0.59451,
+            "Y": 0.594544,
+            "Z": -0.378729
+          }
+        }
+      },
+      "depends_on": [
+        "torso"
+      ]
+    },
+    {
+      "name": "left-wrist-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "attributes": {
+        "world": "world",
+        "parent_prim": "/World/g2/arm_l_end_link",
+        "width": 640,
+        "height": 480,
+        "fov_deg": 88.5
+      },
+      "frame": {
+        "parent": "left-arm",
+        "translation": {
+          "x": 1.16,
+          "y": -89.825,
+          "z": 67.22
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 0.932008,
+            "X": -0.362438,
+            "Y": 0.0,
+            "Z": -0.0
+          }
+        }
+      },
+      "depends_on": [
+        "torso"
+      ]
+    },
+    {
+      "name": "right-wrist-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "attributes": {
+        "world": "world",
+        "parent_prim": "/World/g2/arm_r_end_link",
+        "width": 640,
+        "height": 480,
+        "fov_deg": 88.5
+      },
+      "frame": {
+        "parent": "right-arm",
+        "translation": {
+          "x": -1.16,
+          "y": 89.825,
+          "z": 67.22
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": -0.362438,
+            "Z": 0.932008
+          }
+        }
+      },
+      "depends_on": [
+        "torso"
+      ]
+    },
+    {
+      "name": "lidar",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:lidar",
+      "attributes": {
+        "world": "world",
+        "sensor": "ouster_os1_32",
+        "parent_prim": "/World/g2/base_link"
+      },
+      "frame": {
+        "parent": "base",
+        "translation": {
+          "x": 450.0,
+          "y": 0.0,
+          "z": 100.0
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 1.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
+      },
+      "depends_on": [
+        "torso"
+      ]
+    },
+    {
+      "name": "imu",
+      "api": "rdk:component:movement_sensor",
+      "model": "viam-labs:isaac-sim:movement_sensor",
+      "attributes": {
+        "world": "world",
+        "prim_path": "/World/g2/chassis_link"
+      },
+      "frame": {
+        "parent": "base",
+        "translation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "orientation": {
+          "type": "quaternion",
+          "value": {
+            "W": 1.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          }
+        }
+      },
+      "depends_on": [
+        "torso"
+      ]
+    }
+  ]
+}

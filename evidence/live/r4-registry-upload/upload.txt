@@ -1,0 +1,9 @@
+$ viam module update
+Module successfully updated! You can view your changes online here: https://app.viam.com/module/shannon/agibot-g2-sim
+$ viam module upload --version 0.1.1 --platform linux/amd64 --upload module.tar.gz
+Version successfully uploaded! you can view your changes online here: https://app.viam.com/module/shannon/agibot-g2-sim
+archive: module.tar.gz, 42140390 bytes, sha256 93060788a0213cdb0aaffb0e9feadadffd8782a335fc8b3dfe01a36eb84ad11e
+built from commit: 02e26dcee804222d5330f3d022b8642f3fccce68
+uploaded at: 2026-12-06T22:35:54Z
+before: agibot-g2-isaac Visibility.PRIVATE [('viam-labs:isaac-sim', '0.0.7-rc4'), ('shannon:agibot-g2-sim', '0.1.0')]
+after: agibot-g2-isaac Visibility.PRIVATE [('viam-labs:isaac-sim', '0.0.7-rc4'), ('shannon:agibot-g2-sim', '0.1.1')]

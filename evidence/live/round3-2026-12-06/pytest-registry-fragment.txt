@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- 
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.5.0
+timeout: 180.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=function
+collecting ... collected 16 items
+
+tests/live/test_g2_live.py::test_boot_to_ready_with_every_component PASSED [  6%]
+tests/live/test_g2_live.py::test_limb_moves_to_a_joint_target_and_reports_it[left-arm] PASSED [ 12%]
+tests/live/test_g2_live.py::test_limb_moves_to_a_joint_target_and_reports_it[right-arm] PASSED [ 18%]
+tests/live/test_g2_live.py::test_limb_moves_to_a_joint_target_and_reports_it[torso] PASSED [ 25%]
+tests/live/test_g2_live.py::test_limb_moves_to_a_joint_target_and_reports_it[head] PASSED [ 31%]
+tests/live/test_g2_live.py::test_arm_reports_an_end_pose[left-arm] PASSED [ 37%]
+tests/live/test_g2_live.py::test_arm_reports_an_end_pose[right-arm] PASSED [ 43%]
+tests/live/test_g2_live.py::test_gripper_opens_and_closes[left-gripper] PASSED [ 50%]
+tests/live/test_g2_live.py::test_gripper_opens_and_closes[right-gripper] PASSED [ 56%]
+tests/live/test_g2_live.py::test_base_drives_forward_then_turns PASSED   [ 62%]
+tests/live/test_g2_live.py::test_camera_returns_a_real_image[head-cam-sources0] PASSED [ 68%]
+tests/live/test_g2_live.py::test_camera_returns_a_real_image[left-wrist-cam-None] PASSED [ 75%]
+tests/live/test_g2_live.py::test_camera_returns_a_real_image[right-wrist-cam-None] PASSED [ 81%]
+tests/live/test_g2_live.py::test_lidar_returns_points PASSED             [ 87%]
+tests/live/test_g2_live.py::test_imu_returns_readings PASSED             [ 93%]
+tests/live/test_g2_live.py::test_both_arms_move_while_the_base_drives PASSED [100%]
+
+============================= 16 passed in 26.91s ==============================

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://dl.viam.dev/module.schema.json",
+  "module_id": "shannon:agibot-g2-sim",
+  "visibility": "private",
+  "url": "https://github.com/shannonbradshaw/agibot-g2-sim",
+  "description": "AgiBot G2 robot files for the viam-labs:isaac-sim module. The robot files are AgiBot's, CC BY-NC-SA 4.0: non-commercial use only.",
+  "models": [],
+  "entrypoint": "bin/agibot-g2-sim"
+}

@@ -1,0 +1,43 @@
+Shutdown scheduled for Sun 2026-12-06 23:36:05 UTC, use 'shutdown -c' to cancel.
+viam-agent restarted at 2026-12-06 22:36:09Z; record taken 22:36:39Z, 30 s later
+host: agibot-g2-sim-2; gpu: NVIDIA L4, 580.173.02
+fork checkout /opt/g2/viam-isaac-sim: 3e6b7eacc745c160f68e0afb168bf9337dbe6c3b (76-usd-loader-link-base)
+repo checkout /opt/g2/agibot-g2-sim: 87d5c674f7e54f454a29f4dd913bc8693204fb4f
+--- module packages on disk
+/root/.viam/packages/data/module/<isaac-sim-module-org-id>-isaac-sim-0_0_7-rc4-linux-amd64
+/root/.viam/packages/data/module/<isaac-sim-module-org-id>-isaac-sim-0_0_7-rc4-linux-amd64.first_run_succeeded
+/root/.viam/packages/data/module/<isaac-sim-module-org-id>-isaac-sim-0_0_7-rc4-linux-amd64.status.json
+/root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64
+/root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64.status.json
+/root/.viam/packages/data/module/part
+/root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64/assets/g2_base_root.usda
+/root/.viam/packages/data/module/<org-id>-agibot-g2-sim-0_1_1-linux-amd64/COMMIT: 02e26dcee804222d5330f3d022b8642f3fccce68
+--- viam-server version and module starts
+2026-12-06T22:36:12.633Z	INFO	viam-agent.activity	viamserver/viamserver.go:224		{"activity":"viam-server","event":"start","pid":3590,"version":"1.18.0","url":"https://<machine-address>:8080","alt_url":"https://127.0.0.1:8080"}
+2026-12-06T22:36:17.059Z	INFO	rdk.modmanager.isaac-sim.first_run	config/module.go:343	executing first run script	{"module":"isaac-sim","path":"/root/.viam/packages/data/module/<isaac-sim-module-org-id>-isaac-sim-0_0_7-rc4-linux-amd64/first_run.sh"}
+2026-12-06T22:36:17.059Z	INFO	rdk.modmanager.isaac-sim.first_run	utils/env.go:222	Running first run script with following Viam environment variables	
+2026-12-06T22:36:17.138Z	INFO	rdk.modmanager.isaac-sim.first_run	config/module.go:409	first run script succeeded	{"module":"isaac-sim","path":"/root/.viam/packages/data/module/<isaac-sim-module-org-id>-isaac-sim-0_0_7-rc4-linux-amd64/first_run.sh"}
+2026-12-06T22:36:17.139Z	INFO	rdk.modmanager.isaac-sim	utils/env.go:222	Starting module with following Viam environment variables	
+2026-12-06T22:36:17.139Z	INFO	rdk.modmanager.agibot-g2	utils/env.go:222	Starting module with following Viam environment variables	
+--- world boot
+2026-12-06T22:36:33.061Z	INFO	viam-isaac-sim	sim_manager.py:2175	simulation dt: physics 0.01667s, rendering 0.06667s (4 physics substeps per rendered frame), capture 0.06667s
+2026-12-06T22:36:33.702Z	INFO	viam-isaac-sim	sim_manager.py:2257	physics: device=cpu gpu_dynamics=False fabricEnabled=None updateToUsd=True
+2026-12-06T22:36:33.703Z	INFO	viam-isaac-sim	sim_manager.py:2211	isaac sim world ready
+\_ Warp CUDA error: Failed to get driver entry point 'cuDeviceGetUuid' (CUDA error 1)
+\_ Warp CUDA error: Function cuDeviceGetUuid_f: a suitable driver entry point was not found
+--- resource build events
+2026-12-06T22:36:12.623Z complete rdk:service:motion/builtin 142.071µs
+2026-12-06T22:36:33.706Z complete rdk:component:generic/world 15.928951422s
+2026-12-06T22:36:34.402Z complete rdk:component:arm/torso 693.588217ms
+2026-12-06T22:36:34.479Z complete rdk:component:arm/right-arm 68.884848ms
+2026-12-06T22:36:34.538Z complete rdk:component:arm/left-arm 127.310376ms
+2026-12-06T22:36:34.818Z complete rdk:component:movement_sensor/imu 175.707144ms
+2026-12-06T22:36:35.228Z complete rdk:component:camera/lidar 584.407644ms
+2026-12-06T22:36:37.454Z complete rdk:component:camera/head-cam 2.810558214s
+2026-12-06T22:36:37.842Z complete rdk:component:gripper/right-gripper 3.197274189s
+2026-12-06T22:36:37.893Z complete rdk:component:arm/head 3.248818844s
+2026-12-06T22:36:37.938Z complete rdk:component:gripper/left-gripper 3.293510416s
+2026-12-06T22:36:38.537Z complete rdk:component:base/base 3.89191086s
+2026-12-06T22:36:38.825Z complete rdk:component:camera/right-wrist-cam 4.179855853s
+2026-12-06T22:36:39.493Z complete rdk:component:camera/left-wrist-cam 4.847317546s
+--- errors (first 12, deduplicated by message)

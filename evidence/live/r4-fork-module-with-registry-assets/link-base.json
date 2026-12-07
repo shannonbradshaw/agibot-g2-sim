@@ -1,0 +1,94 @@
+{
+ "run_id": "r4-fork-module-with-registry-assets",
+ "measured_at": "2026-12-06T22:38:24Z",
+ "before": {
+  "chassis": {
+   "sim_time_s": 6.433,
+   "x_m": 0.0003,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  "arms": {
+   "torso": {
+    "end_mm": [
+     101,
+     0,
+     1033
+    ],
+    "kinematics": "served: format 2, 2408 bytes"
+   },
+   "head": {
+    "end_mm": [
+     -10,
+     0,
+     566
+    ],
+    "kinematics": "served: format 2, 1605 bytes"
+   },
+   "left-arm": {
+    "end_mm": [
+     0,
+     0,
+     944
+    ],
+    "kinematics": "served: format 2, 3676 bytes"
+   },
+   "right-arm": {
+    "end_mm": [
+     0,
+     0,
+     -944
+    ],
+    "kinematics": "served: format 2, 3678 bytes"
+   }
+  }
+ },
+ "after_500_mm_and_90_deg": {
+  "chassis": {
+   "sim_time_s": 12.667,
+   "x_m": 0.5133,
+   "y_m": -0.0012,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": -0.0,
+   "yaw_deg": 91.85
+  },
+  "arms": {
+   "torso": {
+    "end_mm": [
+     101,
+     0,
+     1033
+    ],
+    "kinematics": "served: format 2, 2408 bytes"
+   },
+   "head": {
+    "end_mm": [
+     -10,
+     0,
+     566
+    ],
+    "kinematics": "served: format 2, 1605 bytes"
+   },
+   "left-arm": {
+    "end_mm": [
+     0,
+     0,
+     944
+    ],
+    "kinematics": "served: format 2, 3676 bytes"
+   },
+   "right-arm": {
+    "end_mm": [
+     0,
+     0,
+     -944
+    ],
+    "kinematics": "served: format 2, 3678 bytes"
+   }
+  }
+ }
+}

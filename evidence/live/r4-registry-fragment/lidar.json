@@ -1,0 +1,36 @@
+{
+ "run_id": "r4-registry-fragment",
+ "measured_at": "2026-12-06T22:36:46Z",
+ "scans": [
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 108834,
+   "points": 9059
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 120,
+   "points": 0
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 120,
+   "points": 0
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 108990,
+   "points": 9072
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 120,
+   "points": 0
+  },
+  {
+   "mime": "pointcloud/pcd",
+   "bytes": 108918,
+   "points": 9066
+  }
+ ]
+}

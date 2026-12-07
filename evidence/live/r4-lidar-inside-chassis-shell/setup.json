@@ -1,0 +1,41 @@
+{
+ "run_id": "r4-lidar-inside-chassis-shell",
+ "measured_at": "2026-12-06T22:32:10Z",
+ "lines": [
+  "g2 part: <part-id>",
+  "g2 config sha256: 495d3c079de484b6453816d146786455b75148f56915c0c9b3d5b732c9f8b0a4",
+  "g2 module (machine config): local /opt/g2/viam-isaac-sim/run.sh",
+  "g2 usd_path (machine config): /opt/g2/agibot-g2-sim/assets/g2_base_root.usda",
+  "g2 fragment: none (components are in the machine config)"
+ ],
+ "resources": [
+  "arm/head",
+  "arm/left-arm",
+  "arm/right-arm",
+  "arm/torso",
+  "base/base",
+  "camera/head-cam",
+  "camera/left-wrist-cam",
+  "camera/lidar",
+  "camera/right-wrist-cam",
+  "generic/world",
+  "gripper/left-gripper",
+  "gripper/right-gripper",
+  "motion/builtin",
+  "movement_sensor/imu"
+ ],
+ "world_status": {
+  "booted": true,
+  "playing": true,
+  "error": "",
+  "mock": false,
+  "settings": {
+   "headless": true,
+   "kit_settings": {},
+   "camera_idle_sec": 0.0,
+   "livestream": false,
+   "real_time": false,
+   "render_quality": "default"
+  }
+ }
+}

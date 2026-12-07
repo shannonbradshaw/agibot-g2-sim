@@ -1,0 +1,15 @@
+restart at 2026-12-06 21:43:42; waited 30 s
+2026-12-06T21:43:45.855Z complete rdk:service:motion/builtin 164.947µs
+2026-12-06T21:44:02.591Z complete rdk:component:generic/world 16.193427743s
+2026-12-06T21:44:03.339Z complete rdk:component:arm/torso 746.048001ms
+2026-12-06T21:44:03.484Z complete rdk:component:arm/right-arm 63.02699ms
+2026-12-06T21:44:03.530Z complete rdk:component:arm/left-arm 108.401987ms
+2026-12-06T21:44:04.504Z complete rdk:component:base/base 837.503435ms
+2026-12-06T21:44:04.560Z complete rdk:component:arm/head 893.614278ms
+2026-12-06T21:44:04.971Z complete rdk:component:camera/lidar 1.304510359s
+2026-12-06T21:44:06.903Z complete rdk:component:movement_sensor/imu 3.235857829s
+2026-12-06T21:44:06.989Z complete rdk:component:gripper/left-gripper 3.321666012s
+2026-12-06T21:44:07.264Z complete rdk:component:camera/right-wrist-cam 3.597237881s
+2026-12-06T21:44:07.678Z complete rdk:component:gripper/right-gripper 4.010738631s
+2026-12-06T21:44:07.977Z complete rdk:component:camera/left-wrist-cam 4.309922548s
+2026-12-06T21:44:08.723Z complete rdk:component:camera/head-cam 5.055128852s

@@ -1,0 +1,7 @@
+read at: 2026-12-06T22:39:42Z (read-only calls through the Viam app API)
+organization: <org-id> "<org-name>" namespace shannon
+location: <location-id> 'agibot-g2-sim'
+machines in that location: [('<machine-id>', 'g2-sim-1')]
+part: <part-id> g2-sim-1-main config: {"fragments": [{"id": "<fragment-id>"}]}
+fragment: <fragment-id> agibot-g2-isaac visibility Visibility.PRIVATE modules [('viam-labs:isaac-sim', '0.0.7-rc4'), ('shannon:agibot-g2-sim', '0.1.1')]
+registry module: shannon:agibot-g2-sim visibility 1 versions ['0.1.0', '0.1.1'] models 0 url https://github.com/shannonbradshaw/agibot-g2-sim

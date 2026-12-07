@@ -1,0 +1,41 @@
+{
+ "run_id": "r4-tumble-repro-robot-usda-direct",
+ "measured_at": "2026-12-06T22:31:17Z",
+ "lines": [
+  "g2 part: <part-id>",
+  "g2 config sha256: fa25917fb688ed632a047fd904e975b36f4ceb82f238ecbde841b8e2492a38ff",
+  "g2 module (machine config): local /opt/g2/viam-isaac-sim/run.sh",
+  "g2 usd_path (machine config): /opt/g2/agibot-g2-sim/assets/G2_crsB_omnipicker/robot.usda",
+  "g2 fragment: none (components are in the machine config)"
+ ],
+ "resources": [
+  "arm/head",
+  "arm/left-arm",
+  "arm/right-arm",
+  "arm/torso",
+  "base/base",
+  "camera/head-cam",
+  "camera/left-wrist-cam",
+  "camera/lidar",
+  "camera/right-wrist-cam",
+  "generic/world",
+  "gripper/left-gripper",
+  "gripper/right-gripper",
+  "motion/builtin",
+  "movement_sensor/imu"
+ ],
+ "world_status": {
+  "booted": true,
+  "playing": true,
+  "error": "",
+  "mock": false,
+  "settings": {
+   "render_quality": "default",
+   "camera_idle_sec": 0.0,
+   "kit_settings": {},
+   "livestream": false,
+   "real_time": false,
+   "headless": true
+  }
+ }
+}

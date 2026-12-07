@@ -1,0 +1,94 @@
+{
+ "run_id": "r4-registry-fragment",
+ "measured_at": "2026-12-06T22:36:53Z",
+ "before": {
+  "chassis": {
+   "sim_time_s": 10.567,
+   "x_m": 0.0002,
+   "y_m": 0.0,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  "arms": {
+   "torso": {
+    "end_mm": [
+     101,
+     0,
+     1033
+    ],
+    "kinematics": "error: (<Status.UNKNOWN: 2>, 'NotImplementedError - no kinematics file known for arm torso; set the \"kinematics_url\" attribute (SVA .json or .urdf) - file_name=\\'/root"
+   },
+   "head": {
+    "end_mm": [
+     -10,
+     0,
+     566
+    ],
+    "kinematics": "served: format 2, 1605 bytes"
+   },
+   "left-arm": {
+    "end_mm": [
+     0,
+     0,
+     944
+    ],
+    "kinematics": "served: format 2, 3676 bytes"
+   },
+   "right-arm": {
+    "end_mm": [
+     0,
+     0,
+     -944
+    ],
+    "kinematics": "served: format 2, 3678 bytes"
+   }
+  }
+ },
+ "after_500_mm_and_90_deg": {
+  "chassis": {
+   "sim_time_s": 16.767,
+   "x_m": 0.5118,
+   "y_m": -0.0027,
+   "z_m": 0.04,
+   "roll_deg": -0.0,
+   "pitch_deg": 0.0,
+   "yaw_deg": 91.81
+  },
+  "arms": {
+   "torso": {
+    "end_mm": [
+     509,
+     98,
+     1033
+    ],
+    "kinematics": "error: (<Status.UNKNOWN: 2>, 'NotImplementedError - no kinematics file known for arm torso; set the \"kinematics_url\" attribute (SVA .json or .urdf) - file_name=\\'/root"
+   },
+   "head": {
+    "end_mm": [
+     -10,
+     0,
+     566
+    ],
+    "kinematics": "served: format 2, 1605 bytes"
+   },
+   "left-arm": {
+    "end_mm": [
+     0,
+     0,
+     944
+    ],
+    "kinematics": "served: format 2, 3676 bytes"
+   },
+   "right-arm": {
+    "end_mm": [
+     0,
+     0,
+     -944
+    ],
+    "kinematics": "served: format 2, 3678 bytes"
+   }
+  }
+ }
+}

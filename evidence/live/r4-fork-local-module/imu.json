@@ -1,0 +1,32 @@
+{
+ "run_id": "r4-fork-local-module",
+ "measured_at": "2026-12-06T22:34:05Z",
+ "linear_acceleration_m_s2": [
+  0.012,
+  -0.003,
+  9.813
+ ],
+ "reading_keys": [
+  "angular_velocity",
+  "compass_heading",
+  "linear_acceleration",
+  "linear_velocity",
+  "orientation",
+  "pitch_deg",
+  "position",
+  "roll_deg",
+  "sim_position_m",
+  "sim_time_s",
+  "speed_mps",
+  "yaw_deg"
+ ],
+ "chassis": {
+  "sim_time_s": 10.1,
+  "x_m": 0.0002,
+  "y_m": 0.0,
+  "z_m": 0.04,
+  "roll_deg": -0.0,
+  "pitch_deg": 0.0,
+  "yaw_deg": 0.0
+ }
+}

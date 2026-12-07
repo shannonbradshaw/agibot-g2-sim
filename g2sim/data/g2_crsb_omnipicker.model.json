@@ -1,0 +1,1611 @@
+{
+ "source": {
+  "files": {
+   "G2_crsB_omnipicker/configuration/robot_base.usd": "b1e7309619f7f0e9af14dd0d17079a4211095f032f598f06468c7b0002745078",
+   "G2_crsB_omnipicker/configuration/robot_physics.usd": "d09e920bfb39578803d8ab654463098ae4c607e22899f5923906ac08d4fe2a7b",
+   "G2_crsB_omnipicker/configuration/robot_robot.usd": "2ccb3856753021c2d099989ce81a5a6bceb2a0730cfa57bf61322e5c78505932",
+   "G2_crsB_omnipicker/configuration/robot_sensor.usd": "d32e25c7daf3f7fdd008086f37e7f95dd2198a1bf94068c72defd7fdf81053f3"
+  }
+ },
+ "default_prim": "genie",
+ "articulation_root": "genie",
+ "up_axis": "Z",
+ "meters_per_unit": 1.0,
+ "wheel_radius_m": 0.07,
+ "lowest_point_in_root_z_m": -0.04,
+ "chassis_shell_in_base_link_m": {
+  "min": [
+   -0.3745,
+   -0.3178,
+   -0.0017
+  ],
+  "max": [
+   0.3841,
+   0.3178,
+   0.3492
+  ]
+ },
+ "links": {
+  "base_link": {
+   "position_in_root": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "body_link1": {
+   "position_in_root": [
+    0.102,
+    0.0,
+    0.144
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "body_link2": {
+   "position_in_root": [
+    0.102,
+    0.0,
+    0.504
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "body_link3": {
+   "position_in_root": [
+    0.102,
+    0.0,
+    0.884
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "body_link4": {
+   "position_in_root": [
+    0.102,
+    0.0,
+    0.884
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "body_link5": {
+   "position_in_root": [
+    0.102,
+    0.0,
+    1.033
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "head_base_link": {
+   "position_in_root": [
+    0.089,
+    0.0,
+    1.529
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "head_link1": {
+   "position_in_root": [
+    0.089,
+    0.0,
+    1.529
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "head_link2": {
+   "position_in_root": [
+    0.12235,
+    0.0,
+    1.599
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "head_link3": {
+   "position_in_root": [
+    0.092,
+    0.0,
+    1.599
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_base_link": {
+   "position_in_root": [
+    0.102,
+    0.0,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_l_link1": {
+   "position_in_root": [
+    0.102,
+    0.069,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_l_link2": {
+   "position_in_root": [
+    0.102,
+    0.2435,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_l_link3": {
+   "position_in_root": [
+    0.102,
+    0.2435,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_l_link4": {
+   "position_in_root": [
+    0.1125,
+    0.5755,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_l_link5": {
+   "position_in_root": [
+    0.102,
+    0.5755,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_l_link6": {
+   "position_in_root": [
+    0.102,
+    0.8535,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_l_link7": {
+   "position_in_root": [
+    0.102,
+    0.8535,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.499997,
+    0.500001,
+    0.500001,
+    0.500001
+   ]
+  },
+  "arm_l_end_link": {
+   "position_in_root": [
+    0.102,
+    0.9435,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.707108,
+    -0.707105,
+    0.0,
+    3e-06
+   ]
+  },
+  "gripper_l_camera_link": {
+   "position_in_root": [
+    0.102,
+    0.9435,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.499999,
+    -0.499999,
+    0.499999,
+    0.500003
+   ]
+  },
+  "gripper_l_base_link": {
+   "position_in_root": [
+    0.102,
+    0.93787,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.500002,
+    -0.499996,
+    0.499998,
+    0.500004
+   ]
+  },
+  "gripper_l_inner_link1": {
+   "position_in_root": [
+    0.1215,
+    0.99437,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.707092,
+    -0.004643,
+    -0.004651,
+    0.707092
+   ]
+  },
+  "gripper_l_inner_link3": {
+   "position_in_root": [
+    0.140049,
+    1.02522,
+    1.341745
+   ],
+   "orientation_wxyz_in_root": [
+    0.004643,
+    0.707091,
+    0.707092,
+    0.004651
+   ]
+  },
+  "gripper_l_inner_link4": {
+   "position_in_root": [
+    0.12431,
+    1.04334,
+    1.341538
+   ],
+   "orientation_wxyz_in_root": [
+    0.004643,
+    0.707091,
+    0.707092,
+    0.004651
+   ]
+  },
+  "gripper_l_inner_link2": {
+   "position_in_root": [
+    0.114311,
+    1.04334,
+    1.341407
+   ],
+   "orientation_wxyz_in_root": [
+    0.004643,
+    0.707091,
+    0.707092,
+    0.004651
+   ]
+  },
+  "gripper_l_outer_link1": {
+   "position_in_root": [
+    0.0825,
+    0.99437,
+    1.341501
+   ],
+   "orientation_wxyz_in_root": [
+    0.707092,
+    -0.004643,
+    -0.004651,
+    0.707092
+   ]
+  },
+  "gripper_l_outer_link3": {
+   "position_in_root": [
+    0.06395,
+    1.025221,
+    1.341258
+   ],
+   "orientation_wxyz_in_root": [
+    0.004643,
+    0.707091,
+    0.707092,
+    0.004651
+   ]
+  },
+  "gripper_l_outer_link4": {
+   "position_in_root": [
+    0.079689,
+    1.04334,
+    1.341465
+   ],
+   "orientation_wxyz_in_root": [
+    0.004643,
+    0.707091,
+    0.707092,
+    0.004651
+   ]
+  },
+  "gripper_l_outer_link2": {
+   "position_in_root": [
+    0.089688,
+    1.04334,
+    1.341596
+   ],
+   "orientation_wxyz_in_root": [
+    0.004643,
+    0.707091,
+    0.707092,
+    0.004651
+   ]
+  },
+  "gripper_l_center_link": {
+   "position_in_root": [
+    0.102,
+    1.08095,
+    1.341502
+   ],
+   "orientation_wxyz_in_root": [
+    0.707111,
+    -0.707103,
+    1e-06,
+    1e-06
+   ]
+  },
+  "arm_r_link1": {
+   "position_in_root": [
+    0.102,
+    -0.069,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_r_link2": {
+   "position_in_root": [
+    0.102,
+    -0.2435,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    -0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_r_link3": {
+   "position_in_root": [
+    0.102,
+    -0.2435,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_r_link4": {
+   "position_in_root": [
+    0.1125,
+    -0.5755,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    -0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_r_link5": {
+   "position_in_root": [
+    0.102,
+    -0.5755,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_r_link6": {
+   "position_in_root": [
+    0.102,
+    -0.8535,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    -0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "arm_r_link7": {
+   "position_in_root": [
+    0.102,
+    -0.8535,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.5,
+    -0.5,
+    0.5,
+    -0.5
+   ]
+  },
+  "arm_r_end_link": {
+   "position_in_root": [
+    0.102,
+    -0.9435,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ]
+  },
+  "gripper_r_camera_link": {
+   "position_in_root": [
+    0.102,
+    -0.9435,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.5,
+    0.5,
+    0.5,
+    -0.5
+   ]
+  },
+  "gripper_r_base_link": {
+   "position_in_root": [
+    0.102,
+    -0.937867,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.5,
+    0.5,
+    -0.5,
+    0.5
+   ]
+  },
+  "gripper_r_inner_link1": {
+   "position_in_root": [
+    0.1215,
+    -0.994367,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.004648,
+    0.707092,
+    -0.707092,
+    -0.004648
+   ]
+  },
+  "gripper_r_inner_link3": {
+   "position_in_root": [
+    0.140049,
+    -1.025219,
+    1.341256
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707091,
+    0.004648,
+    -0.004648,
+    0.707092
+   ]
+  },
+  "gripper_r_inner_link4": {
+   "position_in_root": [
+    0.124311,
+    -1.043337,
+    1.341463
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707091,
+    0.004648,
+    -0.004648,
+    0.707092
+   ]
+  },
+  "gripper_r_inner_link2": {
+   "position_in_root": [
+    0.114312,
+    -1.043337,
+    1.341594
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707091,
+    0.004648,
+    -0.004648,
+    0.707092
+   ]
+  },
+  "gripper_r_outer_link1": {
+   "position_in_root": [
+    0.0825,
+    -0.994367,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.004648,
+    0.707092,
+    -0.707092,
+    -0.004648
+   ]
+  },
+  "gripper_r_outer_link3": {
+   "position_in_root": [
+    0.063951,
+    -1.025219,
+    1.341744
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707091,
+    0.004648,
+    -0.004648,
+    0.707092
+   ]
+  },
+  "gripper_r_outer_link4": {
+   "position_in_root": [
+    0.079689,
+    -1.043337,
+    1.341537
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707091,
+    0.004648,
+    -0.004648,
+    0.707092
+   ]
+  },
+  "gripper_r_outer_link2": {
+   "position_in_root": [
+    0.089688,
+    -1.043337,
+    1.341405
+   ],
+   "orientation_wxyz_in_root": [
+    -0.707091,
+    0.004648,
+    -0.004648,
+    0.707092
+   ]
+  },
+  "gripper_r_center_link": {
+   "position_in_root": [
+    0.102,
+    -1.080947,
+    1.3415
+   ],
+   "orientation_wxyz_in_root": [
+    0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ]
+  },
+  "chassis_link": {
+   "position_in_root": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chassis_lwheel_front_link1": {
+   "position_in_root": [
+    0.23,
+    0.218,
+    0.16675
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chassis_lwheel_front_link2": {
+   "position_in_root": [
+    0.23,
+    0.21795,
+    0.03
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chassis_lwheel_rear_link1": {
+   "position_in_root": [
+    -0.23,
+    0.218,
+    0.16675
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chassis_lwheel_rear_link2": {
+   "position_in_root": [
+    -0.23,
+    0.21795,
+    0.03
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chassis_rwheel_front_link1": {
+   "position_in_root": [
+    0.23,
+    -0.218,
+    0.16675
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chassis_rwheel_front_link2": {
+   "position_in_root": [
+    0.23,
+    -0.21795,
+    0.03
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chassis_rwheel_rear_link1": {
+   "position_in_root": [
+    -0.23,
+    -0.218,
+    0.16675
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chassis_rwheel_rear_link2": {
+   "position_in_root": [
+    -0.23,
+    -0.21795,
+    0.03
+   ],
+   "orientation_wxyz_in_root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "joints": {
+  "idx01_body_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "base_link",
+   "body1": "body_link1",
+   "lower_deg": -62.0055,
+   "upper_deg": 0.0057,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx02_body_joint2": {
+   "type": "revolute",
+   "active": true,
+   "body0": "body_link1",
+   "body1": "body_link2",
+   "lower_deg": -0.0057,
+   "upper_deg": 152.0057,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx03_body_joint3": {
+   "type": "revolute",
+   "active": true,
+   "body0": "body_link2",
+   "body1": "body_link3",
+   "lower_deg": -109.263,
+   "upper_deg": 59.5303,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx04_body_joint4": {
+   "type": "revolute",
+   "active": true,
+   "body0": "body_link3",
+   "body1": "body_link4",
+   "lower_deg": -25.0039,
+   "upper_deg": 25.0039,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx05_body_joint5": {
+   "type": "revolute",
+   "active": true,
+   "body0": "body_link4",
+   "body1": "body_link5",
+   "lower_deg": -174.5,
+   "upper_deg": 174.5,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx10_head_base_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "body_link5",
+   "body1": "head_base_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx11_head_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "body_link5",
+   "body1": "head_link1",
+   "lower_deg": -44.748,
+   "upper_deg": 44.748,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx12_head_joint2": {
+   "type": "revolute",
+   "active": true,
+   "body0": "head_link1",
+   "body1": "head_link2",
+   "lower_deg": -8.6517,
+   "upper_deg": 8.6517,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx13_head_joint3": {
+   "type": "revolute",
+   "active": true,
+   "body0": "head_link2",
+   "body1": "head_link3",
+   "lower_deg": -1.0371,
+   "upper_deg": 29.9714,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx20_arm_base_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "body_link5",
+   "body1": "arm_base_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx21_arm_l_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_base_link",
+   "body1": "arm_l_link1",
+   "lower_deg": -176.0012,
+   "upper_deg": 176.0012,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx22_arm_l_joint2": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_l_link1",
+   "body1": "arm_l_link2",
+   "lower_deg": -118.0006,
+   "upper_deg": 118.0006,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx23_arm_l_joint3": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_l_link2",
+   "body1": "arm_l_link3",
+   "lower_deg": -176.0012,
+   "upper_deg": 176.0012,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx24_arm_l_joint4": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_l_link3",
+   "body1": "arm_l_link4",
+   "lower_deg": -143.0045,
+   "upper_deg": 58.0005,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx25_arm_l_joint5": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_l_link4",
+   "body1": "arm_l_link5",
+   "lower_deg": -176.0012,
+   "upper_deg": 176.0012,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx26_arm_l_joint6": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_l_link5",
+   "body1": "arm_l_link6",
+   "lower_deg": -58.0005,
+   "upper_deg": 58.0005,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx27_arm_l_joint7": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_l_link6",
+   "body1": "arm_l_link7",
+   "lower_deg": -88.0006,
+   "upper_deg": 88.0006,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "arm_l_end_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "arm_l_link7",
+   "body1": "arm_l_end_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx30_gripper_l_camera_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "arm_l_end_link",
+   "body1": "gripper_l_camera_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx51_gripper_l_base_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "arm_l_end_link",
+   "body1": "gripper_l_base_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx31_gripper_l_inner_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_l_base_link",
+   "body1": "gripper_l_inner_link1",
+   "lower_deg": -45.0,
+   "upper_deg": 0.0,
+   "driven": false,
+   "mimic_of": "idx41_gripper_l_outer_joint1",
+   "excluded_from_articulation": false
+  },
+  "idx32_gripper_l_inner_joint3": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_l_inner_link1",
+   "body1": "gripper_l_inner_link3",
+   "lower_deg": -10.0,
+   "upper_deg": 10.0,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx33_gripper_l_inner_joint4": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_l_inner_link3",
+   "body1": "gripper_l_inner_link4",
+   "lower_deg": -2.0,
+   "upper_deg": 2.0,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx39_gripper_l_inner_joint0": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_l_inner_link4",
+   "body1": "gripper_l_inner_link2",
+   "lower_deg": -114.5916,
+   "upper_deg": 114.5916,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx41_gripper_l_outer_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_l_base_link",
+   "body1": "gripper_l_outer_link1",
+   "lower_deg": 0.0,
+   "upper_deg": 45.0,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx42_gripper_l_outer_joint3": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_l_outer_link1",
+   "body1": "gripper_l_outer_link3",
+   "lower_deg": -10.0,
+   "upper_deg": 10.0,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx43_gripper_l_outer_joint4": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_l_outer_link3",
+   "body1": "gripper_l_outer_link4",
+   "lower_deg": -2.0,
+   "upper_deg": 2.0,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx49_gripper_l_outer_joint0": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_l_outer_link4",
+   "body1": "gripper_l_outer_link2",
+   "lower_deg": -114.5916,
+   "upper_deg": 114.5916,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx52_gripper_l_center_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "arm_l_end_link",
+   "body1": "gripper_l_center_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx61_arm_r_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_base_link",
+   "body1": "arm_r_link1",
+   "lower_deg": -176.0012,
+   "upper_deg": 176.0012,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx62_arm_r_joint2": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_r_link1",
+   "body1": "arm_r_link2",
+   "lower_deg": -118.0006,
+   "upper_deg": 118.0006,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx63_arm_r_joint3": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_r_link2",
+   "body1": "arm_r_link3",
+   "lower_deg": -176.0012,
+   "upper_deg": 176.0012,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx64_arm_r_joint4": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_r_link3",
+   "body1": "arm_r_link4",
+   "lower_deg": -143.0045,
+   "upper_deg": 58.0005,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx65_arm_r_joint5": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_r_link4",
+   "body1": "arm_r_link5",
+   "lower_deg": -176.0012,
+   "upper_deg": 176.0012,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx66_arm_r_joint6": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_r_link5",
+   "body1": "arm_r_link6",
+   "lower_deg": -58.0005,
+   "upper_deg": 58.0005,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx67_arm_r_joint7": {
+   "type": "revolute",
+   "active": true,
+   "body0": "arm_r_link6",
+   "body1": "arm_r_link7",
+   "lower_deg": -88.0006,
+   "upper_deg": 88.0006,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "arm_r_end_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "arm_r_link7",
+   "body1": "arm_r_end_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx70_gripper_r_camera_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "arm_r_end_link",
+   "body1": "gripper_r_camera_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx91_gripper_r_base_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "arm_r_end_link",
+   "body1": "gripper_r_base_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx71_gripper_r_inner_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_r_base_link",
+   "body1": "gripper_r_inner_link1",
+   "lower_deg": -45.0,
+   "upper_deg": 0.0,
+   "driven": false,
+   "mimic_of": "idx81_gripper_r_outer_joint1",
+   "excluded_from_articulation": false
+  },
+  "idx72_gripper_r_inner_joint3": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_r_inner_link1",
+   "body1": "gripper_r_inner_link3",
+   "lower_deg": -10.0,
+   "upper_deg": 10.0,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx73_gripper_r_inner_joint4": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_r_inner_link3",
+   "body1": "gripper_r_inner_link4",
+   "lower_deg": -2.0,
+   "upper_deg": 2.0,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx79_gripper_r_inner_joint0": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_r_inner_link4",
+   "body1": "gripper_r_inner_link2",
+   "lower_deg": -114.5916,
+   "upper_deg": 114.5916,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx81_gripper_r_outer_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_r_base_link",
+   "body1": "gripper_r_outer_link1",
+   "lower_deg": 0.0,
+   "upper_deg": 45.0,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx82_gripper_r_outer_joint3": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_r_outer_link1",
+   "body1": "gripper_r_outer_link3",
+   "lower_deg": -10.0,
+   "upper_deg": 10.0,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx83_gripper_r_outer_joint4": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_r_outer_link3",
+   "body1": "gripper_r_outer_link4",
+   "lower_deg": -2.0,
+   "upper_deg": 2.0,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx89_gripper_r_outer_joint0": {
+   "type": "revolute",
+   "active": true,
+   "body0": "gripper_r_outer_link4",
+   "body1": "gripper_r_outer_link2",
+   "lower_deg": -114.5916,
+   "upper_deg": 114.5916,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx92_gripper_r_center_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "arm_r_end_link",
+   "body1": "gripper_r_center_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx100_chassis_base_joint": {
+   "type": "fixed",
+   "active": true,
+   "body0": "base_link",
+   "body1": "chassis_link",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx111_chassis_lwheel_front_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "chassis_link",
+   "body1": "chassis_lwheel_front_link1",
+   "lower_deg": -170.1685,
+   "upper_deg": 170.1685,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx112_chassis_lwheel_front_joint2": {
+   "type": "revolute",
+   "active": true,
+   "body0": "chassis_lwheel_front_link1",
+   "body1": "chassis_lwheel_front_link2",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx121_chassis_lwheel_rear_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "chassis_link",
+   "body1": "chassis_lwheel_rear_link1",
+   "lower_deg": -170.1685,
+   "upper_deg": 170.1685,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx122_chassis_lwheel_rear_joint2": {
+   "type": "revolute",
+   "active": true,
+   "body0": "chassis_lwheel_rear_link1",
+   "body1": "chassis_lwheel_rear_link2",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx131_chassis_rwheel_front_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "chassis_link",
+   "body1": "chassis_rwheel_front_link1",
+   "lower_deg": -170.1685,
+   "upper_deg": 170.1685,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx132_chassis_rwheel_front_joint2": {
+   "type": "revolute",
+   "active": true,
+   "body0": "chassis_rwheel_front_link1",
+   "body1": "chassis_rwheel_front_link2",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx141_chassis_rwheel_rear_joint1": {
+   "type": "revolute",
+   "active": true,
+   "body0": "chassis_link",
+   "body1": "chassis_rwheel_rear_link1",
+   "lower_deg": -170.1685,
+   "upper_deg": 170.1685,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx142_chassis_rwheel_rear_joint2": {
+   "type": "revolute",
+   "active": true,
+   "body0": "chassis_rwheel_rear_link1",
+   "body1": "chassis_rwheel_rear_link2",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": true,
+   "mimic_of": null,
+   "excluded_from_articulation": false
+  },
+  "idx53_gripper_l_outer_joint2": {
+   "type": "spherical",
+   "active": true,
+   "body0": "gripper_l_base_link",
+   "body1": "gripper_l_outer_link2",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": true
+  },
+  "idx54_gripper_l_inner_joint2": {
+   "type": "spherical",
+   "active": true,
+   "body0": "gripper_l_base_link",
+   "body1": "gripper_l_inner_link2",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": true
+  },
+  "idx93_gripper_r_outer_joint2": {
+   "type": "spherical",
+   "active": true,
+   "body0": "gripper_r_base_link",
+   "body1": "gripper_r_outer_link2",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": true
+  },
+  "idx94_gripper_r_inner_joint2": {
+   "type": "spherical",
+   "active": true,
+   "body0": "gripper_r_base_link",
+   "body1": "gripper_r_inner_link2",
+   "lower_deg": null,
+   "upper_deg": null,
+   "driven": false,
+   "mimic_of": null,
+   "excluded_from_articulation": true
+  }
+ },
+ "cameras": {
+  "head_back_fisheye": {
+   "prim": "head_link3/head_back_fisheye",
+   "link": "head_link3",
+   "position_in_link": [
+    -0.08333,
+    0.0,
+    0.07544
+   ],
+   "orientation_wxyz_in_link": [
+    0.541675,
+    0.454519,
+    0.454519,
+    0.541675
+   ],
+   "focal_length": 1.93,
+   "horizontal_aperture": 3.896,
+   "vertical_aperture": 2.453,
+   "fisheye": true
+  },
+  "head_left_fisheye": {
+   "prim": "head_link3/head_left_fisheye",
+   "link": "head_link3",
+   "position_in_link": [
+    0.04679,
+    0.07897,
+    0.00139
+   ],
+   "orientation_wxyz_in_link": [
+    0.760559,
+    0.640566,
+    0.068905,
+    0.080475
+   ],
+   "focal_length": 1.93,
+   "horizontal_aperture": 3.896,
+   "vertical_aperture": 2.453,
+   "fisheye": true
+  },
+  "head_right_fisheye": {
+   "prim": "head_link3/head_right_fisheye",
+   "link": "head_link3",
+   "position_in_link": [
+    0.04679,
+    -0.07896,
+    0.00139
+   ],
+   "orientation_wxyz_in_link": [
+    0.080475,
+    0.068905,
+    0.640566,
+    0.760559
+   ],
+   "focal_length": 1.93,
+   "horizontal_aperture": 3.896,
+   "vertical_aperture": 2.453,
+   "fisheye": true
+  },
+  "head_left_Camera": {
+   "prim": "head_link3/head_left_Camera",
+   "link": "head_link3",
+   "position_in_link": [
+    0.1019,
+    0.03,
+    -0.04954
+   ],
+   "orientation_wxyz_in_link": [
+    -0.560986,
+    -0.430459,
+    0.430459,
+    0.560986
+   ],
+   "focal_length": 1.93,
+   "horizontal_aperture": 3.896,
+   "vertical_aperture": 2.453,
+   "fisheye": false
+  },
+  "head_right_Camera": {
+   "prim": "head_link3/head_right_Camera",
+   "link": "head_link3",
+   "position_in_link": [
+    0.1019,
+    -0.03,
+    -0.04954
+   ],
+   "orientation_wxyz_in_link": [
+    -0.560986,
+    -0.430459,
+    0.430459,
+    0.560986
+   ],
+   "focal_length": 1.93,
+   "horizontal_aperture": 3.896,
+   "vertical_aperture": 2.453,
+   "fisheye": false
+  },
+  "Head_Front_Camera": {
+   "prim": "head_link3/Head_Front_Camera",
+   "link": "head_link3",
+   "position_in_link": [
+    0.10237,
+    0.02375,
+    0.10256
+   ],
+   "orientation_wxyz_in_link": [
+    -0.59451,
+    -0.386832,
+    0.378729,
+    0.594544
+   ],
+   "focal_length": 1.93,
+   "horizontal_aperture": 3.896,
+   "vertical_aperture": 2.453,
+   "fisheye": false
+  },
+  "Left_Camera": {
+   "prim": "gripper_l_camera_link/Left_Camera",
+   "link": "gripper_l_camera_link",
+   "position_in_link": [
+    -0.089825,
+    -0.00116,
+    0.06722
+   ],
+   "orientation_wxyz_in_link": [
+    -0.256282,
+    -0.659029,
+    0.659029,
+    0.256282
+   ],
+   "focal_length": 1.93,
+   "horizontal_aperture": 3.7601,
+   "vertical_aperture": 2.1308,
+   "fisheye": false
+  },
+  "Right_Camera": {
+   "prim": "gripper_r_camera_link/Right_Camera",
+   "link": "gripper_r_camera_link",
+   "position_in_link": [
+    -0.089825,
+    -0.00116,
+    0.06722
+   ],
+   "orientation_wxyz_in_link": [
+    0.256282,
+    0.659029,
+    -0.659029,
+    -0.256282
+   ],
+   "focal_length": 1.93,
+   "horizontal_aperture": 3.7601,
+   "vertical_aperture": 2.1308,
+   "fisheye": false
+  }
+ }
+}
