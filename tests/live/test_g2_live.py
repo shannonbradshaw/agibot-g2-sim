@@ -11,7 +11,7 @@ pytestmark = pytest.mark.asyncio(loop_scope="session")
 ARM_TOLERANCE_DEG = 1.5
 COMPONENTS = [
     "world", "torso", "head", "left-arm", "right-arm", "left-gripper", "right-gripper",
-    "base", "head-cam", "left-wrist-cam", "right-wrist-cam", "lidar", "imu",
+    "base", "head-cam", "left-wrist-cam", "right-wrist-cam", "lidar", "imu", "overview-cam",
 ]
 # small moves inside every joint limit of the crsB variant, away from the zero pose
 TARGETS_DEG = {
@@ -124,7 +124,8 @@ async def test_base_drives_forward_then_turns(robot):
 
 
 @pytest.mark.parametrize(
-    "name,sources", [("head-cam", {"color", "depth"}), ("left-wrist-cam", None), ("right-wrist-cam", None)]
+    "name,sources",
+    [("head-cam", {"color", "depth"}), ("left-wrist-cam", None), ("right-wrist-cam", None), ("overview-cam", None)],
 )
 async def test_camera_returns_a_real_image(robot, evidence_dir, name, sources):
     import io

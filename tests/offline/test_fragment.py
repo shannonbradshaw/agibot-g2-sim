@@ -47,7 +47,7 @@ def test_committed_fragment_is_what_the_builder_makes():
 def test_component_names_are_the_agreed_ones():
     assert list(COMPONENTS) == [
         "world", "torso", "head", "left-arm", "right-arm", "left-gripper", "right-gripper",
-        "base", "head-cam", "left-wrist-cam", "right-wrist-cam", "lidar", "imu",
+        "base", "head-cam", "left-wrist-cam", "right-wrist-cam", "lidar", "imu", "overview-cam",
     ]
     assert len(COMPONENTS) == len(FRAGMENT["components"])  # no duplicate names
 
@@ -141,7 +141,7 @@ def _usd_world(link, in_link=((0, 0, 0), (1, 0, 0, 0))):
 
 def test_every_frame_hangs_off_the_base_so_it_stays_related_when_the_base_drives():
     for name in COMPONENTS:
-        if name in ("world", "base"):
+        if name in ("world", "base", "overview-cam"):  # the overview camera stands in the world
             continue
         parent, hops = COMPONENTS[name]["frame"]["parent"], 0
         while parent not in ("base", "world"):
@@ -358,6 +358,72 @@ def test_cameras_sit_where_agibots_cameras_are_looking_the_same_way(name, usd_ca
     # field of view from the USD lens
     hfov = math.degrees(2 * math.atan(listed["horizontal_aperture"] / (2 * listed["focal_length"])))
     assert attrs["fov_deg"] == pytest.approx(hfov, abs=0.1)
+
+
+def _overview():
+    """The overview camera's position, target and the unit axes of its view."""
+    component = COMPONENTS["overview-cam"]
+    position, _ = _frame_pose("overview-cam")
+    target = tuple(component["attributes"]["target"])
+    forward = tuple(t - p for t, p in zip(target, position))
+    distance = math.sqrt(sum(v * v for v in forward))
+    forward = tuple(v / distance for v in forward)
+    right = (forward[1], -forward[0], 0.0)  # forward x up, for a camera held level
+    norm = math.hypot(right[0], right[1])
+    right = tuple(v / norm for v in right)
+    up = (
+        right[1] * forward[2] - right[2] * forward[1],
+        right[2] * forward[0] - right[0] * forward[2],
+        right[0] * forward[1] - right[1] * forward[0],
+    )
+    return component, position, target, distance, forward, right, up
+
+
+def test_overview_camera_is_a_world_camera_aimed_with_target():
+    component, position, target, distance, *_ = _overview()
+    attrs = component["attributes"]
+    assert component["model"] == "viam-labs:isaac-sim:camera" and component["api"] == "rdk:component:camera"
+    assert component["frame"]["parent"] == "world"
+    # the module takes the position from the frame and the aim from `target`; an
+    # orientation in the frame, a `position` attribute or a parent prim would conflict
+    assert "orientation" not in component["frame"]
+    assert "position" not in attrs and "parent_prim" not in attrs and "prim_path" not in attrs
+    assert len(target) == 3 and all(isinstance(v, (int, float)) for v in target)
+    assert attrs["width"] >= 640 and attrs["height"] >= 360 and 30 <= attrs["fov_deg"] <= 90
+    assert "depends_on" not in component  # it needs only the world, which `world` names
+
+
+def test_overview_camera_looks_at_the_robot_from_the_front_three_quarter():
+    _, position, target, distance, *_ = _overview()
+    spawn = _attrs("torso")["position"]
+    # aimed at the middle of the standing robot (1.79 m tall at the zero pose)
+    assert math.hypot(target[0] - spawn[0], target[1] - spawn[1]) < 0.3
+    assert 0.6 < target[2] < 1.2
+    # in front of the robot (+x is forward), off to one side, above head height, not too far
+    assert position[0] > 1.5 and abs(position[1]) > 1.5 and 1.5 < position[2] < 3.0
+    assert 3.5 < distance < 7.0
+
+
+@pytest.mark.parametrize("base_shift", [(0.0, 0.0), (1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0)])
+def test_overview_camera_keeps_every_link_in_frame_while_the_base_drives_a_metre(base_shift):
+    component, position, _, _, forward, right, up = _overview()
+    attrs = component["attributes"]
+    half_h = math.radians(attrs["fov_deg"]) / 2
+    half_v = math.atan(math.tan(half_h) * attrs["height"] / attrs["width"])
+    spawn = _attrs("torso")["position"]
+    points = [
+        tuple(a + b for a, b in zip(link["position_in_root"], (spawn[0] + base_shift[0], spawn[1] + base_shift[1], spawn[2])))
+        for link in MODEL["links"].values()
+    ]
+    points.append((base_shift[0], base_shift[1], 0.0))  # the floor under the robot
+    for point in points:
+        ray = tuple(a - b for a, b in zip(point, position))
+        depth = sum(a * b for a, b in zip(ray, forward))
+        assert depth > 1.0
+        across = math.atan2(sum(a * b for a, b in zip(ray, right)), depth)
+        height = math.atan2(sum(a * b for a, b in zip(ray, up)), depth)
+        assert abs(across) < 0.9 * half_h, point
+        assert abs(height) < 0.9 * half_v, point
 
 
 def test_head_camera_serves_depth():

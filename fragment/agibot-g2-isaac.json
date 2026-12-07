@@ -447,6 +447,30 @@
       "depends_on": [
         "torso"
       ]
+    },
+    {
+      "name": "overview-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "attributes": {
+        "world": "world",
+        "target": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "width": 1280,
+        "height": 720,
+        "fov_deg": 70.0
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 3400.0,
+          "y": -2700.0,
+          "z": 2000.0
+        }
+      }
     }
   ]
 }
