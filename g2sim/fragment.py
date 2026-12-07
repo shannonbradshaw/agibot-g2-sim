@@ -7,12 +7,11 @@ and the choices the USD does not make (lidar preset and mount, image sizes).
 
 from __future__ import annotations
 
+import dataclasses
 import math
 from typing import Any
 
 from . import model as g2model
-
-import dataclasses
 
 PRIM = "/World/g2"
 LOADER = "torso"

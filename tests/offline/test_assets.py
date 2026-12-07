@@ -249,3 +249,25 @@ def test_notice_puts_every_agibot_derived_path_under_cc_by_nc_sa():
     # GitHub and packaging tools show one license; both places must say there are two
     assert "CC BY-NC-SA 4.0" in readme.split("## What is in here")[0]
     assert "CC-BY-NC-SA-4.0" in (root / "pyproject.toml").read_text()
+
+
+def test_notice_names_every_committed_fragment_and_says_what_the_stills_show():
+    import pathlib
+
+    root = pathlib.Path(assets.__file__).parent.parent
+    notice = (root / "NOTICE.md").read_text()
+    for path in sorted((root / "fragment").glob("*.json")):
+        assert f"`fragment/{path.name}`" in notice, path.name
+    # stills live in run folders, and the overview ones show the whole robot
+    assert "`evidence/live/*/*.png`" in notice
+    assert "overview" in notice and "whole robot" in notice
+
+
+def test_every_still_named_in_an_evidence_text_file_is_committed():
+    import pathlib
+    import re
+
+    root = pathlib.Path(assets.__file__).parent.parent
+    for text_file in (root / "evidence" / "live").rglob("*.txt"):
+        for name in re.findall(r"saved ([\w.-]+\.png)", text_file.read_text()):
+            assert (text_file.parent / name).is_file(), f"{text_file.name} names {name}"

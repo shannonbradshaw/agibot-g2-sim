@@ -23,7 +23,7 @@ Code that asks for components by name (`left-arm`, `base`, `overview-cam`) does 
 
 ## Why it runs in a hosted sandbox
 
-A sandbox runs registry modules only, so the fork had to be uploaded. The sandbox image has Isaac Sim's Python environment installed in advance by an older version of the module's `first_run.sh`; the module's own `first_run.sh` then brings that environment up to its lock file. Between the 0.0.7-rc4 tag and the fork commit, `first_run.sh`, `env.sh`, `run.nodetect.sh`, `pyproject.toml`, `uv.lock`, `.python-version` and the `Makefile` do not differ at all (`git diff 2afbf53 3e6b7ea` on those files is empty), so the build installs and starts the same way 0.0.7-rc4 does there.
+A hosted sandbox is a fresh container that starts `viam-server` with nothing but the machine part's cloud credentials, and `viam-server` then downloads what the saved config names. No file from a laptop or a VM is on its disk, so a module reaches it only through the registry. (Source: the sandbox start script in the Viam app's repository, `etc/sim-sandbox/start-viam-server.sh`, read at commit `904b13c1b2`; that repository is private.) So the fork had to be uploaded. The sandbox image has Isaac Sim's Python environment installed in advance by an older version of the module's `first_run.sh`; the module's own `first_run.sh` then brings that environment up to its lock file. Between the 0.0.7-rc4 tag and the fork commit, `first_run.sh`, `env.sh`, `run.nodetect.sh`, `pyproject.toml`, `uv.lock`, `.python-version` and the `Makefile` do not differ at all (`git diff 2afbf53 3e6b7ea` on those files is empty), so the build installs and starts the same way 0.0.7-rc4 does there.
 
 ## Result on a hosted sandbox, 2026-12-07
 
@@ -39,6 +39,11 @@ Machine `g2-sandbox`, switched from the main fragment to the linkbase fragment w
 The overview camera before and after: [before](../evidence/live/r9-sandbox-linkbase/before-rc4-overview-cam.png), [after](../evidence/live/r9-sandbox-linkbase/after-linkbase-overview-cam.png). The left arm is in a different pose in the first image: it had been moved before that reading (its end position reads (-349, 5, 850) mm there). The switch restarted the simulator, which put the robot back at its start pose.
 
 Not checked on the sandbox: the live test suite, and the torso's end position after the base drives (measured on a VM, see [live-run.md](live-run.md)).
+
+## Known flaws of this build
+
+- Some error messages still name the upstream models. For example, a gripper with no `world` attribute is told to set it to "the viam-labs:isaac-sim:world component". In this build the model is `shannon:isaac-sim:world`. The messages are in `models/gripper.py`, `models/motor.py`, `models/utils.py` and `sim_manager.py`; the build was not redone for this.
+- The fork branch `76-linkbase-registry` exists only to make this build. It holds the `shannon` rename, so it must never be proposed upstream, merged into the upstream PR branch, or tagged. Upstream's deploy workflow publishes on any tag push; the fork has no registry secrets for GitHub Actions (checked by the program manager on 2026-12-07), so a tag pushed there by mistake would not publish, but it should still not be pushed.
 
 ## When to drop it
 

@@ -25,8 +25,8 @@ Files in this repository that are adaptations of AgiBot's files, each under CC B
 | --- | --- |
 | `g2sim/data/g2_crsb_omnipicker.model.json` | A script (`scripts/build_model.py`) read joint, link and camera names, limits and poses out of AgiBot's USD |
 | `g2sim/data/g2_base_root.usda` | A USD layer that references AgiBot's `robot.usda` and moves the articulation root from `/genie` to `base_link`. It only works on top of AgiBot's file |
-| `fragment/agibot-g2-isaac.json` | A Viam config whose joint names, link names and frame poses were computed from the listing above (`scripts/build_fragment.py`). Names and numbers may not be protected by copyright at all; this repository treats the file as an adaptation so that there is one answer |
-| `evidence/live/*.png` | Images rendered by Isaac Sim from the simulated robot's cameras. The wrist images show AgiBot's gripper meshes |
+| `fragment/agibot-g2-isaac.json`, `fragment/agibot-g2-isaac-linkbase.json` | Viam configs whose joint names, link names and frame poses were computed from the listing above (`scripts/build_fragment.py`). The two differ only in which build of the simulator module they name. Names and numbers may not be protected by copyright at all; this repository treats the files as adaptations so that there is one answer |
+| `evidence/live/*/*.png` | Images rendered by Isaac Sim from the simulated robot's cameras, one folder per run. The wrist images show AgiBot's gripper meshes; the `overview-cam` images show the whole robot |
 | `evidence/live/` text files | Test and log output from the simulated robot |
 
 What the license requires of anyone who uses these files or anything made from them:

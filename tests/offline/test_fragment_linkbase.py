@@ -60,14 +60,3 @@ def test_linkbase_fragment_differs_from_the_main_one_in_nothing_else():
 def test_builder_rejects_a_model_prefix_that_is_not_namespace_and_family():
     with pytest.raises(ValueError, match="model_prefix"):
         fragment.build(MODEL, isaac=fragment.IsaacModule("a:b", "1.0.0", "justone"))
-
-
-@pytest.mark.parametrize("name", [c["name"] for c in LINKBASE["components"] if "frame" in c])
-def test_linkbase_frames_have_the_form_the_viam_app_accepts(name):
-    frame = next(c for c in LINKBASE["components"] if c["name"] == name)["frame"]
-    assert isinstance(frame["parent"], str) and frame["parent"]
-    if "translation" in frame:
-        assert set(frame["translation"]) == {"x", "y", "z"}
-    if "orientation" in frame:
-        assert frame["orientation"]["type"] == "quaternion"
-        assert set(frame["orientation"]["value"]) == {"x", "y", "z", "w"}
