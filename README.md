@@ -16,6 +16,7 @@ Two licenses apply here, whatever one-word label a site shows for this repositor
 | [module/](module/), [meta.json](meta.json) | The registry module `shannon:agibot-g2-sim`. It carries the robot files to the machine and serves no models |
 | [tests/offline/](tests/offline/) | Checks that need no GPU and no network |
 | [tests/live/](tests/live/) | Checks against a running machine |
+| [fragment/agibot-g2-isaac-linkbase.json](fragment/agibot-g2-isaac-linkbase.json) | The same robot on a private build of the module that fixes the torso's kinematics; see [docs/linkbase-build.md](docs/linkbase-build.md) |
 | [docs/asset-delivery.md](docs/asset-delivery.md) | How the robot files reach a machine |
 | [docs/live-run.md](docs/live-run.md) | The live run on Isaac Sim 5.0.0: results, boot times, what it changed |
 | [evidence/live/](evidence/live/) | Test output, logs, measurements and camera images from the live runs, one folder per run |
@@ -67,7 +68,7 @@ You need a machine that can run `viam-labs:isaac-sim`: Linux x86_64 with an NVID
 
 Measured boot times and what the first live run found are in [docs/live-run.md](docs/live-run.md). How the robot files get onto the machine is in [docs/asset-delivery.md](docs/asset-delivery.md).
 
-One limit of `viam-labs:isaac-sim` 0.0.7-rc4: the `torso` arm reports its end position against the place the robot started, not against the moving base, and serves no kinematics. The other arms are not affected. A fix exists on a fork branch and is not released; see [docs/live-run.md](docs/live-run.md).
+One limit of `viam-labs:isaac-sim` 0.0.7-rc4: the `torso` arm reports its end position against the place the robot started, not against the moving base, and serves no kinematics. The other arms are not affected. A fix is proposed upstream and not released. The fragment `agibot-g2-isaac-linkbase` runs a private build that has it; see [docs/linkbase-build.md](docs/linkbase-build.md).
 
 To run against robot files that are already on the machine, build a variant of the fragment that points at them:
 

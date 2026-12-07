@@ -17,8 +17,15 @@ from g2sim import fragment, model  # noqa: E402
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--asset-root", default=fragment.DEFAULT_ASSET_ROOT)
-parser.add_argument("--out", default=str(ROOT / "fragment" / "agibot-g2-isaac.json"))
+parser.add_argument("--variant", choices=sorted(fragment.VARIANTS), help="with --out: which fragment to build")
+parser.add_argument("--out", help="write one variant here (default: every variant into fragment/)")
 args = parser.parse_args()
-built = fragment.build(model.load_model(), asset_root=args.asset_root)
-pathlib.Path(args.out).write_text(json.dumps(built, indent=2) + "\n")
-print(f"wrote {args.out}: {len(built['components'])} components")
+listing = model.load_model()
+if args.out:
+    targets = {args.variant or "agibot-g2-isaac": pathlib.Path(args.out)}
+else:
+    targets = {name: ROOT / "fragment" / f"{name}.json" for name in fragment.VARIANTS}
+for name, path in targets.items():
+    built = fragment.build(listing, asset_root=args.asset_root, isaac=fragment.VARIANTS[name])
+    path.write_text(json.dumps(built, indent=2) + "\n")
+    print(f"wrote {path}: {name}, {len(built['components'])} components")
