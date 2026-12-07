@@ -1,0 +1,22 @@
+label: after-linkbase
+read at: 2026-12-07T15:41:19Z
+part: g2-sandbox-main
+machine config: {"fragments": [{"id": "<linkbase-fragment-id>"}]}
+fragment: agibot-g2-isaac-linkbase modules [["shannon:isaac-sim-linkbase", "0.0.7-rc4.linkbase.1"], ["shannon:agibot-g2-sim", "0.1.1"]]
+resources: arm/head, arm/left-arm, arm/right-arm, arm/torso, base/base, camera/head-cam, camera/left-wrist-cam, camera/lidar, camera/overview-cam, camera/right-wrist-cam, generic/world, gripper/left-gripper, gripper/right-gripper, motion/builtin, movement_sensor/imu
+world status: booted=True playing=True error=''
+torso: end=(101, 0, 1033) mm; GetKinematics: served, format 2, 2408 bytes
+head: end=(-10, 0, 566) mm; GetKinematics: served, format 2, 1605 bytes
+left-arm: end=(-0, 0, 944) mm; GetKinematics: served, format 2, 3676 bytes
+right-arm: end=(0, 0, -943) mm; GetKinematics: served, format 2, 3678 bytes
+frame system parts: base, head, head-cam, imu, left-arm, left-gripper, left-wrist-cam, lidar, overview-cam, right-arm, right-gripper, right-wrist-cam, torso
+frame system torso kinematics bytes: n/a
+overview-cam: 1280x720 saved after-linkbase-overview-cam.png
+--- log lines of interest (of the newest 400):
+15:41:00Z info viam-isaac-sim sim_manager.py:2222	isaac sim world ready
+15:40:49Z error dk.modmanager.isaac-sim.StdErr 
+\_ Warp CUDA error 36: API call is not supported in the installed CUDA driver (in function cuda_init, /builds/omniverse/warp/warp/native/warp.cu:277)
+15:40:49Z error dk.modmanager.isaac-sim.StdErr 
+\_ Warp CUDA error: Function cuDeviceGetUuid_f: a suitable driver entry point was not found
+15:40:49Z error dk.modmanager.isaac-sim.StdErr 
+\_ Warp CUDA error: Failed to get driver entry point 'cuDeviceGetUuid' (CUDA error 1)

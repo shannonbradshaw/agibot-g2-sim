@@ -1,0 +1,10 @@
+$ viam module create --name isaac-sim-linkbase --org-id <org-id>
+Successfully created 'shannon:isaac-sim-linkbase'
+You can view it here: https://app.viam.com/module/shannon/isaac-sim-linkbase
+$ viam module update
+Module successfully updated! You can view your changes online here: https://app.viam.com/module/shannon/isaac-sim-linkbase
+$ viam module upload --version 0.0.7-rc4.linkbase.1 --platform linux/amd64 --upload module.tar.gz
+Version successfully uploaded! you can view your changes online here: https://app.viam.com/module/shannon/isaac-sim-linkbase
+archive: module.tar.gz, 2184845 bytes, sha256 7a30d2b4ef0e31ed4224728b46cf0b9c0cae4f9948b6415eb3f7e4ab95066391
+built from: shannonbradshaw/viam-isaac-sim branch 76-linkbase-registry commit 111bac5e42a79ece57d76f92d009d55a682269f8 (fix commit 3e6b7ea plus a packaging commit)
+uploaded at: 2026-12-07T15:38:21Z
