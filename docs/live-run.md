@@ -77,6 +77,12 @@ In 0.0.7-rc4, the arm that loads a robot from a USD file reports its end positio
 - The robot files were read from the asset module's package folder, `/root/.viam/packages/data/module/<org id>-agibot-g2-sim-0_1_1-linux-amd64/assets/g2_base_root.usda` (the "module packages on disk" part of [r4-registry-fragment/boot.log](../evidence/live/r4-registry-fragment/boot.log), which also shows the archive's `COMMIT` file).
 - The upload of 0.1.1 and what exists in the organization: [upload.txt](../evidence/live/r4-registry-upload/upload.txt), [org-state.txt](../evidence/live/r4-registry-upload/org-state.txt).
 
+## Hosted sandbox, 2026-12-07
+
+The Viam app refused to save the fragment on a machine at first ("components: Invalid input"): its config form wants quaternion keys `x`, `y`, `z`, `w` in lowercase, and the fragment had them in uppercase. `viam-server` had accepted the uppercase keys in every run above. After the fragment was regenerated with lowercase keys (commit `2bf9d6a`), the app saved it on the machine `g2-sandbox` at about 15:36Z on 2026-12-07, with 16 resources including `overview-cam`, and a hosted sandbox was started for that machine. Source: the program manager's comment of 2026-12-07T15:33:59Z on the project's issue, shannonbradshaw/program-ops#76 (a private repository). No file here shows the save itself.
+
+`tests/offline/test_fragment.py` checks each frame against the app's form as it was read on 2026-12-07. The form is written out by hand in the test, so a later change in the app will not fail it.
+
 ## Not checked
 
 - A hosted simulation sandbox in the Viam app. These runs used a VM.

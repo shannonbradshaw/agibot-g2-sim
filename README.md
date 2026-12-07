@@ -42,7 +42,7 @@ All of them are models of `viam-labs:isaac-sim`, pinned to version `0.0.7-rc4`. 
 | `right-wrist-cam` | camera | Color, 640x480, at the pose and lens of AgiBot's `Right_Camera` |
 | `lidar` | camera (point clouds) | A stand-in: the module's `ouster_os1_32` preset, 450 mm ahead of the chassis centre, outside the chassis shell |
 | `imu` | movement sensor | A stand-in: readings from `chassis_link` |
-| `overview-cam` | camera | Color, 1280x720. Not on the robot: it stands in the world in front of the robot and to its right, aimed at it, so a person can watch the whole robot from the machine's Control tab |
+| `overview-cam` | camera | Color, 1280x720. Not on the robot: it stands in the world in front of the robot and to its right, aimed at it, so a person can watch the whole robot from the machine's Control tab. In the frame system it has a position and no rotation: the simulator aims it with `target`, and the module refuses a frame orientation together with `target`. Do not transform its image through the frame system |
 
 AgiBot counts 26 degrees of freedom on the G2: 14 in the arms, 3 in the neck, 5 in the waist and legs, and 4 in the chassis (one per wheel module). The USD drives 32 joints: the 22 limb joints, a steer joint and a roll joint in each of the 4 wheel modules, and one joint in each gripper. The fragment gives each of the 32 to exactly one component.
 
