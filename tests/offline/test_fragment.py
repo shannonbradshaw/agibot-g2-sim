@@ -309,13 +309,50 @@ def test_every_quaternion_in_the_fragment_is_unit_length_with_no_part_above_one(
             assert sum(v * v for v in value.values()) == pytest.approx(1.0, abs=1e-5), name
 
 
+# What the Viam app accepts in a fragment's frame (its config schema, read 2026-12-07):
+# parent is a string; translation, when present, has numbers x, y, z; orientation, when
+# present, is one of four types whose value has exactly these lowercase keys. viam-server
+# reads the keys without regard to case, so only the app rejects "W", "X", "Y", "Z":
+# it refused to save this fragment with "components: Invalid input".
+APP_ORIENTATION_KEYS = {
+    "quaternion": {"x", "y", "z", "w"},
+    "ov_degrees": {"x", "y", "z", "th"},
+    "ov_radians": {"x", "y", "z", "th"},
+    "euler_angles": {"roll", "pitch", "yaw"},
+}
+
+
+def _is_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+@pytest.mark.parametrize("name", [c["name"] for c in FRAGMENT["components"] if "frame" in c])
+def test_frame_has_the_form_the_viam_app_accepts(name):
+    frame = COMPONENTS[name]["frame"]
+    assert set(frame) <= {"parent", "translation", "orientation", "geometry"}
+    assert isinstance(frame["parent"], str) and frame["parent"]
+    if "translation" in frame:
+        assert set(frame["translation"]) == {"x", "y", "z"}
+        assert all(_is_number(v) for v in frame["translation"].values())
+    if "orientation" in frame:
+        orientation = frame["orientation"]
+        assert set(orientation) == {"type", "value"}
+        assert orientation["type"] in APP_ORIENTATION_KEYS
+        assert set(orientation["value"]) == APP_ORIENTATION_KEYS[orientation["type"]]  # lowercase, exactly
+        assert all(_is_number(v) for v in orientation["value"].values())
+
+
+def test_every_component_but_the_world_has_a_frame():
+    assert [c["name"] for c in FRAGMENT["components"] if "frame" not in c] == ["world"]
+
+
 def _frame_pose(name):
     frame = COMPONENTS[name]["frame"]
     t = frame.get("translation", {"x": 0, "y": 0, "z": 0})
-    q = frame.get("orientation", {"value": {"W": 1, "X": 0, "Y": 0, "Z": 0}})
+    q = frame.get("orientation", {"value": {"w": 1, "x": 0, "y": 0, "z": 0}})
     assert q.get("type", "quaternion") == "quaternion"
     value = q["value"]
-    return (t["x"] / 1000, t["y"] / 1000, t["z"] / 1000), (value["W"], value["X"], value["Y"], value["Z"])
+    return (t["x"] / 1000, t["y"] / 1000, t["z"] / 1000), (value["w"], value["x"], value["y"], value["z"])
 
 
 def _same_rotation(a, b, tol=1e-4):

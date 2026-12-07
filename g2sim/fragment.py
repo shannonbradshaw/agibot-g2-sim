@@ -81,7 +81,8 @@ def _frame(parent: str, pose: g2model.Pose | None = None) -> dict[str, Any]:
         frame["translation"] = {"x": round(x * 1000, 3), "y": round(y * 1000, 3), "z": round(z * 1000, 3)}
         frame["orientation"] = {
             "type": "quaternion",
-            "value": {"W": qw, "X": qx, "Y": qy, "Z": qz},
+            # lowercase keys: viam-server ignores their case, the Viam app's schema does not
+            "value": {"w": qw, "x": qx, "y": qy, "z": qz},
         }
     return frame
 
